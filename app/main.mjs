@@ -1,6 +1,7 @@
 import { esc, loadContent } from "./content.mjs";
 import { loadProgress, newProgress, normalize, saveProgress } from "./progress.mjs";
-import { dashboardView, noteView, notesMatches, notesView, progressView } from "./study.mjs";
+import { dashboardView, progressView } from "./study.mjs";
+import { noteView, notesMatches, notesView } from "./notes.mjs";
 import {
   activeQuestion, mockReviewView, mockView, navigateFilters, practiceView, selectionChanged, tickMock, trainingAction,
 } from "./training.mjs";
@@ -76,7 +77,9 @@ function setup(data) {
   const ctx = {
     data, state, main, warning: storageWarning, route: readRoute(),
     view: { practice: null, glossaryLimit: 36 }, heading,
-    learningLink() {
+    learningLink(trigger) {
+      const note = trigger?.closest("[data-note-id]");
+      if (note) return "#note/" + note.dataset.noteId;
       if (ctx.route.name === "note") return "#note/" + ctx.route.parts[1];
       const question = activeQuestion(ctx);
       return question ? "#practice/" + question.id : "";
@@ -107,9 +110,11 @@ function setup(data) {
       renderShell(ctx);
       main.innerHTML = views[ctx.route.name](ctx);
       main.removeAttribute("aria-busy");
-      if (top) window.scrollTo(0, 0);
+      const deepLink = top && ctx.route.name === "note" ? document.getElementById("topic-" + ctx.route.parts[1]) : null;
+      if (deepLink) deepLink.scrollIntoView({ block: "start" });
+      else if (top) window.scrollTo(0, 0);
       if (focus) {
-        const target = main.querySelector(typeof focus === "string" ? focus : "h1") || main;
+        const target = typeof focus === "string" ? main.querySelector(focus) || main : deepLink?.querySelector("h3") || main.querySelector("h1") || main;
         if (!target.hasAttribute("tabindex") && !target.matches("a, button, input")) target.tabIndex = -1;
         target.focus({ preventScroll: top });
       }
@@ -136,7 +141,17 @@ function setup(data) {
   main.addEventListener("input", (event) => search(ctx, event.target));
   window.addEventListener("focus", () => tickMock(ctx));
   setInterval(() => tickMock(ctx), 1000);
-  ctx.paint();
+  ctx.paint({ top: ctx.route.name === "note" });
+}
+
+function jumpTo(id) {
+  const destination = document.getElementById(id);
+  if (!destination) return false;
+  const target = destination.querySelector("h2, h3") || destination;
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  destination.scrollIntoView({ block: "start" });
+  return true;
 }
 
 function click(ctx, event) {
@@ -148,13 +163,7 @@ function click(ctx, event) {
   }
   const scroll = target.closest("[data-scroll]");
   if (scroll) {
-    const destination = document.getElementById(scroll.dataset.scroll);
-    if (destination) {
-      event.preventDefault();
-      destination.tabIndex = -1;
-      destination.focus({ preventScroll: true });
-      destination.scrollIntoView({ block: "start" });
-    }
+    if (jumpTo(scroll.dataset.scroll)) event.preventDefault();
     return;
   }
   const option = target.closest(".option");
@@ -172,23 +181,47 @@ function click(ctx, event) {
       renderShell(ctx);
       quickActions.querySelector(".theme-switch").focus();
       return;
-    case "mode":
-      ctx.state.preferences.mode = value;
+    case "mode": {
+      const reader = setting === "module";
+      const topic = reader ? [...ctx.main.querySelectorAll("[data-note-id]")]
+        .find((item) => item.getBoundingClientRect().bottom > 100) : null;
+      const topBefore = topic?.getBoundingClientRect().top;
+      ctx.state.preferences[reader ? "noteMode" : "mode"] = value;
       ctx.persist();
       ctx.paint({ focus: `[data-action="mode"][data-target="${setting}"][data-value="${value}"]` });
+      if (topic && topBefore < 0) {
+        const replacement = document.getElementById(topic.id);
+        if (replacement) window.scrollBy(0, replacement.getBoundingClientRect().top - topBefore);
+      }
       return;
+    }
     case "preference":
       ctx.state.preferences[setting] = value;
       ctx.persist();
       ctx.paint({ focus: `[data-action="preference"][data-target="${setting}"][data-value="${value}"]` });
       return;
-    case "mark-read":
+    case "mark-read": {
       if (ctx.state.read.includes(value)) ctx.state.read = ctx.state.read.filter((id) => id !== value);
       else ctx.state.read.push(value);
+      const read = ctx.state.read.includes(value);
       ctx.persist();
-      ctx.paint({ focus: '[data-action="mark-read"]' });
-      ctx.say(ctx.state.read.includes(value) ? "Note marked as read." : "Note marked unread.");
+      control.setAttribute("aria-pressed", String(read));
+      control.textContent = read ? "✓ Marked as read" : "Mark as read";
+      const progress = ctx.main.querySelector("[data-module-progress]");
+      if (progress) {
+        const notes = ctx.data.notes.filter((note) => String(note.module) === progress.dataset.moduleProgress);
+        progress.textContent = `${notes.filter((note) => ctx.state.read.includes(note.id)).length}/${notes.length} read`;
+      }
+      for (const status of ctx.main.querySelectorAll("[data-prereq-state]")) {
+        status.textContent = ctx.state.read.includes(status.dataset.prereqState) ? "✓ Read" : "Earlier topic";
+      }
+      for (const hint of ctx.main.querySelectorAll("[data-read-first]")) {
+        hint.hidden = [...hint.parentElement.querySelectorAll("[data-prereq-state]")]
+          .every((status) => ctx.state.read.includes(status.dataset.prereqState));
+      }
+      ctx.say(read ? "Note marked as read." : "Note marked unread.");
       return;
+    }
     case "remove-term":
       ctx.state.unknown = ctx.state.unknown.filter((item) => item.key !== value);
       ctx.persist();
@@ -235,8 +268,8 @@ function click(ctx, event) {
 function formQuery(form) {
   return new URLSearchParams([...new FormData(form)].filter(([, value]) => value));
 }
-function setSearchRoute(ctx, query) {
-  const hash = "#" + ctx.route.path + (query.size ? "?" + query.toString() : "");
+function setSearchRoute(ctx, query, path = ctx.route.path) {
+  const hash = "#" + path + (query.size ? "?" + query.toString() : "");
   history.replaceState(null, "", hash);
   ctx.route = readRoute();
 }
@@ -245,7 +278,7 @@ function search(ctx, input) {
   const form = input.closest("form");
   if (!form) return;
   if (form.dataset.form === "note-filters") {
-    setSearchRoute(ctx, formQuery(form));
+    setSearchRoute(ctx, formQuery(form), "notes");
     ctx.main.querySelector("#notes-matches").innerHTML = notesMatches(ctx, Object.fromEntries(new FormData(form)));
   } else if (form.dataset.form === "glossary-search") {
     setSearchRoute(ctx, formQuery(form));
@@ -271,7 +304,11 @@ function submit(ctx, event) {
 
 async function change(ctx, event) {
   const input = event.target;
-  if (input.name === "choice") selectionChanged(ctx, input);
+  if (input.matches("[data-topic-jump]")) {
+    if (input.value) jumpTo(input.value);
+    input.value = "";
+  }
+  else if (input.name === "choice") selectionChanged(ctx, input);
   else if (input.form?.dataset.form === "practice-filters") navigateFilters(ctx, input.form);
   else if (input.form?.dataset.form === "note-filters" && input.matches("select")) search(ctx, input);
   else if (input.id === "import-progress" && input.files.length) {

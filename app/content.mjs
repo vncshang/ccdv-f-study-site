@@ -13,10 +13,11 @@ const read = async (file, type = "json") => {
 const byId = (rows) => new Map(rows.map((row) => [row.id, row]));
 
 export async function loadContent() {
-  const [exam, questions, modules, notes, glossary, concepts, trapLabels, reference] = await Promise.all(
-    ["exam", "questions", "modules", "notes", "glossary", "concepts", "trap-labels", "reference"]
+  const [exam, timo, samples, modules, notes, glossary, concepts, trapLabels, reference] = await Promise.all(
+    ["exam", "questions", "official-samples", "modules", "notes", "glossary", "concepts", "trap-labels", "reference"]
       .map((file) => read(`/data/${file}.json`)),
   );
+  const questions = [...timo, ...samples];
   const pages = await Promise.all(notes.map(async (note) => {
     const document = await read(`/notes/${note.id}.md`, "text");
     const [, examMode, plainMode] = document.split(/<!-- (?:exam|plain) -->/);
@@ -79,6 +80,8 @@ export function table(section, text = esc) {
 export const domainTag = (domain) => `<span class="domain-tag" style="--domain:${domain.color}"><i></i>${esc(domain.title)}</span>`;
 export const verifyTag = '<a class="verify-tag" href="https://platform.claude.com/docs" target="_blank" rel="noopener noreferrer">Verify at platform.claude.com ↗</a>';
 export const sourceLine = (value) => `<p class="source-line">${esc(value)}</p>`;
+export const questionLabel = (row) => row.source === "official" ? `Guide sample ${row.number}` : `Timo #${row.number}`;
+export const practiceSources = (exam) => `Official guide samples · ${exam.sources.timo}`;
 export const modeControls = (mode, target) => `<div class="mode-control"><span>Explain it simpler</span>
   <div class="segmented" role="group" aria-label="Explanation mode">
     ${["exam", "plain"].map((item) => `<button type="button" data-action="mode" data-target="${target}" data-value="${item}" aria-pressed="${mode === item}">${item === "exam" ? "Exam" : "Plain"}</button>`).join("")}

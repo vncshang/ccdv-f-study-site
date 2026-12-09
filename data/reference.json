@@ -122,28 +122,28 @@
   ],
   "caveats": [
     {
-      "title": "Official guide, retakes and samples",
-      "kind": "Needs verification",
-      "detail": "Anthropic’s official v1.1 guide PDF was not in the supplied material. The dashboard shows the exam numbers from the supplied brief. Add the three sample questions, their official rationales, and the retake rules after obtaining the guide.",
-      "source": "Supplied study brief and the two attached PDF covers"
+      "title": "Exam guide and sample authority",
+      "kind": "Official guide",
+      "detail": "Anthropic’s official guide, v1.1, is the source for the exam blueprint, policies, and the three illustrative samples. Practice labels identify the official samples and the independent Timo set.",
+      "source": "Official exam guide pp. 1, 3–11, 13–15"
     },
     {
       "title": "What an independent score measures",
       "kind": "Source distinction",
-      "detail": "Timo assigns one point per practice item and requires both selections on select-two items. The practice results are raw percentages. The real passing threshold in the brief is a scaled score. Sotnyk’s 90% and 95% prep targets are the checklist author’s suggestions.",
-      "source": "Timo PDF p. 1 and Sotnyk PDF p. 1"
+      "detail": "Timo assigns one point per item and requires both correct selections on select-two items. The official exam uses a total scaled score. The official report’s domain percentages are for feedback. Sotnyk’s 90% and 95% targets are the checklist author’s suggestions.",
+      "source": "Official exam guide pp. 11–12, Timo PDF p. 1 and Sotnyk PDF p. 1"
     },
     {
       "title": "Blueprint order and practice coverage",
       "kind": "Source distinction",
-      "detail": "Timo orders and numbers domains differently from the supplied brief. The site matches domain names and uses the supplied weights for dashboard order. The full mock keeps Timo’s actual 70-item mix.",
-      "source": "Supplied study brief and Timo question headings"
+      "detail": "The weights are approximate proportions of scored exam items. The dashboard orders domains by weight and keeps the official domain numbers in the study notes. The full mock preserves the independent Timo set’s 70-item mix.",
+      "source": "Official exam guide pp. 3–4 and Timo question headings"
     },
     {
       "title": "Automatic and explicit caching",
       "kind": "Version-sensitive",
-      "detail": "Module 3 teaches an explicit breakpoint and says there is no global switch. Module 4 and Timo Q2 describe automatic per-request breakpoint placement as another option. For a changing last block, Timo’s scenario puts the explicit breakpoint on the last stable block. Confirm current request settings and thresholds.",
-      "source": "Prep course Modules 3–4 and Timo Q2 and Q31",
+      "detail": "Module 3 teaches an explicit breakpoint. Module 4 and Timo Q2 also describe automatic per-request placement. Official Sample 2 has two reusable layers that change on different schedules. Timo Q2 has one stable manual before changing questions. Choose the boundaries that will actually match.",
+      "source": "Official exam guide pp. 10–11, prep course Modules 3–4, and Timo Q2 and Q31",
       "verify": true
     },
     {
@@ -170,14 +170,14 @@
     {
       "title": "Course labels and domain mappings",
       "kind": "Study aid",
-      "detail": "Blueprint-core indicates an inferred match to a named domain in the supplied brief. Extra detail marks broader reuse and project-delivery lessons. Question concept tags and links are editorial aids added for review.",
-      "source": "Supplied study brief, Prep course Modules 1–5 and Timo"
+      "detail": "Blueprint-core topics map to skills listed in the official guide. Extra detail marks broader reuse and project-delivery lessons. Concept tags and study links organize the practice items by what you can review.",
+      "source": "Official exam guide pp. 4–8, prep course Modules 1–5 and Timo"
     },
     {
       "title": "Topic notes and extra references",
       "kind": "Source distinction",
-      "detail": "Course notes are paraphrased. Exam mode for practice preserves Timo’s rationale, while Plain mode explains the same decision in everyday language. PDF links out to other study materials were kept as references outside the supplied evidence.",
-      "source": "Prep course files and the two attached PDFs"
+      "detail": "Course notes paraphrase the prep modules. In Exam mode, practice shows the original rationale from the official guide or the Timo set. Plain mode explains that same choice in everyday language.",
+      "source": "Official exam guide pp. 9–11, prep course modules and Timo"
     }
   ]
 }

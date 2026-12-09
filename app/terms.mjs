@@ -55,7 +55,7 @@ export function mountTerms(ctx) {
     const label = term?.term || chosen;
     const key = cleanTerm(label);
     if (!ctx.state.unknown.some((item) => item.key === key)) {
-      ctx.state.unknown.push({ key, text: label, added: Date.now(), href: ctx.learningLink() });
+      ctx.state.unknown.push({ key, text: label, added: Date.now(), href: ctx.learningLink(trigger) });
       ctx.persist();
     }
     show(chosen, trigger, true, true);

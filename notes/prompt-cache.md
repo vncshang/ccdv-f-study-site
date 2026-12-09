@@ -16,7 +16,7 @@ Keep frequent, stable content first and changing content later. Verify threshold
 
 ## Tiny example
 
-Set an explicit breakpoint after a shared manual before each new customer question.
+Set a breakpoint after the shared instructions, then a second after a customer policy that changes less often than their questions. This lets the common opening and each policy be reused on its own schedule.
 
 ## Key rules
 
@@ -55,7 +55,7 @@ Keep the common manual on top. Add each customer's new question afterward. Reuse
 
 ## Tiny example
 
-Mark the last page of the shared manual as the end of what can be reused.
+Mark the last page of the shared manual, then mark the end of the customer’s policy. A new question goes after both marks, so the shared pages can be reused even when the policy changes.
 
 ## Key rules
 

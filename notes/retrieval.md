@@ -20,7 +20,7 @@ Search only the hotel associated with the booking, then quote its policy section
 
 ## Key rules
 
-**Apply eligibility filters before ranking and verify the actual source used.**
+**Apply eligibility filters before ranking. Cite the source used and return “not found” when the supplied documents do not contain the answer.**
 
 ## Common traps
 
@@ -50,7 +50,7 @@ Look up hotel 104's parking rules and keep the heading attached to the returned 
 
 ## Key rules
 
-**Check which papers were handed over before judging how well Claude wrote the answer.**
+**Show which page supports the answer. If none of the right hotel’s pages answer the question, say it was not found.**
 
 ## Common traps
 

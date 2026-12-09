@@ -194,7 +194,8 @@
     ],
     "sourceLines": "163–258",
     "classification": "core",
-    "verify": true
+    "verify": true,
+    "guidePages": "10–11"
   },
   {
     "id": "streaming",
@@ -216,7 +217,8 @@
     ],
     "sourceLines": "259–309",
     "classification": "core",
-    "verify": true
+    "verify": true,
+    "guidePages": "9–11"
   },
   {
     "id": "context",
@@ -265,7 +267,8 @@
     ],
     "sourceLines": "337–352",
     "classification": "core",
-    "verify": false
+    "verify": false,
+    "guidePages": "7"
   },
   {
     "id": "workflow",
@@ -546,7 +549,8 @@
     ],
     "sourceLines": "334–342",
     "classification": "core",
-    "verify": true
+    "verify": true,
+    "guidePages": "10–11"
   },
   {
     "id": "eval-design",

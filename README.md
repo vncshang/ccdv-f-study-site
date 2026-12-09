@@ -22,7 +22,8 @@ Use `npm.cmd run validate` to check question counts, source and answer mappings,
 
 ## Study and save progress
 
-- Choose **Plain** on any study note or answer. Tap an underlined term for its meaning.
+- Open **Study notes** and choose one of the five modules to read all its topics in a single scroll. The notes start in **Plain** mode and you can switch the whole module to **Exam** mode while you read.
+- Hover or tap a dotted term in notes, questions, or explanations for its meaning.
 - Choose **I don’t know this word** to save any word or phrase to **My unknown terms**. You can tap a word, select a phrase, or type it in the box.
 - Practice accuracy and revisions are saved in the browser. After a miss, three related questions are scheduled for days 1, 3 and 7. A future question in that queue unlocks on its review date.
 - The mock timer continues across a reload. The results use raw practice percentages.
@@ -59,4 +60,4 @@ claude-foundations-study/
 
 ## Sources
 
-The notes paraphrase the five supplied course modules. The dashboard labels its exam facts as supplied by the study brief. The attached Sotnyk PDF is an independent checklist. Anthropic’s official guide PDF, the official sample rationales, and the retake details are marked for verification. The 70 Timo items and their Exam-mode rationale were imported from the independent practice PDF. The Plain versions are study explanations written from that source. See **Conflicts & caveats** for version-sensitive differences and references.
+The exam facts, weights, objectives, and retake policy come from Anthropic’s **Claude Certified Developer – Foundations Exam Guide**, v1.1, effective December 7, 2026. Practice includes the three published illustrative samples and the independent Timo set. The 70-item mock uses Timo’s set. Exam mode gives the rationale from the question’s source. The notes paraphrase the five prep course modules, and the Sotnyk PDF is an independent checklist. See **Conflicts & caveats** for source details and version-sensitive differences.

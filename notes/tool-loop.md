@@ -16,7 +16,7 @@ Keep the full assistant content. In the immediately following user turn, give ev
 
 ## Tiny example
 
-Validate an item ID, look up stock, and send it with the request's ID.
+Describe that order_id takes an order identifier and show a valid example. Ask for it if it is missing. Return a structured error naming the expected format when a lookup receives the wrong value.
 
 ## Key rules
 
@@ -63,7 +63,7 @@ Keep the full request. Answer every ticket with its number before asking Claude 
 
 ## Tiny example
 
-The shop checks the item number, reads stock, and sends the count back with the original ticket number.
+Print “Order number, such as A403” on the lookup slip. If someone writes a name in the box, ask for the actual number so staff can look up the right order.
 
 ## Key rules
 

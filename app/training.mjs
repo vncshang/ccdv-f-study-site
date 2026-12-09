@@ -1,4 +1,4 @@
-import { domainTag, esc, modeControls, sourceLine, verifyTag, wordTools } from "./content.mjs";
+import { domainTag, esc, modeControls, practiceSources, questionLabel, sourceLine, verifyTag, wordTools } from "./content.mjs";
 import {
   confidenceFlag, confidenceOptions, finishMock, grade, missed, mockCounts, newMock,
   percentage, rating, record, shuffle,
@@ -67,7 +67,9 @@ export function practiceView(ctx) {
   const intro = ctx.heading("Practice", review ? "Spaced review" : "Practice questions",
     review ? "Work through a related question and check your reasoning."
       : "Work one question at a time. Check the reasoning behind each answer.");
-  const header = intro + sourceLine(ctx.data.exam.sources.timo);
+  const header = intro + sourceLine(query.get("source")
+    ? ctx.data.exam.sources[query.get("source")] ?? practiceSources(ctx.data.exam)
+    : practiceSources(ctx.data.exam));
   let current = ctx.view.practice;
   if (current?.key !== key) {
     const question = review ? ctx.data.q.get(review.question) : selected || sampleQuestion(ctx, pool);
@@ -80,10 +82,8 @@ export function practiceView(ctx) {
       <a class="button secondary" href="#review">Back to review queue</a></div>`;
   }
   if (!current) {
-    const official = query.get("source") === "official";
-    return header + practiceFilters(ctx) + `<div class="card empty"><h2>${official ? "Official samples need verification" : "No questions match these filters"}</h2>
-      <p>${official ? "The official sample questions and rationales can be added after the guide PDF is supplied." : "Change the filters to see more questions."}</p>
-      <a href="${esc(official ? "#caveats" : "#practice")}" class="button secondary">${official ? "Read the source caveats" : "Clear filters"}</a></div>`;
+    return header + practiceFilters(ctx) + `<div class="card empty"><h2>No questions match these filters</h2>
+      <p>Change the filters to see more questions.</p><a href="#practice" class="button secondary">Clear filters</a></div>`;
   }
   const q = ctx.data.q.get(current.qid);
   return header + (reviewId ? `<p><a class="text-link" href="#review">← Review queue</a></p>` : practiceFilters(ctx)) +
@@ -110,8 +110,9 @@ export function practiceView(ctx) {
 
 function questionTop(ctx, question, label, action = "") {
   return `<div class="question-top"><div>
-    <p class="eyebrow">Timo question ${question.number} <span>·</span> ${esc(label)}</p>
-    ${domainTag(ctx.data.domains.get(question.domain))}</div>${action}</div>`;
+    <p class="eyebrow">${questionLabel(question)} <span>·</span> ${esc(label)}</p>
+    ${domainTag(ctx.data.domains.get(question.domain))}
+    <p class="question-source">${esc(ctx.data.exam.sources[question.source])}</p></div>${action}</div>`;
 }
 function bookmarkButton(ctx, q) {
   const active = ctx.state.bookmarks.includes(q.id);
@@ -165,7 +166,7 @@ function feedback(ctx, question, order, answer, blank = false) {
       <div class="chip-row">${question.concepts.map((id) => `<span class="chip">${esc(ctx.data.concepts[id])}</span>`).join("")}</div>
       <ul>${question.noteIds.map((id) => `<li><a class="text-link" href="#note/${id}">${esc(ctx.data.note.get(id).title)} →</a></li>`).join("")}</ul>
       ${!answer.correct && plans.length ? '<p><a class="text-link" href="#review">See your scheduled follow-ups →</a></p>' : ""}</div>
-    <div class="source-foot">${sourceLine(`${ctx.data.exam.sources.timo} Question p. ${question.pages.question} · rationale p. ${question.pages.answer}.`)}
+    <div class="source-foot">${sourceLine(`${ctx.data.exam.sources[question.source]} · Question p. ${question.pages.question} · rationale p. ${question.pages.answer}.`)}
     ${question.verify ? verifyTag : ""}</div>
   </section>`;
 }

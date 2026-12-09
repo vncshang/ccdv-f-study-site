@@ -228,6 +228,13 @@
     "analogy": "A pass stamped for a permitted room."
   },
   {
+    "id": "alphanumeric",
+    "term": "Alphanumeric",
+    "aliases": [],
+    "definition": "Made from letters and numbers.",
+    "analogy": "An order number like A403."
+  },
+  {
     "id": "bedrock",
     "term": "Amazon Bedrock",
     "aliases": [
@@ -1007,6 +1014,15 @@
     "analogy": "Changing a lock after a key is copied."
   },
   {
+    "id": "criterion-referenced",
+    "term": "Criterion-referenced",
+    "aliases": [
+      "criterion-referenced assessment"
+    ],
+    "definition": "Measured against a fixed standard of performance.",
+    "analogy": "A swimming badge you earn by completing the required skills."
+  },
+  {
     "id": "egress",
     "term": "Data egress",
     "aliases": [
@@ -1413,6 +1429,15 @@
     "analogy": "A locker desk that gives you a ticket for each stored item."
   },
   {
+    "id": "format-drift",
+    "term": "Format drift",
+    "aliases": [
+      "drift"
+    ],
+    "definition": "Answers gradually stop following the agreed format or rules as the conversation changes.",
+    "analogy": "A handwritten list slowly stops using its original columns."
+  },
+  {
     "id": "front-end",
     "term": "Front end",
     "aliases": [
@@ -1527,6 +1552,16 @@
     "aliases": [],
     "definition": "The course's faster, lower-cost Claude choice for jobs it can handle well enough.",
     "analogy": "A quick checkout lane for small baskets."
+  },
+  {
+    "id": "hallucination",
+    "term": "Hallucination",
+    "aliases": [
+      "hallucinates",
+      "hallucinated"
+    ],
+    "definition": "An answer presents a made-up detail as if it were supported.",
+    "analogy": "Filling a blank date by guessing."
   },
   {
     "id": "seam",
@@ -1717,6 +1752,15 @@
     "analogy": "The sheets you put in a printer."
   },
   {
+    "id": "ide",
+    "term": "Integrated development environment (IDE)",
+    "aliases": [
+      "IDE"
+    ],
+    "definition": "A program that puts editing, running, and checking project files in one place.",
+    "analogy": "A workbench with a writing pad, tools, and a test area."
+  },
+  {
     "id": "integration-test",
     "term": "Integration test",
     "aliases": [
@@ -1822,6 +1866,17 @@
     ],
     "definition": "How long it takes between asking for something and getting the relevant result.",
     "analogy": "Time from ordering food to receiving it."
+  },
+  {
+    "id": "layered-cache",
+    "term": "Layered cache breakpoints",
+    "aliases": [
+      "layering breakpoints",
+      "layered breakpoints",
+      "second breakpoint"
+    ],
+    "definition": "Marking several places where the service can save the opening part of a request for later reuse. A shorter opening can still match even if a later part changed.",
+    "analogy": "Keeping a standard cover page and a separate insert that changes more often."
   },
   {
     "id": "least-privilege",
@@ -2335,6 +2390,16 @@
     "analogy": "One editor assigning sections to several writers."
   },
   {
+    "id": "order-id",
+    "term": "Order identifier",
+    "aliases": [
+      "order_id",
+      "order identifier"
+    ],
+    "definition": "A distinct number or code that points to one specific order.",
+    "analogy": "A claim ticket that picks out one parcel."
+  },
+  {
     "id": "output-constraint",
     "term": "Output constraint",
     "aliases": [
@@ -2548,6 +2613,17 @@
     ],
     "definition": "The event before a tool takes an action, when an automatic check can prevent it.",
     "analogy": "A guard checking the door before opening it."
+  },
+  {
+    "id": "proctored",
+    "term": "Proctored exam",
+    "aliases": [
+      "proctored",
+      "online proctored",
+      "proctoring"
+    ],
+    "definition": "An exam with a person supervising to make sure the rules are followed.",
+    "analogy": "A teacher watching the room while everyone takes a test."
   },
   {
     "id": "production",
@@ -3248,6 +3324,15 @@
     "analogy": "An inspector's report on a building's locks and procedures."
   },
   {
+    "id": "sdlc",
+    "term": "Software development lifecycle (SDLC)",
+    "aliases": [
+      "SDLC"
+    ],
+    "definition": "The stages a team follows to plan, build, check, release, and look after software.",
+    "analogy": "The checks from designing a bicycle to servicing it after sale."
+  },
+  {
     "id": "sonnet",
     "term": "Sonnet",
     "aliases": [],
@@ -3508,6 +3593,15 @@
     ],
     "definition": "A failure that needs a change to the request or its access before another attempt can succeed.",
     "analogy": "Correcting the phone number before calling again."
+  },
+  {
+    "id": "terminal-event",
+    "term": "Terminal event",
+    "aliases": [
+      "terminal event semantics"
+    ],
+    "definition": "A notice marking the end of the whole reply or operation.",
+    "analogy": "A receipt showing that an order is complete."
   },
   {
     "id": "fixture",
@@ -3794,6 +3888,15 @@
     ],
     "definition": "A handoff where the receiving system needs to check where information came from or who is allowed to act.",
     "analogy": "A door where the next worker checks the delivery and the sender's pass."
+  },
+  {
+    "id": "under-acting",
+    "term": "Under-acting",
+    "aliases": [
+      "underacting"
+    ],
+    "definition": "Claude stops or answers before performing work it was expected to do.",
+    "analogy": "A worker marks a checklist done before finishing the last box."
   },
   {
     "id": "unit-test",

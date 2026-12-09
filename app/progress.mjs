@@ -6,7 +6,7 @@ export const confidenceOptions = ["guessed", "unsure", "sure"];
 export const rating = { lucky: "Lucky, review anyway", dangerous: "Dangerous misconception" };
 
 export const newProgress = () => ({
-  version: 1, preferences: { theme: "light", size: "standard", mode: "exam" },
+  version: 1, preferences: { theme: "light", size: "standard", mode: "exam", noteMode: "plain" },
   read: [], attempts: [], bookmarks: [], reflections: {}, unknown: [],
   reviews: [], mock: null,
 });
@@ -21,7 +21,9 @@ export function normalize(value, data) {
   if (!value || value.version !== 1) throw new Error("This file is not a Study Desk progress backup.");
   const state = newProgress();
   const prefs = object(value.preferences);
-  for (const [key, choices] of Object.entries({ theme: ["light", "dark"], size: ["standard", "large", "larger"], mode: ["exam", "plain"] })) {
+  for (const [key, choices] of Object.entries({
+    theme: ["light", "dark"], size: ["standard", "large", "larger"], mode: ["exam", "plain"], noteMode: ["exam", "plain"],
+  })) {
     if (choices.includes(prefs[key])) state.preferences[key] = prefs[key];
   }
   state.read = [...new Set(list(value.read).filter((id) => data.note.has(id)))];
@@ -43,7 +45,7 @@ export function normalize(value, data) {
   for (const row of list(value.unknown)) {
     if (typeof row?.text !== "string" || !row.text.trim()) continue;
     const text = row.text.trim().slice(0, 160);
-    const href = typeof row.href === "string" && /^#(?:note\/[a-z\d-]+|practice\/timo-\d{2})$/.test(row.href) ? row.href : "";
+    const href = typeof row.href === "string" && /^#(?:note\/[a-z\d-]+|practice\/(?:timo|official)-\d{2})$/.test(row.href) ? row.href : "";
     const key = cleanTerm(text);
     unknown.set(key, { key, text, href, added: validDate(row.added) ? row.added : Date.now() });
   }

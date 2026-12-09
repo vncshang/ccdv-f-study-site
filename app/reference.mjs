@@ -1,4 +1,4 @@
-import { domainTag, esc, sourceLine, table, verifyTag } from "./content.mjs";
+import { domainTag, esc, practiceSources, questionLabel, sourceLine, table, verifyTag } from "./content.mjs";
 import { attemptsByQuestion, confidenceFlag, dueReviews, pendingReviews, rating, reviewTime } from "./progress.mjs";
 
 export function reviewView(ctx) {
@@ -9,12 +9,12 @@ export function reviewView(ctx) {
     const origin = ctx.data.q.get(row.origin);
     const question = ctx.data.q.get(row.question);
     return `<li class="review-item"><div><strong>${esc(ctx.data.concepts[origin.concepts[0]])}</strong>
-      <p>Day ${row.interval} · Timo #${question.number} · ${esc(ready ? "Ready now" : reviewTime(row.due))}</p></div>
+      <p>Day ${row.interval} · ${questionLabel(question)} · ${esc(ready ? "Ready now" : reviewTime(row.due))}</p></div>
       ${ready ? `<a class="button secondary" href="#practice/review/${encodeURIComponent(row.id)}">Review</a>` :
         '<span class="pill">Scheduled</span>'}</li>`;
   };
   return ctx.heading("", "Spaced review", "When you miss a question, the study desk queues related practice for days 1, 3, and 7.",
-      '<a class="button secondary" href="#practice">Open practice →</a>') + sourceLine(ctx.data.exam.sources.timo) +
+      '<a class="button secondary" href="#practice">Open practice →</a>') + sourceLine(practiceSources(ctx.data.exam)) +
     `<div class="two-col"><section class="card"><div class="card-top"><h2>Due now</h2><span class="pill">${due.length}</span></div>
       ${due.length ? `<ul class="review-list">${due.map((row) => item(row, true)).join("")}</ul>` : '<p class="muted">You have no reviews due right now.</p>'}</section>
     <section class="card"><div class="card-top"><h2>Upcoming</h2><span class="pill">${pending.length}</span></div>
@@ -31,11 +31,11 @@ export function mistakesView(ctx) {
       recency: (flagged ? ratings : misses).at(-1).at }];
   }).sort((a, b) => b.recency - a.recency);
   return ctx.heading("", "Mistakes notebook", "Keep a quick note about what tripped you up and return to it later.",
-      '<a class="button primary" href="#practice?missed=1">Retry missed questions →</a>') + sourceLine(ctx.data.exam.sources.timo) +
+      '<a class="button primary" href="#practice?missed=1">Retry missed questions →</a>') + sourceLine(practiceSources(ctx.data.exam)) +
     `<nav class="route-tabs" aria-label="Notebook views"><a class="${flagged ? "" : "active"}" href="#mistakes" ${flagged ? "" : 'aria-current="page"'}>Missed questions</a>
       <a class="${flagged ? "active" : ""}" href="#mistakes/confidence" ${flagged ? 'aria-current="page"' : ""}>Confidence flags</a></nav>
     ${rows.length ? rows.map(({ q, misses, ratings, last }) => `<article class="card mistake">
-      <div class="card-top"><div><h2>Timo #${q.number}</h2>${domainTag(ctx.data.domains.get(q.domain))}</div>
+      <div class="card-top"><div><h2>${questionLabel(q)}</h2>${domainTag(ctx.data.domains.get(q.domain))}</div>
       <a class="button secondary" href="#practice/${q.id}">Try again →</a></div>
       <p>${esc(q.stem.length > 200 ? q.stem.slice(0, 200).replace(/\s+\S*$/, "") + "…" : q.stem)}</p>
       <div class="chip-row">
@@ -45,8 +45,8 @@ export function mistakesView(ctx) {
           `<span class="confidence-flag">${rating[key]}</span>`).join("")}
       </div>
       <div class="chip-row">${q.noteIds.map((id) => `<a class="text-link" href="#note/${id}">${esc(ctx.data.note.get(id).title)} ↗</a>`).join("")}</div>
-      <form class="reflection" data-form="reflection" data-id="${q.id}"><label for="reflection-${q.number}">Why I missed it</label>
-        <input type="text" id="reflection-${q.number}" maxlength="220" name="text" value="${esc(ctx.state.reflections[q.id] || "")}" placeholder="One line for next time">
+      <form class="reflection" data-form="reflection" data-id="${q.id}"><label for="reflection-${q.id}">Why I missed it</label>
+        <input type="text" id="reflection-${q.id}" maxlength="220" name="text" value="${esc(ctx.state.reflections[q.id] || "")}" placeholder="One line for next time">
         <button type="submit" class="button secondary">Save note</button><span class="muted reflection-status" aria-live="polite"></span></form>
     </article>`).join("") : `<div class="card empty"><h2>${flagged ? "No confidence flags yet" : "Your notebook is empty"}</h2>
     <p>${flagged ? "Choose a confidence rating before checking an answer. Confident misses and lucky guesses will appear here." : "Missed questions will appear after you check your answers."}</p><a class="button secondary" href="#practice">Try a question</a></div>`}`;
@@ -60,7 +60,7 @@ export function glossaryView(ctx) {
   const filter = term ? data.terms.get(term)?.term || search : search;
   return ctx.heading("", saved ? "My unknown terms" : "Glossary", saved
     ? "Keep a list of words to revisit as you study." : "Plain definitions and everyday examples for terms you’ll see in the course and questions.") +
-    sourceLine(data.exam.sources.course + " · Terminology from the independent Timo practice set") +
+    sourceLine(data.exam.sources.course + " · " + practiceSources(data.exam)) +
     `<nav class="route-tabs" aria-label="Glossary views"><a class="${saved ? "" : "active"}" href="#glossary" ${saved ? "" : 'aria-current="page"'}>All terms</a>
     <a class="${saved ? "active" : ""}" href="#glossary/saved" ${saved ? 'aria-current="page"' : ""}>My unknown terms <span id="saved-count">${ctx.state.unknown.length}</span></a></nav>
     <form data-form="glossary-search" role="search" class="glossary-search"><label>Find a term
@@ -117,8 +117,19 @@ export function cheatView(ctx) {
 }
 
 export function caveatView(ctx) {
+  const { exam } = ctx.data;
+  const policy = exam.policies;
+  const policies = `<section class="card exam-policies"><h2>Exam policies</h2>
+    <p>${esc(policy.registration)}</p><dl>
+      <div><dt>After a failed attempt</dt><dd>Wait ${policy.retakeWaitDays[0]} days after the first, ${policy.retakeWaitDays[1]} after the second, and ${policy.retakeWaitDays[2]} after the third.</dd></div>
+      <div><dt>Attempt limit</dt><dd>Up to ${policy.retakeMaxAttempts} attempts per exam in a rolling ${policy.retakeRollingMonths}-month period. The exam fee applies to each attempt.</dd></div>
+      <div><dt>Exam-day identification</dt><dd>${esc(policy.identification)}</dd></div>
+      <div><dt>Rescheduling</dt><dd>${esc(policy.rescheduling)}</dd></div>
+      <div><dt>Accommodations</dt><dd>${esc(policy.accommodations)}</dd></div>
+      <div><dt>Renewal</dt><dd>${esc(policy.renewal)}</dd></div>
+    </dl>${sourceLine(exam.sources.guide + " · pp. 12–15")}</section>`;
   return ctx.heading("", "Conflicts & caveats", "Check source authority and version-specific details when two explanations appear to disagree.") +
-    `<div class="caveat-list">${ctx.data.reference.caveats.map((row) => `<article class="card reference-card">
+    policies + `<div class="caveat-list">${ctx.data.reference.caveats.map((row) => `<article class="card reference-card">
       <div class="card-top"><h2>${esc(row.title)}</h2><span class="pill ${row.kind === "Needs verification" ? "attention" : ""}">${esc(row.kind)}</span></div>
       <p>${ctx.data.text(row.detail)}</p>${sourceLine(row.source)}${row.verify ? verifyTag : ""}
     </article>`).join("")}</div>`;
@@ -133,7 +144,8 @@ export function settingsView(ctx) {
     `<div class="card"><h2>Reading preferences</h2>
       ${group("theme", "Theme", [["light", "Light"], ["dark", "Dark"]])}
       ${group("size", "Text size", [["standard", "Standard"], ["large", "Large"], ["larger", "Larger"]])}
-      ${group("mode", "Explanation default", [["exam", "Exam"], ["plain", "Plain"]])}
+      ${group("noteMode", "Notes default", [["exam", "Exam"], ["plain", "Plain"]])}
+      ${group("mode", "Answer explanation default", [["exam", "Exam"], ["plain", "Plain"]])}
     </div><div class="card"><h2>Progress backup</h2><p>Export a JSON file to move your progress to another browser. Keep the file private. It includes your saved terms and mistake notes. Import replaces the progress on this device.</p>
       <div class="question-actions"><button type="button" class="button primary" data-action="export">Export progress</button>
         <button type="button" class="button secondary" data-action="pick-import">Import progress</button>

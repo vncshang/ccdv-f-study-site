@@ -2,9 +2,10 @@ import { readFile } from "node:fs/promises";
 import { cleanTerm, parseNotes } from "../app/content.mjs";
 
 const json = (name) => readFile(new URL(`../data/${name}.json`, import.meta.url), "utf8").then(JSON.parse);
-const [exam, questions, concepts, notes, modules, glossary, labels, reference] = await Promise.all(
-  ["exam", "questions", "concepts", "notes", "modules", "glossary", "trap-labels", "reference"].map(json),
+const [exam, timo, official, concepts, notes, modules, glossary, labels, reference] = await Promise.all(
+  ["exam", "questions", "official-samples", "concepts", "notes", "modules", "glossary", "trap-labels", "reference"].map(json),
 );
+const questions = [...timo, ...official];
 const errors = [];
 const check = (rule, text) => { if (!rule) errors.push(text); };
 const nonempty = (value) => typeof value === "string" && value.trim().length > 0;
@@ -14,11 +15,18 @@ const complete = [20, 17, 15, 12, 10, 10, 8, 8];
 check(domainIds.join(",") === "integration,agents,prompt,models,eval,tools,security,code", "Expected eight domain IDs in blueprint order");
 check(exam.domains.every((row, index) => row.weight === complete[index] && nonempty(row.title) && /^#[\da-f]{6}$/i.test(row.color)), "Domain weights, labels, or colors are invalid");
 check(exam.facts.scored + exam.facts.unscored === exam.facts.items, "Item mix must add up to the exam total");
+check(exam.domains.map((row) => row.guideNumber).join(",") === "2,1,6,5,4,8,7,3" &&
+  exam.domains.every((row) => nonempty(row.guidePages) && row.objectives.length > 0 && row.objectives.every(nonempty)), "Official domain numbering or objectives are invalid");
+check(exam.version === "1.1" && exam.effective === "2026-12-07" && exam.policies.retakeWaitDays.join(",") === "14,30,90" &&
+  exam.policies.retakeMaxAttempts === 4 && exam.policies.retakeRollingMonths === 12, "Official guide revision or retake policy is inconsistent");
 const termIds = new Set(glossary.map(({ id }) => id));
 const noteIds = new Set(notes.map(({ id }) => id));
 const tagIds = new Set(Object.keys(concepts));
 check(questions.filter((row) => row.source === "timo").length === 70, "Expected 70 independent Timo questions");
 check(questions.filter((row) => row.source === "timo" && row.select === 2).length === 14, "Expected 14 Timo select-two questions");
+check(official.length === 3 && official.every((row, i) => row.source === "official" && row.number === i + 1 && row.select === 1 &&
+  row.correct.join(",") === "B" && row.domain === ["integration", "models", "tools"][i] && row.pages.answer === 11),
+  "Official guide sample numbers, domains, answers, or rationale source do not match");
 check(unique(questions.map((row) => row.id)), "Question IDs should be unique");
 check(unique(notes.map((row) => row.id)), "Note IDs should be unique");
 check(unique(modules.map((row) => row.id)) && modules.length === 5, "Expected five unique modules");
@@ -96,5 +104,5 @@ if (errors.length) {
   console.error(errors.map((error) => "- " + error).join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`Validated ${questions.length} questions (14 select-two), ${questions.reduce((total, q) => total + q.options.length, 0)} option explanations per mode, ${notes.length} notes, ${domainIds.length} domains, ${tagIds.size} concepts, and ${glossary.length} glossary terms.`);
+  console.log(`Validated ${timo.length} Timo questions (14 select-two), ${official.length} official samples, ${questions.reduce((total, q) => total + q.options.length, 0)} option explanations per mode, ${notes.length} notes, ${domainIds.length} domains, ${tagIds.size} concepts, and ${glossary.length} glossary terms.`);
 }

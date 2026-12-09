@@ -16,7 +16,7 @@ Append deltas to each indexed block. Read final cumulative usage and stop_reason
 
 ## Tiny example
 
-An unfinished tool argument can be previewed as provisional work, then parsed only when its block closes.
+A content_block_stop ends one block. A later message_stop ends the entire response, and the stop reason tells you whether the reply fit.
 
 ## Key rules
 
@@ -58,7 +58,7 @@ Put fragments together in sequence and read the last running total. If the line 
 
 ## Tiny example
 
-Wait for the entire stock lookup slip before asking the stockroom to act.
+Wait for the end of the whole packet. A chapter can end while the next chapter is still printing, and the last slip explains if the printer ran out of paper.
 
 ## Key rules
 

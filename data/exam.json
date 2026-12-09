@@ -3,8 +3,7 @@
   "code": "CCDV-F",
   "version": "1.1",
   "effective": "2026-12-07",
-  "provenance": "Exam facts supplied in the study brief. Timo’s cover also reports the code, version, effective date, item count and test duration.",
-  "guideStatus": "Needs verification — Anthropic’s official guide PDF was not among the supplied files.",
+  "provenance": "Anthropic’s Claude Certified Developer – Foundations Exam Guide, v1.1, effective December 7, 2026. Exam facts pp. 3 and 11–12; blueprint pp. 3–8; policies pp. 12–15.",
   "facts": {
     "items": 70,
     "scored": 60,
@@ -16,23 +15,18 @@
     "feeUSD": 125,
     "validityMonths": 12,
     "format": "Scenario-based multiple choice",
-    "unscoredIdentification": "Unidentified"
+    "unscoredIdentification": "Unidentified",
+    "delivery": "Online proctored or Pearson test center, per program policy",
+    "prerequisites": "None. The credential is awarded on exam performance.",
+    "selection": "Each question states how many responses to select.",
+    "results": "Pass/fail and total scaled score, with percent correct by domain for feedback."
   },
-  "missing": [
-    {
-      "title": "Official sample questions and rationales",
-      "detail": "TODO / needs verification — add the three samples after the official guide is supplied."
-    },
-    {
-      "title": "Retake rules",
-      "detail": "TODO / needs verification — consult the official guide for waiting periods, attempts and any other retake terms."
-    }
-  ],
   "sources": {
-    "brief": "Supplied study brief",
     "course": "Prep course (Anthropic Skilljar, Modules 1–5)",
     "timo": "Independent practice material (Timo), not from Anthropic.",
-    "sotnyk": "Independent study checklist (Dmytro Sotnyk)"
+    "sotnyk": "Independent study checklist (Dmytro Sotnyk)",
+    "guide": "Official exam guide (Anthropic, v1.1)",
+    "official": "Official exam guide (Anthropic) · Illustrative sample"
   },
   "domains": [
     {
@@ -40,56 +34,126 @@
       "title": "Applications and Integration",
       "short": "Integration",
       "weight": 20,
-      "color": "#285a8b"
+      "color": "#285a8b",
+      "guideNumber": 2,
+      "guidePages": "5",
+      "objectives": [
+        "Messages API Mechanics",
+        "Application Boundary and Surface Behavior",
+        "Configuration and SDLC Integration",
+        "Integration Resilience"
+      ]
     },
     {
       "id": "agents",
       "title": "Agents and Workflows",
       "short": "Agents",
       "weight": 17,
-      "color": "#74439a"
+      "color": "#74439a",
+      "guideNumber": 1,
+      "guidePages": "4–5",
+      "objectives": [
+        "Architecture and Runtime Selection",
+        "Agent SDK Construction and Hooks",
+        "Agent Pattern Diagnosis"
+      ]
     },
     {
       "id": "prompt",
       "title": "Prompt and Context Engineering",
       "short": "Prompt & context",
       "weight": 15,
-      "color": "#9b4b1d"
+      "color": "#9b4b1d",
+      "guideNumber": 6,
+      "guidePages": "7",
+      "objectives": [
+        "Context Management for Long-Running Sessions",
+        "Prompt Revision",
+        "Structured Output and Defensive Parsing",
+        "Grounding and Source Citation"
+      ]
     },
     {
       "id": "models",
       "title": "Model Selection and Optimization",
       "short": "Model selection",
       "weight": 12,
-      "color": "#16705d"
+      "color": "#16705d",
+      "guideNumber": 5,
+      "guidePages": "6",
+      "objectives": [
+        "Generation Mechanics and Model Options",
+        "Model Tier Selection and Release Planning",
+        "Cost Diagnosis and Optimization"
+      ]
     },
     {
       "id": "eval",
       "title": "Eval, Testing, and Debugging",
       "short": "Evaluation",
       "weight": 10,
-      "color": "#806311"
+      "color": "#806311",
+      "guideNumber": 4,
+      "guidePages": "6",
+      "objectives": [
+        "Evaluation Design",
+        "Failure-Mode Diagnosis"
+      ]
     },
     {
       "id": "tools",
       "title": "Tools and MCP",
       "short": "Tools & MCP",
       "weight": 10,
-      "color": "#2e6574"
+      "color": "#2e6574",
+      "guideNumber": 8,
+      "guidePages": "8",
+      "objectives": [
+        "Tool Design and Response Shaping",
+        "MCP Server Development and Integration",
+        "Capability Mechanism Selection"
+      ]
     },
     {
       "id": "security",
       "title": "Security and Safety",
       "short": "Security",
       "weight": 8,
-      "color": "#9d405d"
+      "color": "#9d405d",
+      "guideNumber": 7,
+      "guidePages": "7",
+      "objectives": [
+        "Prompt Injection and Jailbreak Defense",
+        "Deterministic Guardrails and Least Privilege",
+        "API Key and Credential Handling"
+      ]
     },
     {
       "id": "code",
       "title": "Claude Code",
       "short": "Claude Code",
       "weight": 8,
-      "color": "#514da1"
+      "color": "#514da1",
+      "guideNumber": 3,
+      "guidePages": "5–6",
+      "objectives": [
+        "Claude Code Operation",
+        "Claude Code Customization and Extension"
+      ]
     }
-  ]
+  ],
+  "policies": {
+    "retakeWaitDays": [
+      14,
+      30,
+      90
+    ],
+    "retakeMaxAttempts": 4,
+    "retakeRollingMonths": 12,
+    "registration": "Register through Anthropic Partner Academy, then continue to Pearson to select and schedule your exam.",
+    "rescheduling": "OnVUE appointments may be canceled or rescheduled up to 1 hour before the appointment. Test-center appointments require 48 hours. Later changes forfeit the exam fee.",
+    "identification": "Bring a valid, unexpired, government-issued photo ID. The name must exactly match your registration.",
+    "accommodations": "Request accommodations with Pearson and wait for approval before scheduling.",
+    "renewal": "Complete the free, non-proctored Partner Academy renewal assessment on time. A lapsed credential requires the full exam and fee. Anthropic may require a full retake after significant exam-content changes."
+  }
 }
