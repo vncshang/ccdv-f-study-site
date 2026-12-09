@@ -12,7 +12,7 @@ A text boundary helps Claude reason, while the host must enforce authority, secr
 
 ## How it works
 
-Separate instructions and input. Use least-privilege per-user credentials and authorization before actions. Block prohibited actions, require separate approval for allowed high-risk actions, and record audit evidence. Confirm data residency and agreement eligibility.
+Separate instructions from external content. Keep API keys on the server and give an integration a workspace-scoped key for its own environment. Use admin keys only for administration and rotate exposed keys. Check the user's authority before an action, enforce blocks on prohibited actions, require genuine approval for allowed high-risk actions, and keep audit evidence.
 
 ## Tiny example
 
@@ -62,7 +62,7 @@ Anyone can mark a package “open the safe.” Only the person with the right pa
 
 ## How it works
 
-Keep customer text in its own place. Check the person's rights at each risky step. Use limited passes and ask for an actual approval before allowed high-impact sharing.
+Treat customer text like mail someone handed you. Keep secret keys in the back office, use a different key for practice and live work, and replace any key that got exposed. Check the person’s rights before an action. Block actions they cannot take and require a real approval before sensitive sharing.
 
 ## Tiny example
 

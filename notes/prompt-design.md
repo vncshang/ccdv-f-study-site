@@ -12,7 +12,7 @@ Each resolves a distinct type of failure: role confusion, untrusted input, ambig
 
 ## How it works
 
-Look at actual failing cases, identify the missing structure, change one piece, and rerun the passing and failing cases.
+Start with a failing example and the expected result. Put stable application policy in system instructions and the current task or input in the user message. Validate the input before inserting it. Keep incoming text in a labeled data region and escape delimiters the application interprets. For unclear decisions, add an example of the boundary case. For malformed output, specify the legal shape and validate the response. Run the failing case and the examples that already passed to check for regressions.
 
 ## Tiny example
 
@@ -54,7 +54,7 @@ If a worksheet keeps coming back wrong, its missing box matters more than its le
 
 ## How it works
 
-Compare examples that pass and fail. Change one thing and see what happens to both kinds.
+Start with the worksheet that came back wrong. Put the rules that apply to every job above the current customer's request. Put the customer's words in their own box, and have your program check that the box accepts them as text. Show one close call if Claude keeps picking the wrong label. If it keeps filling in the wrong boxes, show the required form and have the program check it. Try the original failing case and earlier ones that worked.
 
 ## Tiny example
 

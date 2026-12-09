@@ -12,7 +12,7 @@ Review belongs before high-impact actions. User, project, local project, and adm
 
 ## How it works
 
-Separate tool availability from preapproval. Use team or managed controls for shared limits. Deny takes precedence. Inspect generated changes and verify effects before release.
+First identify the session’s files, tools, and settings scope. Use plan mode to inspect before changing an unfamiliar project and default when edits or commands need review. acceptEdits can approve routine working-directory changes, including some deletions. In automation, dontAsk denies a request that would otherwise prompt. Restrict available tools separately from preapproval, and apply shared or managed deny rules where enforcement is required.
 
 ## Tiny example
 
@@ -55,7 +55,7 @@ A helper can follow a plan and still touch the wrong area if you give it every t
 
 ## How it works
 
-Give the worker a small tool bag. Set shared no-entry rules for protected areas and check changes before they go out.
+First check which room the helper is working in, which tools are in the bag, and which rules apply there. Start in plan mode when you need to inspect a new project. A quicker editing mode can also let routine deletions through. If a background job has nobody to answer a prompt, give it only the tools and permissions needed for its task, and protect sensitive places with an enforced block.
 
 ## Tiny example
 

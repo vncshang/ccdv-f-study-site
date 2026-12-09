@@ -1,50 +1,23 @@
-import { domainTag, esc, practiceSources, sourceLine, table } from "./content.mjs";
-import { confidenceFlag, dueReviews, metrics, pendingReviews, percentage, rating, reviewTime } from "./progress.mjs";
+import { esc, practiceSources, sourceLine, table } from "./content.mjs";
+import { metrics, percentage } from "./progress.mjs";
 
 const summaryPercent = (score) => score.answered ? `${percentage(score.correct, score.answered)}%` : "—";
 const formatDate = (date) => new Intl.DateTimeFormat("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(date));
 
-function studyNext(ctx, scores) {
-  const due = dueReviews(ctx.state);
-  if (due.length) return {
-    title: "Revisit a concept today", detail: `${due.length} scheduled review${due.length === 1 ? " is" : "s are"} ready. Each pairs an earlier miss with a related question.`,
-    href: "#review", action: "Open review queue",
-  };
-  const domains = ctx.data.exam.domains.map((domain) => {
-    const row = scores.domains[domain.id];
-    const unread = ctx.data.notes.filter((note) => note.domains.includes(domain.id) && !ctx.state.read.includes(note.id));
-    const weakness = row.answered ? 1 - row.correct / row.answered : 1;
-    return { domain, row, unread, priority: domain.weight * weakness };
-  }).sort((a, b) => b.priority - a.priority || b.domain.weight - a.domain.weight);
-  const { domain, row, unread } = domains[0];
-  const misses = ctx.state.attempts.slice().reverse().filter((attempt) => !attempt.correct && ctx.data.q.get(attempt.qid).domain === domain.id);
-  const weakest = misses.flatMap((attempt) => ctx.data.q.get(attempt.qid).noteIds)
-    .map((id) => ctx.data.note.get(id)).find((note) => unread.includes(note)) ||
-    unread.find((note) => note.classification === "core") || unread[0];
-  if (weakest) return {
-    ...suggestNote(ctx, weakest, domain, row),
+function studyNext(ctx) {
+  const module = ctx.data.modules.find((item) => ctx.data.notes.some((note) =>
+    note.module === item.id && !ctx.state.read.includes(note.id)));
+  if (module) return {
+    title: module.title,
+    detail: module.overview.plain,
+    href: "#notes?module=" + module.id,
+    action: "Read module " + module.id,
   };
   return {
-    title: `Practice ${domain.short.toLowerCase()}`,
-    detail: misses.length ? "Try another question in this domain and compare its reasoning with the note." :
-      "Try the questions in this domain to see how the course concepts appear in a scenario.",
-    href: "#practice?domain=" + domain.id, action: "Start practice",
-  };
-}
-
-function suggestNote(ctx, selected, domain, score) {
-  let note = selected;
-  let prerequisite;
-  while ((prerequisite = note.prerequisites.find((id) => !ctx.state.read.includes(id)))) {
-    note = ctx.data.note.get(prerequisite);
-  }
-  return {
-    title: note.title,
-    detail: note !== selected ? `Start here to prepare for ${domain.title}, ${domain.weight}% of the official blueprint.` :
-      `${domain.title} accounts for ${domain.weight}% of the official blueprint. ${score.answered
-        ? "Use this topic to build on your practice." : "Open the warm-up before reading."}`,
-    href: "#note/" + note.id,
-    action: "Read the note",
+    title: "Practice a scenario",
+    detail: "Choose an answer and read the explanation for each option.",
+    href: "#practice",
+    action: "Open practice",
   };
 }
 
@@ -83,21 +56,12 @@ function domainProgress(ctx, scores) {
 
 export function dashboardView(ctx) {
   const scores = metrics(ctx.data, ctx.state);
-  const next = studyNext(ctx, scores);
-  const pending = pendingReviews(ctx.state);
-  const due = dueReviews(ctx.state);
-  const weak = ctx.data.exam.domains.filter((domain) => {
-    const row = scores.domains[domain.id];
-    return row.answered > 0 && row.correct < row.answered;
-  }).sort((a, b) => {
-    const aScore = scores.domains[a.id];
-    const bScore = scores.domains[b.id];
-    return b.weight * (1 - bScore.correct / bScore.answered) - a.weight * (1 - aScore.correct / aScore.answered);
-  }).slice(0, 3);
+  const next = studyNext(ctx);
+  const readModules = ctx.data.modules.filter((module) => ctx.data.notes
+    .filter((note) => note.module === module.id).every((note) => ctx.state.read.includes(note.id))).length;
   const stats = [
-    ["Notes read", ctx.state.read.length, `of ${ctx.data.notes.length} topics`, "#notes"],
+    ["Modules read", readModules, `of ${ctx.data.modules.length} modules`, "#notes"],
     ["Questions answered", scores.totalUnique, `of ${ctx.data.questions.length} practice questions`, "#practice"],
-    ["Reviews due", due.length, pending.length ? `${pending.length} scheduled in total` : "Your next reviews appear here", "#review"],
   ];
   return ctx.heading("", "Your study desk", ctx.data.exam.title,
     '<a class="button secondary" href="#notes">Browse notes →</a>') +
@@ -113,14 +77,10 @@ export function dashboardView(ctx) {
       ${domainProgress(ctx, scores)}
       <p class="source-line">${esc(ctx.data.exam.sources.guide)} · Blueprint weights apply to scored items. Accuracy uses all submitted answers.</p>
     </section><div class="dashboard-aside">
-      <section class="card"><h2>Where to focus</h2>
-        ${weak.length ? `<ul class="focus-list">${weak.map((domain) => `<li><a href="#practice?domain=${domain.id}&amp;missed=1">${domainTag(domain)}</a><strong>${summaryPercent(scores.domains[domain.id])}</strong></li>`).join("")}</ul>`
-          : "<p>Take a few practice questions to see which areas need another look.</p>"}
-        <a class="text-link" href="#review">View spaced review →</a></section>
-      <section class="card"><h2>Accuracy by concept</h2><p>See how you’re doing on the topics inside each domain.</p><a class="text-link" href="#progress">View concept progress →</a></section>
       <section class="card source-card"><h2>Study sources</h2>
         ${sourceLine(ctx.data.exam.sources.guide)}${sourceLine(ctx.data.exam.sources.course)}${sourceLine(ctx.data.exam.sources.timo)}
-        <a class="text-link" href="#caveats">Conflicts &amp; caveats →</a></section>
+        <a class="text-link" href="#caveats">Exam guide and sources →</a></section>
+      ${scores.totalUnique ? '<section class="card"><a class="text-link" href="#progress">Accuracy by concept →</a></section>' : ""}
     </div></div>`;
 }
 

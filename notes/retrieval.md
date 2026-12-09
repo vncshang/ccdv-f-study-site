@@ -12,7 +12,7 @@ Correct information must reach the model with enough context and clear attributi
 
 ## How it works
 
-Use stable metadata such as property ID for hard filters. Preserve section titles and test the retrieved passages independently of the answer.
+Supply the full document set when it fits the budget and stays current. Retrieve only relevant passages when the collection is large, expensive to send, or changes often. Use stable metadata such as property ID for hard filters, preserve section titles, and test the retrieved passages independently of the answer.
 
 ## Tiny example
 
@@ -42,7 +42,7 @@ When two hotels sound alike, a good answer still needs the right hotel's rule bo
 
 ## How it works
 
-Use the booking number to pick the hotel first. Keep the manual name and chapter with each excerpt.
+Give Claude the whole booklet when it is short and current. For a large or frequently updated library, fetch only the useful pages. Use the booking number to pick the hotel first, and keep the manual name and chapter with each excerpt.
 
 ## Tiny example
 

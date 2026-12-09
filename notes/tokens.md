@@ -12,7 +12,7 @@ Sizing the complete request helps predict validation errors, cut-off replies, an
 
 ## How it works
 
-An oversized input is rejected before generation. If generation reaches the window ceiling, the course describes a partial response with model_context_window_exceeded on current models.
+An oversized input is rejected before generation. If generation reaches the window ceiling, the course describes a partial response with model_context_window_exceeded on current models. The separate max_tokens setting caps the size of the reply. Check the stop reason before deciding whether to make the request smaller or allow a longer answer.
 
 ## Tiny example
 
@@ -42,7 +42,7 @@ If the space is taken up by old material, the new answer can get cut off.
 
 ## How it works
 
-Think of a desk shared by the papers you bring and the papers you create. Measure both piles before starting.
+Think of a desk shared by the papers you bring and the papers you create. You can also set a page limit for the answer. If the reply cuts off, check whether it hit that page limit or whether the whole desk ran out of space.
 
 ## Tiny example
 

@@ -12,7 +12,7 @@ A parseable number can still be wrong, and a required string can force fabricati
 
 ## How it works
 
-Give legal absent values such as null where the receiving system needs the key. Check cross-field facts in code and handle incomplete or refused generations separately.
+Give legal absent values such as null where the receiving system needs the key. Check the stop reason for a refusal or an incomplete reply before using the result. Parse the structured response, validate the required fields and types, and check cross-field facts in code. If a free-text fallback fails a check, report the problem or hold it for review before taking action.
 
 ## Tiny example
 
@@ -51,7 +51,7 @@ A neatly written tax amount can still be the wrong amount.
 
 ## How it works
 
-Give a blank box a legal “no value” choice, and compare numbers against something you already know.
+Give a blank box a legal “no value” choice. Check whether Claude finished the form before reading its boxes. Then check that each box contains the right kind of answer and compare the numbers against something you already know. If an ordinary written reply cannot pass those checks, pause it before the program uses it.
 
 ## Tiny example
 

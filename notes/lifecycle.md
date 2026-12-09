@@ -12,7 +12,7 @@ Release quality and post-release recovery depend on the same observable requirem
 
 ## How it works
 
-Map outcomes to tests, capture a baseline, release gradually when available, monitor the actual failure risk, and keep a rollback path.
+Map outcomes to tests and measure the current baseline. A limited release lets you check what the revised integration actually did for a small group. Use an audit of the real result when the risk concerns a consequential action, and keep the prior version ready for rollback.
 
 ## Tiny example
 
@@ -50,7 +50,7 @@ An approval to build a bridge cannot stand in for checking that the finished bri
 
 ## How it works
 
-Test the expected outcomes first, start with a small audience, and keep the last working setup ready.
+Test the expected outcomes first. Let a small audience use the new version and check what actually happened to those requests. If a refund went wrong, check the refund record. Keep the last working setup ready so you can switch back.
 
 ## Tiny example
 

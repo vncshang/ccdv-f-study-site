@@ -1,7 +1,9 @@
-import { domainTag, esc, modeControls, practiceSources, questionLabel, sourceLine, table, verifyTag, wordTools } from "./content.mjs";
+import { esc, modeControls, sourceLine, table } from "./content.mjs";
 
 const moduleLink = (id) => "#notes?module=" + id;
 const topicAnchor = (id) => "topic-" + id;
+const prose = new Set(["What it is", "Why it matters", "How it works", "What would break without this rule?"]);
+const sectionLabels = { "Tiny example": "Example", "Common traps": "Common trap" };
 
 function modulePicker(data, selected) {
   return `<nav class="module-picker" aria-label="Study modules">
@@ -17,14 +19,13 @@ function notesPage(ctx, moduleId) {
     domain: ctx.route.query.get("domain") || "",
     q: ctx.route.query.get("q") || "",
   };
-  return ctx.heading("", "Study notes", "Choose a module and read straight through. Hover or tap a dotted term for its meaning.") +
-    sourceLine(ctx.data.exam.sources.course) + modulePicker(ctx.data, module.id) +
-    `<form class="notes-search card" data-form="note-filters" role="search">
+  return ctx.heading("", "Study notes", "Plain and Exam cover the same topics. Hover or tap a dotted term for its meaning.") +
+    modulePicker(ctx.data, module.id) +
+    `<form class="notes-search" data-form="note-filters" role="search">
       <input type="hidden" name="module" value="${module.id}">
-      <label>Find a topic<input type="search" name="q" placeholder="Search all notes" value="${esc(filter.q)}"></label>
-      <label>Domain<select name="domain"><option value="">All domains</option>
-        ${ctx.data.exam.domains.map((item) => `<option value="${item.id}" ${item.id === filter.domain ? "selected" : ""}>${esc(item.title)}</option>`).join("")}
-      </select></label>
+      ${filter.domain ? `<input type="hidden" name="domain" value="${esc(filter.domain)}">` : ""}
+      <label for="notes-query">Find a topic</label>
+      <input id="notes-query" type="search" name="q" placeholder="Search all notes" value="${esc(filter.q)}">
     </form><div id="notes-matches">${notesMatches(ctx, filter)}</div>`;
 }
 
@@ -55,105 +56,82 @@ export function notesMatches(ctx, filter) {
       .some((value) => value.toLowerCase().includes(search));
   });
   const blueprint = domain ? `<section class="card blueprint-objectives">
-    <h2>Guide domain ${domain.guideNumber} · ${esc(domain.title)}</h2>
+    <h2>${esc(domain.title)}</h2>
     <p>About ${domain.weight}% of scored items on the official blueprint.</p>
-    <ul>${domain.objectives.map((objective) => `<li>${data.text(objective)}</li>`).join("")}</ul>
+    ${objectiveList(data, domain)}
     ${sourceLine(`${data.exam.sources.guide} · pp. ${domain.guidePages}`)}</section>` : "";
-  return blueprint + `<section class="card search-results"><h2>Matching notes</h2>
+  return blueprint + `<section class="card search-results"><h2>Matching topics</h2>
     <p class="muted" aria-live="polite">${matches.length} ${matches.length === 1 ? "topic" : "topics"}</p>
     ${matches.length ? `<ul class="topic-list">${matches.map((note) => `<li>
-      <div class="topic-text"><a href="#note/${note.id}">${esc(note.title)}</a>
-        <p class="muted">Module ${note.module} · ${note.classification === "core" ? "Blueprint-core" : "Extra detail"}</p>
-        <div class="domain-line">${note.domains.map((id) => domainTag(data.domains.get(id))).join("")}</div></div>
-      <span class="topic-read ${ctx.state.read.includes(note.id) ? "done" : ""}">${ctx.state.read.includes(note.id) ? "✓ Read" : "→"}</span>
-    </li>`).join("")}</ul>` : '<p>Try a shorter search or a different domain.</p>'}
-    <a class="text-link" href="${moduleLink(module.id)}">Back to module ${module.id} →</a></section>`;
+      <div class="topic-text"><a href="#note/${note.id}">${esc(note.title)}</a></div>
+      <span class="muted">Module ${note.module}</span>
+    </li>`).join("")}</ul>` : '<p>Try a shorter search.</p>'}
+    <a class="text-link" href="${moduleLink(module.id)}">Open module ${module.id} →</a></section>`;
 }
 
-function warmup(data, module) {
-  return `<section id="module-warmup" class="card reader-warmup">
-    <h3>Terms-first warm-up</h3>
-    <div class="warmup-grid">${module.warmup.map((id) => {
-      const term = data.terms.get(id);
-      return `<div><strong><button type="button" class="term" data-term="${id}">${esc(term.term)}</button></strong>
-        <p>${esc(term.definition)}</p></div>`;
-    }).join("")}</div></section>`;
+export function objectiveList(data, domain) {
+  return `<dl class="exam-objectives">${domain.objectives.map(({ title, noteIds }) => `<div>
+    <dt>${data.text(title)}</dt>
+    <dd><ul aria-label="Related readings">${noteIds.map((id) => `<li><a href="#note/${id}">${esc(data.note.get(id).title)}</a></li>`).join("")}</ul></dd>
+  </div>`).join("")}</dl>`;
 }
 
-function quickRecall(ctx, module) {
-  const next = ctx.data.modules.find((item) => item.id === module.id + 1);
-  return `<section id="module-recall" class="card reader-recall"><h3>Quick recall</h3>
-    <ul>${module.recall.map((line) => `<li>${ctx.data.text(line)}</li>`).join("")}</ul>
-    ${next ? `<a class="button secondary" href="${moduleLink(next.id)}">Next module →</a>` :
-      '<a class="button secondary" href="#practice">Open practice →</a>'}</section>`;
+function topicLink(note) {
+  return `<a class="text-link" href="#note/${note.id}" data-scroll="${topicAnchor(note.id)}">${esc(note.title)}</a>`;
 }
 
-function topicLink(note, withinModule) {
-  return `<a class="text-link" href="#note/${note.id}" ${withinModule ? `data-scroll="${topicAnchor(note.id)}"` : ""}>${esc(note.title)}</a>`;
-}
-
-function topicPrerequisites(ctx, note) {
-  const prereqs = note.prerequisites.map((id) => ctx.data.note.get(id));
-  const unread = prereqs.some(({ id }) => !ctx.state.read.includes(id));
-  return `<div class="reader-prereq" data-prereq-block>
-    ${prereqs.length ? `<p class="prereq-hint" data-read-first ${unread ? "" : "hidden"}>Read the earlier topics first if this feels unfamiliar.</p>
-    <ul class="prereq-list">${prereqs.map((item) => `<li>${topicLink(item, item.module === note.module)}
-      <small data-prereq-state="${item.id}">${ctx.state.read.includes(item.id) ? "✓ Read" : "Earlier topic"}</small></li>`).join("")}</ul>` : ""}
-    <div class="chip-row">${note.terms.map((id) => `<a class="chip" href="#glossary?term=${id}">${esc(ctx.data.terms.get(id).term)}</a>`).join("")}</div>
-  </div>`;
-}
-
-function topicCard(ctx, note, mode) {
-  const data = ctx.data;
+function readerTopic(data, note, mode) {
   const sections = data.pages.get(note.id)[mode];
-  const [rules] = sections.filter((section) => section.title === "Key rules");
-  const order = [rules, ...sections.filter((section) => section !== rules)];
-  const related = data.questions.filter((q) => q.noteIds.includes(note.id));
-  const read = ctx.state.read.includes(note.id);
-  return `<article class="card reader-topic" id="${topicAnchor(note.id)}" aria-labelledby="title-${note.id}" data-word-zone data-note-id="${note.id}">
-    <div class="reader-topic-head"><div><h3 id="title-${note.id}" tabindex="-1">${data.text(note.title)}</h3>
-      <div class="domain-line">${note.domains.map((id) => domainTag(data.domains.get(id))).join("")}
-        <span class="chip">${note.classification === "core" ? "Blueprint-core" : "Extra detail"}</span>
-      </div></div><button type="button" class="button secondary" data-action="mark-read" data-value="${note.id}" aria-pressed="${read}">${read ? "✓ Marked as read" : "Mark as read"}</button></div>
-    <div class="reader-source">${sourceLine(`Prep course · Module ${note.module}, lines ${note.sourceLines}`)}
-      ${note.guidePages ? sourceLine(`Official guide · pp. ${note.guidePages}`) : ""}${note.verify ? verifyTag : ""}</div>
-    ${topicPrerequisites(ctx, note)}${wordTools()}
-    <div class="note-sections" data-learning>${order.map((section) => {
-      const caution = section.title.startsWith("Watch Out");
-      return `<section class="note-section${section === rules ? " key-rules" : ""}${caution ? " watch-out" : ""}">
-        <h4>${data.text(section.title)}</h4>${section.body ? table(section, data.text) :
-          `<p>${section.bold ? "<strong>" + data.text(section.text) + "</strong>" : data.text(section.text)}</p>`}</section>`;
-    }).join("")}</div>
-    <section class="related-note"><h4>Try the concept</h4>
-      ${related.length ? sourceLine(related.some((q) => q.source === "official") ? practiceSources(data.exam) : data.exam.sources.timo) + `<div class="chip-row">${related.map((q) =>
-        `<a class="chip" href="#practice/${q.id}">${questionLabel(q)} ↗</a>`).join("")}</div>` :
-        `<a class="text-link" href="#practice?domain=${note.domains[0]}">Practice this domain →</a>`}
-    </section>
+  const rule = sections.find((section) => section.title === "Key rules");
+  const [start, ...body] = sections.filter((section) => section !== rule);
+  const text = data.text;
+  return `<article class="reader-topic" id="${topicAnchor(note.id)}" aria-labelledby="title-${note.id}" data-note-id="${note.id}">
+    <h3 id="title-${note.id}" tabindex="-1">${text(note.title)}</h3>
+    <div class="note-sections" data-learning>
+      <p class="reader-lead">${text(start.text)}</p>
+      <p class="reader-rule"><strong>${text(rule.text)}</strong></p>
+      ${body.map((section) => {
+        if (prose.has(section.title)) return `<p>${text(section.text)}</p>`;
+        const title = sectionLabels[section.title] ?? section.title;
+        const scenario = section.title.startsWith("Watch Out");
+        return `<section class="note-section${scenario ? " watch-out" : ""}">
+          <h4>${text(title)}</h4>${section.body ? table(section, text) : `<p>${text(section.text)}</p>`}</section>`;
+      }).join("")}
+    </div>
   </article>`;
 }
 
+function quickRecall(ctx, module, notes, mode) {
+  const next = ctx.data.modules.find((item) => item.id === module.id + 1);
+  const read = notes.every((note) => ctx.state.read.includes(note.id));
+  return `<section id="module-recall" class="reader-recall"><h3>Quick recall</h3>
+    <ul>${(mode === "plain" ? module.plainRecall : module.recall).map((line) => `<li>${ctx.data.text(line)}</li>`).join("")}</ul>
+    <div class="reader-finish"><button type="button" class="button secondary" data-action="mark-module" data-value="${module.id}" aria-pressed="${read}">${read ? "✓ Module marked as read" : "Mark module as read"}</button>
+      ${next ? `<a class="button secondary" href="${moduleLink(next.id)}">Next module →</a>` : ""}</div>
+    <p class="source-line reader-sources">Prep course Module ${module.id} · <a href="#caveats">Exam objectives and sources</a></p>
+  </section>`;
+}
+
 function moduleReader(ctx, module) {
-  const notes = ctx.data.notes.filter((note) => note.module === module.id);
-  const read = notes.filter((note) => ctx.state.read.includes(note.id)).length;
+  const data = ctx.data;
+  const notes = data.notes.filter((note) => note.module === module.id);
   const mode = ctx.state.preferences.noteMode;
-  const href = moduleLink(module.id);
-  const jump = (id, label) => `<a class="text-link" href="${href}" data-scroll="${id}">${label}</a>`;
   return `<section class="reader" aria-labelledby="module-title">
-    <header class="card module-heading"><div><p class="eyebrow">Module ${module.id}</p>
-      <h2 id="module-title">${ctx.data.text(module.title)}</h2></div>
-      <span class="pill" data-module-progress="${module.id}" aria-live="polite">${read}/${notes.length} read</span></header>
-    <div class="reader-toolbar">
-      <nav aria-label="Module shortcuts">${jump("module-warmup", "Warm-up")}${jump(topicAnchor(notes[0].id), "First topic")}${jump("module-recall", "Quick recall")}</nav>
-      ${modeControls(mode, "module")}
+    <header class="module-heading"><h2 id="module-title">${data.text(module.title)}</h2></header>
+    <div class="reader-toolbar">${modeControls(mode, "module")}</div>
+    <div class="note-layout reader-layout">
+      <div class="reader-flow card">
+        <section id="module-overview" class="reader-overview" aria-label="Module overview">
+          <p>${data.text(module.overview[mode])}</p>
+          <h3>For the exam</h3>
+          <ul>${module.focus[mode].map((line) => `<li>${data.text(line)}</li>`).join("")}</ul>
+        </section>
+        ${notes.map((note) => readerTopic(data, note, mode)).join("")}
+        ${quickRecall(ctx, module, notes, mode)}
+      </div>
+      <aside class="on-page reader-index" aria-label="Topics in this module"><h3>In this module</h3>
+        <ul>${notes.map((note) => `<li>${topicLink(note)}</li>`).join("")}
+          <li><a class="text-link" href="${moduleLink(module.id)}" data-scroll="module-recall">Quick recall</a></li></ul></aside>
     </div>
-    <label class="reader-jump">Jump to a topic<select data-topic-jump><option value="">Choose a topic</option>
-      ${notes.map((note) => `<option value="${topicAnchor(note.id)}">${esc(note.title)}</option>`).join("")}</select></label>
-    <div class="note-layout reader-layout"><div class="reader-flow">
-      ${warmup(ctx.data, module)}
-      ${notes.map((note) => topicCard(ctx, note, mode)).join("")}
-      ${quickRecall(ctx, module)}
-    </div>
-    <aside class="card on-page reader-index"><h3>In this module</h3>
-      <ol>${notes.map((note) => `<li>${topicLink(note, true)}</li>`).join("")}</ol></aside></div>
   </section>`;
 }

@@ -38,10 +38,10 @@
       "guideNumber": 2,
       "guidePages": "5",
       "objectives": [
-        "Messages API Mechanics",
-        "Application Boundary and Surface Behavior",
-        "Configuration and SDLC Integration",
-        "Integration Resilience"
+        { "title": "Messages API Mechanics", "noteIds": ["api-basics", "tool-loop", "streaming", "media", "thinking", "prompt-cache", "structured-output", "batches"] },
+        { "title": "Application Boundary and Surface Behavior", "noteIds": ["prompt-design", "structured-output", "agent-memory", "project-guidance", "trust-boundaries"] },
+        { "title": "Configuration and SDLC Integration", "noteIds": ["project-guidance", "skills-plugins", "lifecycle", "deployment"] },
+        { "title": "Integration Resilience", "noteIds": ["retries", "streaming", "media"] }
       ]
     },
     {
@@ -53,9 +53,9 @@
       "guideNumber": 1,
       "guidePages": "4–5",
       "objectives": [
-        "Architecture and Runtime Selection",
-        "Agent SDK Construction and Hooks",
-        "Agent Pattern Diagnosis"
+        { "title": "Architecture and Runtime Selection", "noteIds": ["workflow", "agent-cost"] },
+        { "title": "Agent SDK Construction and Hooks", "noteIds": ["workflow", "project-guidance", "hooks", "tool-loop"] },
+        { "title": "Agent Pattern Diagnosis", "noteIds": ["tool-loop", "context", "agent-memory", "project-guidance"] }
       ]
     },
     {
@@ -67,10 +67,10 @@
       "guideNumber": 6,
       "guidePages": "7",
       "objectives": [
-        "Context Management for Long-Running Sessions",
-        "Prompt Revision",
-        "Structured Output and Defensive Parsing",
-        "Grounding and Source Citation"
+        { "title": "Context Management for Long-Running Sessions", "noteIds": ["context", "agent-memory", "project-guidance"] },
+        { "title": "Prompt Revision", "noteIds": ["prompt-design", "shots", "eval-design"] },
+        { "title": "Structured Output and Defensive Parsing", "noteIds": ["structured-output", "retries"] },
+        { "title": "Grounding and Source Citation", "noteIds": ["retrieval"] }
       ]
     },
     {
@@ -82,9 +82,9 @@
       "guideNumber": 5,
       "guidePages": "6",
       "objectives": [
-        "Generation Mechanics and Model Options",
-        "Model Tier Selection and Release Planning",
-        "Cost Diagnosis and Optimization"
+        { "title": "Generation Mechanics and Model Options", "noteIds": ["tokens", "sampling", "thinking"] },
+        { "title": "Model Tier Selection and Release Planning", "noteIds": ["model-basics", "model-routing", "deployment"] },
+        { "title": "Cost Diagnosis and Optimization", "noteIds": ["agent-cost", "prompt-cache", "batches", "tokens"] }
       ]
     },
     {
@@ -96,8 +96,8 @@
       "guideNumber": 4,
       "guidePages": "6",
       "objectives": [
-        "Evaluation Design",
-        "Failure-Mode Diagnosis"
+        { "title": "Evaluation Design", "noteIds": ["eval-design", "testing-tracing"] },
+        { "title": "Failure-Mode Diagnosis", "noteIds": ["testing-tracing", "retries"] }
       ]
     },
     {
@@ -109,9 +109,9 @@
       "guideNumber": 8,
       "guidePages": "8",
       "objectives": [
-        "Tool Design and Response Shaping",
-        "MCP Server Development and Integration",
-        "Capability Mechanism Selection"
+        { "title": "Tool Design and Response Shaping", "noteIds": ["tool-loop", "workflow"] },
+        { "title": "MCP Server Development and Integration", "noteIds": ["mcp", "authentication"] },
+        { "title": "Capability Mechanism Selection", "noteIds": ["mcp", "skills-plugins"] }
       ]
     },
     {
@@ -123,9 +123,9 @@
       "guideNumber": 7,
       "guidePages": "7",
       "objectives": [
-        "Prompt Injection and Jailbreak Defense",
-        "Deterministic Guardrails and Least Privilege",
-        "API Key and Credential Handling"
+        { "title": "Prompt Injection and Jailbreak Defense", "noteIds": ["defenses", "trust-boundaries"] },
+        { "title": "Deterministic Guardrails and Least Privilege", "noteIds": ["defenses", "hooks", "code-permissions"] },
+        { "title": "API Key and Credential Handling", "noteIds": ["authentication", "defenses", "trust-boundaries"] }
       ]
     },
     {
@@ -137,8 +137,8 @@
       "guideNumber": 3,
       "guidePages": "5–6",
       "objectives": [
-        "Claude Code Operation",
-        "Claude Code Customization and Extension"
+        { "title": "Claude Code Operation", "noteIds": ["project-guidance", "code-permissions"] },
+        { "title": "Claude Code Customization and Extension", "noteIds": ["skills-plugins", "project-guidance", "hooks"] }
       ]
     }
   ],

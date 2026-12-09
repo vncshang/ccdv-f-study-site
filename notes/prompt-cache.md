@@ -12,7 +12,7 @@ Stable repeats can cost less. Cached inputs still occupy context, and writes and
 
 ## How it works
 
-Keep frequent, stable content first and changing content later. Verify thresholds, usage, and current modes. The course describes a five-minute default lifetime refreshed on a hit, and a higher-cost one-hour option.
+Keep stable material first. Use one breakpoint when there is one shared opening, layered breakpoints when different parts stay useful on different schedules, or an advancing breakpoint when a conversation grows and its earlier messages still match. Verify thresholds and track cache reads as well as writes. The course describes a five-minute default lifetime refreshed on a hit and a higher-cost one-hour option.
 
 ## Tiny example
 
@@ -51,7 +51,7 @@ That can save effort when many requests share the same opening pages.
 
 ## How it works
 
-Keep the common manual on top. Add each customer's new question afterward. Reuse the saved opening before it expires.
+Keep the common manual on top and add new questions afterward. Use one marker for one shared opening, two markers if a customer’s policy changes on a different schedule, or move a marker forward as a conversation grows while its earlier pages stay the same. Reuse the saved opening before it expires.
 
 ## Tiny example
 

@@ -51,6 +51,17 @@ Unit and functional checks passed, but the end-to-end flow failed as output cros
 | Integration | A boundary or handoff | Run the complete user workflow |
 | End-to-end | The result the user sees | Inspect the trace to locate a failing step |
 
+## Diagnose the failure you see
+
+| Evidence in the trace | What to check next |
+| --- | --- |
+| A fact is unsupported | Compare the answer with the supplied sources. Check retrieval and require evidence or a not-found response. |
+| HTTP success with refusal | Read stop_reason. Surface the refusal through the app’s separate failure path. |
+| A required action never ran | Check tool availability, permission rules, and the handoff before changing the prompt. |
+| A fact disappeared in a long session | Check what survived compaction or handoff. Restore exact details from the stored source. |
+| The reply no longer fits the expected format | Inspect the actual reply, then validate its schema and route invalid or incomplete replies to a safe fallback. |
+| The same input produces different wording | Repeat the eval and check the behavior that matters. |
+
 <!-- plain -->
 
 ## What it is
@@ -101,3 +112,14 @@ Both desks passed their own practice run. The form changed shape as it moved bet
 | Functional | One feature's intended output | Check its real neighboring component |
 | Integration | A boundary or handoff | Run the complete user workflow |
 | End-to-end | The result the user sees | Inspect the trace to locate a failing step |
+
+## Diagnose the failure you see
+
+| What happened | What to check next |
+| --- | --- |
+| The answer includes a made-up detail | Check the right page. If the detail is missing, say so. |
+| The service took the request and Claude declined | Handle the decline as its own result. |
+| The helper skipped a required action | Check whether the action was available and allowed, and whether the job ever reached that step. |
+| A detail vanished halfway through | Find the original record and bring back the detail the helper needs. |
+| The answer no longer fits the form | Check what came back, and hold any reply that fails the checks. |
+| The wording changes between attempts | Try several times and compare whether the task was done well. |

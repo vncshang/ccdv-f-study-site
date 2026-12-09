@@ -12,7 +12,7 @@ Access, repeated payload size, token cost, and identification affect the choice.
 
 ## How it works
 
-Fetch private content in the authorized backend and send supported data. Keep stored file IDs in sync with deletes. Label each image or document with its role, and measure real input size.
+Fetch private content in the authorized backend. Validate the actual file type and the endpoint's size and format rules. With the Files API, upload a supported file, keep the returned file ID, and use it in the matching message block. A PDF belongs in a document block and a photo belongs in an image block. For an unsupported format, extract or convert the needed material into a supported form. Label each attachment and keep its source details for citations. If a request fails, check the upload, the file ID and access, then the block type. Repair invalid input before resubmitting it.
 
 ## Tiny example
 
@@ -50,7 +50,7 @@ A street address behind a locked door is no use unless the receiver is allowed i
 
 ## How it works
 
-Have the company's own program fetch the private file, then send its content or a valid upload ticket. Label every photo beside the picture.
+Have the company's own program fetch the private file. Check the actual file and how much the receiver can open. An upload gives you a claim ticket for later. Put a PDF's ticket in the document slot and a photo's ticket in the picture slot. When the receiver can't read a file, turn the parts you need into pages or text it can read. Keep the original name with the material so you can show where it came from. If a file fails, check the ticket, who can use it, and which slot it went into before sending the request again.
 
 ## Tiny example
 

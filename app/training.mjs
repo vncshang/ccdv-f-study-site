@@ -51,59 +51,48 @@ function sampleQuestion(ctx, pool, avoid) {
   return available.find((q) => (draw -= weight(q)) < 0) ?? available.at(-1);
 }
 
-function makeAttempt(question, key, reviewId = null) {
+function makeAttempt(question, key) {
   return { key, qid: question.id, order: shuffle(question.options.map((option) => option.id)),
-    choices: [], confidence: null, feedback: null, reviewId };
+    choices: [], confidence: null, feedback: null };
 }
 
 export function practiceView(ctx) {
   const { parts, path, query } = ctx.route;
-  const reviewId = parts[1] === "review" ? parts[2] : null;
-  const review = ctx.state.reviews.find((item) => item.id === reviewId);
   const selected = ctx.data.q.get(parts[1]);
   const pool = candidates(ctx);
   const key = path + "?" + query.toString();
   const nextHref = "#practice" + (query.size ? "?" + query.toString() : "");
-  const intro = ctx.heading("Practice", review ? "Spaced review" : "Practice questions",
-    review ? "Work through a related question and check your reasoning."
-      : "Work one question at a time. Check the reasoning behind each answer.");
+  const intro = ctx.heading("Practice", "Practice questions", "Work one question at a time. Check the reasoning behind each answer.");
   const header = intro + sourceLine(query.get("source")
     ? ctx.data.exam.sources[query.get("source")] ?? practiceSources(ctx.data.exam)
     : practiceSources(ctx.data.exam));
   let current = ctx.view.practice;
   if (current?.key !== key) {
-    const question = review ? ctx.data.q.get(review.question) : selected || sampleQuestion(ctx, pool);
-    current = question ? makeAttempt(question, key, reviewId) : null;
+    const question = selected || sampleQuestion(ctx, pool);
+    current = question ? makeAttempt(question, key) : null;
     ctx.view.practice = current;
-  }
-  if (reviewId && (!review || (review.done && !current?.feedback) || review.due > Date.now())) {
-    return header + `<div class="card empty"><h2>${review?.done ? "Review completed" : "This review is unavailable"}</h2>
-      <p>${review?.due > Date.now() ? "This question will unlock on its scheduled day." : "Open your review queue to see what’s due."}</p>
-      <a class="button secondary" href="#review">Back to review queue</a></div>`;
   }
   if (!current) {
     return header + practiceFilters(ctx) + `<div class="card empty"><h2>No questions match these filters</h2>
       <p>Change the filters to see more questions.</p><a href="#practice" class="button secondary">Clear filters</a></div>`;
   }
   const q = ctx.data.q.get(current.qid);
-  return header + (reviewId ? `<p><a class="text-link" href="#review">← Review queue</a></p>` : practiceFilters(ctx)) +
+  return header + practiceFilters(ctx) +
     `<div class="practice-layout">
       <article class="card question" data-word-zone>
-        ${questionTop(ctx, q, review ? "Scheduled review" : `${pool.length} available`,
-          bookmarkButton(ctx, q))}
+        ${questionTop(ctx, q, `${pool.length} available`, bookmarkButton(ctx, q))}
         <div data-learning>
           ${questionBody(ctx, q, current.order, current.choices, Boolean(current.feedback))}
           ${current.feedback ? feedback(ctx, q, current.order, current.feedback) : ""}
         </div>
         ${wordTools()}
         ${current.feedback
-          ? `<div class="question-actions">${reviewId ? '<a href="#review" class="button primary">Back to review queue</a>' :
-            '<button type="button" class="button primary" data-action="practice-next">Next question →</button>'}
-            ${!reviewId ? '<button type="button" class="button secondary" data-action="practice-repeat">Try this question again</button>' : ""}</div>`
+          ? `<div class="question-actions"><button type="button" class="button primary" data-action="practice-next">Next question →</button>
+            <button type="button" class="button secondary" data-action="practice-repeat">Try this question again</button></div>`
           : `${confidence(current.confidence)}
             <div class="question-actions"><button id="check-answer" type="button" class="button primary" data-action="practice-check" ${current.choices.length === q.select ? "" : "disabled"}>Check answer</button>
             <span id="choice-count" class="muted" aria-live="polite">${current.choices.length} of ${q.select} selected</span>
-            ${reviewId ? "" : `<a href="${esc(nextHref)}" class="text-link" data-action="practice-next">Skip question</a>`}</div>`}
+            <a href="${esc(nextHref)}" class="text-link" data-action="practice-next">Skip question</a></div>`}
       </article>
     </div>`;
 }
@@ -147,7 +136,6 @@ function feedback(ctx, question, order, answer, blank = false) {
   const mode = ctx.state.preferences.mode;
   const flag = confidenceFlag(answer.correct, answer.confidence);
   const text = ctx.data.text;
-  const plans = ctx.state.reviews.filter((row) => row.origin === question.id && !row.done);
   const status = answer.correct ? "Correct" : blank ? "Unanswered" : "Incorrect";
   return `<section class="feedback" tabindex="-1" id="answer-feedback" aria-label="Answer feedback">
     <div class="feedback-head"><div><p class="result-tag ${answer.correct ? "success" : "miss"}">${status}</p>
@@ -165,7 +153,7 @@ function feedback(ctx, question, order, answer, blank = false) {
     <div class="related-note"><strong>${answer.correct ? "Concepts in this question" : "Concepts to review"}</strong>
       <div class="chip-row">${question.concepts.map((id) => `<span class="chip">${esc(ctx.data.concepts[id])}</span>`).join("")}</div>
       <ul>${question.noteIds.map((id) => `<li><a class="text-link" href="#note/${id}">${esc(ctx.data.note.get(id).title)} →</a></li>`).join("")}</ul>
-      ${!answer.correct && plans.length ? '<p><a class="text-link" href="#review">See your scheduled follow-ups →</a></p>' : ""}</div>
+      </div>
     <div class="source-foot">${sourceLine(`${ctx.data.exam.sources[question.source]} · Question p. ${question.pages.question} · rationale p. ${question.pages.answer}.`)}
     ${question.verify ? verifyTag : ""}</div>
   </section>`;
@@ -337,7 +325,7 @@ export function trainingAction(ctx, control) {
     }
     case "practice-check":
       if (current?.feedback || current?.choices.length !== q.select) return true;
-      current.feedback = record(ctx.data, ctx.state, q, current.choices, current.confidence, current.reviewId ? "review" : "practice", { reviewId: current.reviewId });
+      current.feedback = record(ctx.state, q, current.choices, current.confidence, "practice");
       ctx.persist();
       ctx.paint({ focus: "#answer-feedback" });
       return true;

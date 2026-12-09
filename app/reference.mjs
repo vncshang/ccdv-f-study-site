@@ -1,56 +1,5 @@
-import { domainTag, esc, practiceSources, questionLabel, sourceLine, table, verifyTag } from "./content.mjs";
-import { attemptsByQuestion, confidenceFlag, dueReviews, pendingReviews, rating, reviewTime } from "./progress.mjs";
-
-export function reviewView(ctx) {
-  const queue = pendingReviews(ctx.state);
-  const due = dueReviews(ctx.state);
-  const pending = queue.filter((row) => !due.includes(row));
-  const item = (row, ready) => {
-    const origin = ctx.data.q.get(row.origin);
-    const question = ctx.data.q.get(row.question);
-    return `<li class="review-item"><div><strong>${esc(ctx.data.concepts[origin.concepts[0]])}</strong>
-      <p>Day ${row.interval} · ${questionLabel(question)} · ${esc(ready ? "Ready now" : reviewTime(row.due))}</p></div>
-      ${ready ? `<a class="button secondary" href="#practice/review/${encodeURIComponent(row.id)}">Review</a>` :
-        '<span class="pill">Scheduled</span>'}</li>`;
-  };
-  return ctx.heading("", "Spaced review", "When you miss a question, the study desk queues related practice for days 1, 3, and 7.",
-      '<a class="button secondary" href="#practice">Open practice →</a>') + sourceLine(practiceSources(ctx.data.exam)) +
-    `<div class="two-col"><section class="card"><div class="card-top"><h2>Due now</h2><span class="pill">${due.length}</span></div>
-      ${due.length ? `<ul class="review-list">${due.map((row) => item(row, true)).join("")}</ul>` : '<p class="muted">You have no reviews due right now.</p>'}</section>
-    <section class="card"><div class="card-top"><h2>Upcoming</h2><span class="pill">${pending.length}</span></div>
-      ${pending.length ? `<ul class="review-list">${pending.map((row) => item(row, false)).join("")}</ul>` : '<p class="muted">Future review questions will appear here as you practice.</p>'}</section></div>`;
-}
-
-export function mistakesView(ctx) {
-  const flagged = ctx.route.parts[1] === "confidence";
-  const rows = [...attemptsByQuestion(ctx.state)].flatMap(([qid, attempts]) => {
-    const misses = attempts.filter((row) => !row.correct);
-    const ratings = attempts.filter((row) => confidenceFlag(row.correct, row.confidence));
-    if (!(flagged ? ratings.length : misses.length)) return [];
-    return [{ q: ctx.data.q.get(qid), misses, ratings, last: attempts.at(-1),
-      recency: (flagged ? ratings : misses).at(-1).at }];
-  }).sort((a, b) => b.recency - a.recency);
-  return ctx.heading("", "Mistakes notebook", "Keep a quick note about what tripped you up and return to it later.",
-      '<a class="button primary" href="#practice?missed=1">Retry missed questions →</a>') + sourceLine(practiceSources(ctx.data.exam)) +
-    `<nav class="route-tabs" aria-label="Notebook views"><a class="${flagged ? "" : "active"}" href="#mistakes" ${flagged ? "" : 'aria-current="page"'}>Missed questions</a>
-      <a class="${flagged ? "active" : ""}" href="#mistakes/confidence" ${flagged ? 'aria-current="page"' : ""}>Confidence flags</a></nav>
-    ${rows.length ? rows.map(({ q, misses, ratings, last }) => `<article class="card mistake">
-      <div class="card-top"><div><h2>${questionLabel(q)}</h2>${domainTag(ctx.data.domains.get(q.domain))}</div>
-      <a class="button secondary" href="#practice/${q.id}">Try again →</a></div>
-      <p>${esc(q.stem.length > 200 ? q.stem.slice(0, 200).replace(/\s+\S*$/, "") + "…" : q.stem)}</p>
-      <div class="chip-row">
-        ${misses.length ? `<span class="chip">${misses.length} miss${misses.length === 1 ? "" : "es"}</span>` : ""}
-        ${last.correct && misses.length ? '<span class="chip">Correct on last try</span>' : ""}
-        ${[...new Set(ratings.map((attempt) => confidenceFlag(attempt.correct, attempt.confidence)))].map((key) =>
-          `<span class="confidence-flag">${rating[key]}</span>`).join("")}
-      </div>
-      <div class="chip-row">${q.noteIds.map((id) => `<a class="text-link" href="#note/${id}">${esc(ctx.data.note.get(id).title)} ↗</a>`).join("")}</div>
-      <form class="reflection" data-form="reflection" data-id="${q.id}"><label for="reflection-${q.id}">Why I missed it</label>
-        <input type="text" id="reflection-${q.id}" maxlength="220" name="text" value="${esc(ctx.state.reflections[q.id] || "")}" placeholder="One line for next time">
-        <button type="submit" class="button secondary">Save note</button><span class="muted reflection-status" aria-live="polite"></span></form>
-    </article>`).join("") : `<div class="card empty"><h2>${flagged ? "No confidence flags yet" : "Your notebook is empty"}</h2>
-    <p>${flagged ? "Choose a confidence rating before checking an answer. Confident misses and lucky guesses will appear here." : "Missed questions will appear after you check your answers."}</p><a class="button secondary" href="#practice">Try a question</a></div>`}`;
-}
+import { esc, practiceSources, sourceLine, table, verifyTag } from "./content.mjs";
+import { objectiveList } from "./notes.mjs";
 
 export function glossaryView(ctx) {
   const saved = ctx.route.parts[1] === "saved";
@@ -76,7 +25,7 @@ export function glossaryMatches(ctx, search = "", saved = false, termId = "") {
   const matching = search.trim().toLowerCase();
   if (saved) {
     const terms = ctx.state.unknown.filter((item) => item.text.toLowerCase().includes(matching)).sort((a, b) => b.added - a.added);
-    if (!terms.length) return `<section class="card empty"><h2>${matching ? "No matching saved terms" : "Nothing saved yet"}</h2><p>Use “I don’t know this word” on a note or question to save a word or phrase here.</p></section>`;
+    if (!terms.length) return `<section class="card empty"><h2>${matching ? "No matching saved terms" : "Nothing saved yet"}</h2><p>Save a dotted term from its definition, or use “I don’t know this word” in Practice.</p></section>`;
     return `<p class="muted match-count" aria-live="polite">${terms.length} saved</p><div class="glossary-grid">${terms.map((item) => {
       const entry = ctx.data.findTerm(item.text);
       return `<article class="card glossary-card"><div class="card-top"><h2>${esc(item.text)}</h2>
@@ -88,22 +37,14 @@ export function glossaryMatches(ctx, search = "", saved = false, termId = "") {
   }
   const terms = ctx.data.glossary.filter((term) => termId ? term.id === termId :
     [term.term, term.definition, ...term.aliases].some((text) => text.toLowerCase().includes(matching)));
-  if (!terms.length) return '<div class="card empty"><h2>No matching terms</h2><p>Try a shorter search or save the phrase from a note or question.</p></div>';
+  if (!terms.length) return '<div class="card empty"><h2>No matching terms</h2><p>Try a shorter search or save the phrase from a definition or a practice question.</p></div>';
   return `<p class="muted match-count" aria-live="polite">${terms.length} term${terms.length === 1 ? "" : "s"}</p>
     <div class="glossary-grid">${terms.slice(0, ctx.view.glossaryLimit).map(definitionCard).join("")}</div>
     ${terms.length > ctx.view.glossaryLimit ? '<p><button type="button" class="button secondary" data-action="more-terms">Show more terms</button></p>' : ""}`;
 }
 
-export function trapsView(ctx) {
-  return ctx.heading("", "Trap patterns", "Look for the reasoning error that makes a tempting option miss the requirement.") +
-    sourceLine(ctx.data.exam.sources.timo) + `<div class="two-col">${ctx.data.reference.traps.map((trap) => `<article class="card reference-card">
-      <h2>${esc(ctx.data.trapLabels[trap.id])}</h2><p>${ctx.data.text(trap.explanation)}</p><div class="chip-row">
-      ${trap.examples.map((number) => `<a class="chip" href="#practice/timo-${String(number).padStart(2, "0")}">Timo #${number} ↗</a>`).join("")}
-      </div></article>`).join("")}</div>`;
-}
-
 export function cheatView(ctx) {
-  const mode = ctx.state.preferences.mode;
+  const mode = ctx.state.preferences.noteMode;
   return ctx.heading("", "Cheat sheet", "Decision tables for the trade-offs that appear across the course.",
       '<button type="button" class="button primary" data-action="print">Print cheat sheet</button>') +
     sourceLine(ctx.data.exam.sources.course) +
@@ -119,6 +60,12 @@ export function cheatView(ctx) {
 export function caveatView(ctx) {
   const { exam } = ctx.data;
   const policy = exam.policies;
+  const coverage = `<section class="card exam-coverage"><h2>Exam objectives</h2>
+    <p>Find the readings for each objective in the official blueprint. Percentages show the share of scored questions in each domain.</p>
+    <div class="exam-coverage-grid">${[...exam.domains].sort((a, b) => a.guideNumber - b.guideNumber).map((domain) => `<section>
+      <h3>${esc(domain.title)} <span>· ${domain.weight}%</span></h3>
+      ${objectiveList(ctx.data, domain)}</section>`).join("")}</div>
+    ${sourceLine(exam.sources.guide + " · pp. 4–8")}</section>`;
   const policies = `<section class="card exam-policies"><h2>Exam policies</h2>
     <p>${esc(policy.registration)}</p><dl>
       <div><dt>After a failed attempt</dt><dd>Wait ${policy.retakeWaitDays[0]} days after the first, ${policy.retakeWaitDays[1]} after the second, and ${policy.retakeWaitDays[2]} after the third.</dd></div>
@@ -128,8 +75,8 @@ export function caveatView(ctx) {
       <div><dt>Accommodations</dt><dd>${esc(policy.accommodations)}</dd></div>
       <div><dt>Renewal</dt><dd>${esc(policy.renewal)}</dd></div>
     </dl>${sourceLine(exam.sources.guide + " · pp. 12–15")}</section>`;
-  return ctx.heading("", "Conflicts & caveats", "Check source authority and version-specific details when two explanations appear to disagree.") +
-    policies + `<div class="caveat-list">${ctx.data.reference.caveats.map((row) => `<article class="card reference-card">
+  return ctx.heading("", "Exam guide and sources") +
+    coverage + policies + `<div class="caveat-list">${ctx.data.reference.caveats.map((row) => `<article class="card reference-card">
       <div class="card-top"><h2>${esc(row.title)}</h2><span class="pill ${row.kind === "Needs verification" ? "attention" : ""}">${esc(row.kind)}</span></div>
       <p>${ctx.data.text(row.detail)}</p>${sourceLine(row.source)}${row.verify ? verifyTag : ""}
     </article>`).join("")}</div>`;
@@ -146,11 +93,11 @@ export function settingsView(ctx) {
       ${group("size", "Text size", [["standard", "Standard"], ["large", "Large"], ["larger", "Larger"]])}
       ${group("noteMode", "Notes default", [["exam", "Exam"], ["plain", "Plain"]])}
       ${group("mode", "Answer explanation default", [["exam", "Exam"], ["plain", "Plain"]])}
-    </div><div class="card"><h2>Progress backup</h2><p>Export a JSON file to move your progress to another browser. Keep the file private. It includes your saved terms and mistake notes. Import replaces the progress on this device.</p>
+    </div><div class="card"><h2>Progress backup</h2><p>Export a JSON file to move your progress to another browser. Keep the file private. It includes your saved terms and study progress. Import replaces the progress on this device.</p>
       <div class="question-actions"><button type="button" class="button primary" data-action="export">Export progress</button>
         <button type="button" class="button secondary" data-action="pick-import">Import progress</button>
         <input type="file" id="import-progress" accept=".json,application/json" hidden></div><p id="settings-status" aria-live="polite"></p>
-    </div><div class="card reset-card"><h2>Reset progress</h2><p>Clear reads, answers, the current mock, bookmarks, reflections, and saved terms on this device.</p>
+    </div><div class="card reset-card"><h2>Reset progress</h2><p>Clear reading progress, answers, the current mock, bookmarks, and saved terms on this device.</p>
         <button type="button" class="button danger" data-action="reset">Reset progress</button>
     </div>${sourceLine(ctx.data.exam.sources.course + " · " + ctx.data.exam.sources.timo)}`;
 }

@@ -6,7 +6,7 @@ import {
   activeQuestion, mockReviewView, mockView, navigateFilters, practiceView, selectionChanged, tickMock, trainingAction,
 } from "./training.mjs";
 import {
-  caveatView, cheatView, glossaryMatches, glossaryView, mistakesView, reviewView, settingsView, trapsView,
+  caveatView, cheatView, glossaryMatches, glossaryView, settingsView,
 } from "./reference.mjs";
 import { mountTerms } from "./terms.mjs";
 
@@ -14,20 +14,19 @@ const menuGroups = [
   { label: "Study", links: [
     ["dashboard", "Dashboard", "⌂"], ["notes", "Study notes", "▤"],
     ["practice", "Practice", "◉"], ["mock", "Mock exam", "◷"],
-    ["review", "Spaced review", "↺"], ["mistakes", "Mistakes notebook", "◇"],
   ] },
   { label: "Reference", links: [
-    ["traps", "Trap patterns", "△"], ["cheat", "Cheat sheet", "▦"], ["glossary", "Glossary", "Aa"],
-    ["caveats", "Conflicts & caveats", "ⓘ"], ["settings", "Settings", "⚙"],
+    ["glossary", "Glossary", "Aa"], ["cheat", "Cheat sheet", "▦"], ["settings", "Settings", "⚙"],
   ] },
 ];
 
 const views = {
   dashboard: dashboardView, notes: notesView, note: noteView, practice: practiceView, mock: mockView,
-  "mock-review": mockReviewView, mistakes: mistakesView, review: reviewView, progress: progressView,
-  glossary: glossaryView, traps: trapsView, cheat: cheatView, caveats: caveatView, settings: settingsView,
+  "mock-review": mockReviewView, progress: progressView,
+  glossary: glossaryView, cheat: cheatView, caveats: caveatView, settings: settingsView,
 };
 const navFor = { note: "notes", "mock-review": "mock", progress: "dashboard" };
+const previousRoutes = new Map([["review", "practice"], ["mistakes", "practice"], ["traps", "cheat"]]);
 const main = document.querySelector("#main");
 const nav = document.querySelector("#site-nav");
 const navigationButton = document.querySelector(".nav-toggle");
@@ -43,6 +42,8 @@ function readRoute() {
   const [path, search] = (location.hash.slice(1) || "dashboard").split("?", 2);
   try {
     const parts = path.split("/").map(decodeURIComponent);
+    const replacement = previousRoutes.get(parts[0]);
+    if (replacement) return { name: replacement, path: replacement, parts: [replacement], query: new URLSearchParams() };
     const known = Object.hasOwn(views, parts[0]);
     if (known) return { name: parts[0], path, parts, query: new URLSearchParams(search) };
   } catch (error) {
@@ -62,12 +63,12 @@ function renderShell(ctx) {
     if (link.hash.slice(1) === active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  const label = menuGroups.flatMap((group) => group.links).find(([id]) => id === active)?.[1] || "Dashboard";
+  const label = menuGroups.flatMap((group) => group.links).find(([id]) => id === active)?.[1] ||
+    (ctx.route.name === "caveats" ? "Exam guide" : "Dashboard");
   document.querySelector("#breadcrumb").innerHTML = `<span class="breadcrumb-code">CCDV-F</span><span class="breadcrumb-slash" aria-hidden="true">/</span><span>${esc(label)}</span>`;
   document.title = label + " · Claude Study Desk";
   const isDark = ctx.state.preferences.theme === "dark";
-  quickActions.innerHTML = `<a class="saved-quick" href="#glossary/saved">My terms <span>${ctx.state.unknown.length}</span></a>
-    <button type="button" class="icon-button theme-switch" data-action="theme" aria-label="${isDark ? "Switch to light theme" : "Switch to dark theme"}" title="${isDark ? "Light theme" : "Dark theme"}">${isDark ? "☀" : "☾"}</button>`;
+  quickActions.innerHTML = `<button type="button" class="icon-button theme-switch" data-action="theme" aria-label="${isDark ? "Switch to light theme" : "Switch to dark theme"}" title="${isDark ? "Light theme" : "Dark theme"}">${isDark ? "☀" : "☾"}</button>`;
   warning.hidden = !ctx.warning;
   warning.textContent = ctx.warning;
 }
@@ -88,8 +89,6 @@ function setup(data) {
       ctx.warning = saveProgress(ctx.state);
       warning.hidden = !ctx.warning;
       warning.textContent = ctx.warning;
-      const count = quickActions.querySelector(".saved-quick span");
-      if (count) count.textContent = ctx.state.unknown.length;
     },
     say(message) {
       cancelAnimationFrame(announceFrame);
@@ -124,7 +123,7 @@ function setup(data) {
   const resetTerms = mountTerms(ctx);
   nav.innerHTML = menuGroups.map(({ label, links }) => `<div class="nav-group"><p>${esc(label)}</p>${links.map(([id, title, icon]) =>
     `<a href="#${id}"><span class="nav-icon" aria-hidden="true">${icon}</span><span>${esc(title)}</span></a>`).join("")}</div>`).join("");
-  document.querySelector("#footer").innerHTML = '<span>Claude Study Desk</span><a href="#caveats">Study sources</a>';
+  document.querySelector("#footer").innerHTML = '<span>Claude Study Desk</span><a href="#caveats">Exam guide and sources</a>';
   navigationButton.addEventListener("click", () => setMenu(navigationButton.getAttribute("aria-expanded") === "false"));
   nav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenu(false);
@@ -183,16 +182,25 @@ function click(ctx, event) {
       return;
     case "mode": {
       const reader = setting === "module";
-      const topic = reader ? [...ctx.main.querySelectorAll("[data-note-id]")]
-        .find((item) => item.getBoundingClientRect().bottom > 100) : null;
-      const topBefore = topic?.getBoundingClientRect().top;
+      const sections = reader && window.scrollY ? [...ctx.main.querySelectorAll(".reader-flow > [id]")] : [];
+      const jumpOffset = sections.length ? parseFloat(getComputedStyle(sections[0]).scrollMarginTop) : 0;
+      const readingLine = Math.max(control.getBoundingClientRect().bottom + 12, jumpOffset + 1);
+      const section = sections.find((item) => item.getBoundingClientRect().bottom > readingLine);
+      const topBefore = section?.getBoundingClientRect().top;
       ctx.state.preferences[reader ? "noteMode" : "mode"] = value;
       ctx.persist();
-      ctx.paint({ focus: `[data-action="mode"][data-target="${setting}"][data-value="${value}"]` });
-      if (topic && topBefore < 0) {
-        const replacement = document.getElementById(topic.id);
-        if (replacement) window.scrollBy(0, replacement.getBoundingClientRect().top - topBefore);
+      const focus = `[data-action="mode"][data-target="${setting}"][data-value="${value}"]`;
+      if (!reader) {
+        ctx.paint({ focus });
+        return;
       }
+      ctx.paint();
+      if (section) {
+        const replacement = document.getElementById(section.id).getBoundingClientRect();
+        const targetTop = Math.max(topBefore, readingLine - replacement.height + 12);
+        window.scrollBy(0, replacement.top - targetTop);
+      }
+      ctx.main.querySelector(focus).focus({ preventScroll: true });
       return;
     }
     case "preference":
@@ -200,26 +208,14 @@ function click(ctx, event) {
       ctx.persist();
       ctx.paint({ focus: `[data-action="preference"][data-target="${setting}"][data-value="${value}"]` });
       return;
-    case "mark-read": {
-      if (ctx.state.read.includes(value)) ctx.state.read = ctx.state.read.filter((id) => id !== value);
-      else ctx.state.read.push(value);
-      const read = ctx.state.read.includes(value);
+    case "mark-module": {
+      const ids = ctx.data.notes.filter((note) => String(note.module) === value).map((note) => note.id);
+      const read = !ids.every((id) => ctx.state.read.includes(id));
+      ctx.state.read = read ? [...new Set([...ctx.state.read, ...ids])] : ctx.state.read.filter((id) => !ids.includes(id));
       ctx.persist();
       control.setAttribute("aria-pressed", String(read));
-      control.textContent = read ? "✓ Marked as read" : "Mark as read";
-      const progress = ctx.main.querySelector("[data-module-progress]");
-      if (progress) {
-        const notes = ctx.data.notes.filter((note) => String(note.module) === progress.dataset.moduleProgress);
-        progress.textContent = `${notes.filter((note) => ctx.state.read.includes(note.id)).length}/${notes.length} read`;
-      }
-      for (const status of ctx.main.querySelectorAll("[data-prereq-state]")) {
-        status.textContent = ctx.state.read.includes(status.dataset.prereqState) ? "✓ Read" : "Earlier topic";
-      }
-      for (const hint of ctx.main.querySelectorAll("[data-read-first]")) {
-        hint.hidden = [...hint.parentElement.querySelectorAll("[data-prereq-state]")]
-          .every((status) => ctx.state.read.includes(status.dataset.prereqState));
-      }
-      ctx.say(read ? "Note marked as read." : "Note marked unread.");
+      control.textContent = read ? "✓ Module marked as read" : "Mark module as read";
+      ctx.say(read ? "Module marked as read." : "Module marked unread.");
       return;
     }
     case "remove-term":
@@ -293,24 +289,12 @@ function submit(ctx, event) {
   event.preventDefault();
   if (form.dataset.form === "practice-filters") navigateFilters(ctx, form);
   if (form.dataset.form === "note-filters" || form.dataset.form === "glossary-search") search(ctx, form.elements.q);
-  if (form.dataset.form === "reflection") {
-    const text = form.elements.text.value.trim();
-    if (text) ctx.state.reflections[form.dataset.id] = text;
-    else delete ctx.state.reflections[form.dataset.id];
-    ctx.persist();
-    form.querySelector(".reflection-status").textContent = text ? "Saved" : "Cleared";
-  }
 }
 
 async function change(ctx, event) {
   const input = event.target;
-  if (input.matches("[data-topic-jump]")) {
-    if (input.value) jumpTo(input.value);
-    input.value = "";
-  }
-  else if (input.name === "choice") selectionChanged(ctx, input);
+  if (input.name === "choice") selectionChanged(ctx, input);
   else if (input.form?.dataset.form === "practice-filters") navigateFilters(ctx, input.form);
-  else if (input.form?.dataset.form === "note-filters" && input.matches("select")) search(ctx, input);
   else if (input.id === "import-progress" && input.files.length) {
     const status = ctx.main.querySelector("#settings-status");
     const file = input.files[0];

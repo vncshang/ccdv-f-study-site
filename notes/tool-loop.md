@@ -20,7 +20,7 @@ Describe that order_id takes an order identifier and show a valid example. Ask f
 
 ## Key rules
 
-**Name tools specifically, describe when they fit, and return all matching results together. Limit oversized responses.**
+**Give each tool a specific description and a small schema. Return all matching results together and include only fields the model can act on. When a call fails, signal is_error and explain what input or condition will allow recovery.**
 
 ## Common traps
 
@@ -67,7 +67,7 @@ Print “Order number, such as A403” on the lookup slip. If someone writes a n
 
 ## Key rules
 
-**Make button names clear and attach every receipt to its request.**
+**Give each button a clear purpose and ask for just the information it needs. Attach each receipt to its request. A useful error receipt says what was missing and how the next request can succeed.**
 
 ## Common traps
 

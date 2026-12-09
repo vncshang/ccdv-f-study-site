@@ -1,5 +1,12 @@
 [
   {
+    "id": "context-command",
+    "term": "/context",
+    "aliases": [],
+    "definition": "A command in Claude Code that shows how much room the current conversation uses and what takes up that room.",
+    "analogy": "Looking in your suitcase to see which items take up the most space."
+  },
+  {
     "id": "mcp-json",
     "term": ".mcp.json",
     "aliases": [
@@ -164,6 +171,15 @@
     ],
     "definition": "A way for Claude to choose how much reasoning a problem needs within the applicable settings.",
     "analogy": "A helper pausing longer for a difficult puzzle."
+  },
+  {
+    "id": "admin-key",
+    "term": "Admin key",
+    "aliases": [
+      "admin keys"
+    ],
+    "definition": "A credential meant for managing platform settings or resources. Routine application requests use a narrower credential.",
+    "analogy": "The master key issued only to building managers."
   },
   {
     "id": "agent",
@@ -3995,6 +4011,16 @@
     "analogy": "The table and folders assigned to one worker."
   },
   {
+    "id": "workspace-key",
+    "term": "Workspace-scoped key",
+    "aliases": [
+      "workspace-scoped API key",
+      "workspace-scoped keys"
+    ],
+    "definition": "A credential limited to a particular workspace. Give the app the narrow credential for the environment and work it actually needs.",
+    "analogy": "A key to one office instead of the master key for the building."
+  },
+  {
     "id": "xml",
     "term": "XML tags",
     "aliases": [
@@ -4024,6 +4050,20 @@
     ],
     "definition": "An agreement about covered request data being discarded under stated terms. Exact coverage depends on the service and setup.",
     "analogy": "A desk using an order slip to do the job and disposing of it afterward."
+  },
+  {
+    "id": "agent-tool",
+    "term": "Agent tool",
+    "aliases": [],
+    "definition": "An action in Claude Code that assigns a separate helper part of a job.",
+    "analogy": "A team lead handing a colleague a task with its own short instructions."
+  },
+  {
+    "id": "remote-control",
+    "term": "Remote Control",
+    "aliases": [],
+    "definition": "A Claude Code feature that lets you follow or guide a job from another device while the job keeps running on your computer.",
+    "analogy": "Changing the song on your home stereo from your phone."
   },
   {
     "id": "zero-shot",

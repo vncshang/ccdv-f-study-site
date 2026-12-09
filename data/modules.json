@@ -2,16 +2,6 @@
   {
     "id": 1,
     "title": "Model and API foundations",
-    "warmup": [
-      "token",
-      "context-window",
-      "sampling",
-      "model",
-      "reasoning-mode",
-      "few-shot",
-      "api",
-      "sdk"
-    ],
     "recall": [
       "Tokens account for the whole request and the reply",
       "A full context window needs a shorter input or smaller job",
@@ -19,21 +9,35 @@
       "Choose a model and its thinking setting separately",
       "Show worked examples when a format or edge case needs one",
       "Use a live call for an immediate answer and an offline batch when the work can wait"
+    ],
+    "overview": {
+      "plain": "A request has a limited amount of room, and the same question can get different wording each time. This module explains why, then follows a request from an app to Claude and back.",
+      "exam": "Understand generation mechanics and request delivery before tuning a model. Token budgets, sampling, model selection, thinking effort, prompt examples, and response timing are separate decisions."
+    },
+    "focus": {
+      "plain": [
+        "Tell whether a reply finished, hit its reply limit, or ran out of room for the whole request.",
+        "Choose a Claude model, how much thinking it should do, and how many examples the task needs.",
+        "Pick a full reply, a live stream, or a background batch based on when the result is needed."
+      ],
+      "exam": [
+        "Distinguish a context-window overflow from a reply capped by max_tokens.",
+        "Choose model tier, thinking effort, and prompting examples independently, then measure the outcome.",
+        "Match synchronous, streaming, and asynchronous batch delivery to the user’s latency requirements."
+      ]
+    },
+    "plainRecall": [
+      "Count the room for the question, old messages, and the answer together.",
+      "A reply can stop at its own length limit even when the entire request still has space.",
+      "Two replies can use different words and both be right.",
+      "Pick the Claude model and the amount of thinking separately.",
+      "Show an example when it can teach the exact shape you want.",
+      "Choose a background batch when the work can wait."
     ]
   },
   {
     "id": 2,
     "title": "Prompting, agents and tool use",
-    "warmup": [
-      "system-prompt",
-      "xml",
-      "schema",
-      "tool-use",
-      "streaming",
-      "workflow",
-      "memory",
-      "compaction"
-    ],
     "recall": [
       "A structural prompt fix is often smaller than adding more instructions",
       "Pass thinking blocks back untouched in a tool turn where required",
@@ -43,21 +47,39 @@
       "Use a fixed workflow for known steps and a bounded agent when the path varies",
       "Put approval before irreversible consequences",
       "Match live media and offline batches to the deadline"
+    ],
+    "overview": {
+      "plain": "Follow one request from directions to a finished answer. When Claude needs outside information, the app may do a job for it, send the result back, and decide what can happen next.",
+      "exam": "Design a complete Claude integration. Diagnose prompts, validate structured output, handle full message and tool lifecycles, and choose what context and state to retain."
+    },
+    "focus": {
+      "plain": [
+        "Fix the part of the instructions that caused the mistake. Check both the answer’s shape and whether its values make sense.",
+        "Wait for the whole reply before acting. Return each outside job’s result to the matching request.",
+        "Let a fixed recipe handle predictable work and put a person’s approval before actions with serious consequences.",
+        "Give Claude the evidence it needs for the current job, and write down details that must survive the next session."
+      ],
+      "exam": [
+        "Identify the failed instruction, example, input boundary, or output constraint and verify the revision with a regression eval.",
+        "Distinguish block completion from message completion and return all matching client tool results in the next user turn.",
+        "Select workflow or agent and an appropriate runtime, then bound execution and enforce consequential approvals.",
+        "Choose context engineering, durable memory, and an ingestion or batch pattern based on workload and provenance."
+      ]
+    },
+    "plainRecall": [
+      "Keep the request directions separate from the customer’s message.",
+      "Check an answer’s format before trusting its numbers.",
+      "Hand back the same sealed thinking slip when a tool turn requires it.",
+      "Finish the whole reply before you run a requested action.",
+      "Give each job the relevant evidence and keep important records outside the conversation.",
+      "Use a fixed recipe when you already know the steps.",
+      "Put approval before the action it controls.",
+      "Use the delivery method that fits the time someone can wait."
     ]
   },
   {
     "id": 3,
     "title": "Claude Code, MCP and integration",
-    "warmup": [
-      "claude-code",
-      "permission-mode",
-      "claude-md",
-      "hook",
-      "skill",
-      "plugin",
-      "mcp",
-      "transport"
-    ],
     "recall": [
       "Match approval frequency to the risk and apply deny rules centrally",
       "Keep universal project facts in CLAUDE.md and narrower guidance with paths",
@@ -66,21 +88,37 @@
       "Choose MCP transport by where the service runs, then choose who loads it",
       "Cache a stable prefix to reduce repeated processing",
       "Separate credentials from shared configuration and test the full connection"
+    ],
+    "overview": {
+      "plain": "When several files or settings point in different directions, ask who set the rule and what it actually controls. The same question helps when you choose a reusable procedure or connect to another service.",
+      "exam": "Operate Claude Code, scope instructions and permissions, and choose a capability mechanism. Match MCP transport and authentication to where the tool runs and who uses it."
+    },
+    "focus": {
+      "plain": [
+        "Separate which tools exist, which requests may run without asking, and which are blocked.",
+        "Choose where to put project directions, a repeatable recipe, a shared package, or a rule that must run.",
+        "Decide whether the app should use a small built-in action, a custom action, a Skill, or tools offered by an MCP server.",
+        "Put reusable instructions first for caching and protect the credentials used for any shared connection."
+      ],
+      "exam": [
+        "Distinguish tool availability, permission mode, allow/deny rules, and managed enforcement.",
+        "Place universal guidance and narrow rules correctly. Choose Skills, hooks, plugins, or subagents based on when they run and what they carry.",
+        "Select built-in tools, custom tools, Skills, or MCP based on capability ownership, reuse, and discovery.",
+        "Choose local stdio or reachable HTTP, protect connector credentials, and place cache breakpoints on reusable prefixes."
+      ]
+    },
+    "plainRecall": [
+      "Give Claude only the actions the job needs and protect sensitive actions with an enforced rule.",
+      "Put shared project directions where everyone gets them and narrow rules where they apply.",
+      "Use a saved recipe for a repeatable job and an automatic check for a rule that must happen.",
+      "Choose the connection based on where the service runs.",
+      "A cached opening matches only when the saved part stays the same.",
+      "Keep sign-in details out of shared instructions and files."
     ]
   },
   {
     "id": 4,
     "title": "Evals, production engineering and security",
-    "warmup": [
-      "eval",
-      "golden-set",
-      "rubric",
-      "llm-as-judge",
-      "regression",
-      "backoff",
-      "latency",
-      "prompt-injection"
-    ],
     "recall": [
       "Define pass criteria before release",
       "Use code for exact checks and calibrate an independent judge for open-ended quality",
@@ -89,21 +127,37 @@
       "Measure cost and latency where each agent spends them",
       "Separate instructions, credentials, and untrusted content",
       "Apply controls before a consequential action and keep audit evidence"
+    ],
+    "overview": {
+      "plain": "Start with evidence. Check what the app sent, what Claude returned, and what the app did next. Those three clues tell you whether to fix a test, a request, a retry, or a permission.",
+      "exam": "Use evals and traces to identify failure modes and assign a corrective control. Compare reliability, quality, cost, and latency using the actual workload."
+    },
+    "focus": {
+      "plain": [
+        "Match the test to the task. Use code for facts it can check and a calibrated judge for answers people could reasonably phrase differently.",
+        "Follow the evidence to locate the cause. Wait and retry only when the same request has a real chance of working.",
+        "Choose a model and cost fix after checking which requirement and which cost are driving the decision.",
+        "Keep untrusted text away from decisions about credentials, sensitive data, and actions."
+      ],
+      "exam": [
+        "Choose exact matching, deterministic checks, or an LLM-as-judge calibrated against human labels.",
+        "Use traces to distinguish model failures from integration failures and separate retriable errors from refusals or invalid requests.",
+        "Measure the dominant cost driver and compare model candidates against quality, cost, and latency requirements.",
+        "Layer prompt and data isolation, least privilege, validation, and deterministic enforcement before sensitive actions."
+      ]
+    },
+    "plainRecall": [
+      "Define what counts as success before running a test.",
+      "Use code for exact checks and compare judge ratings with human examples.",
+      "Find the first step where the evidence goes wrong.",
+      "Wait before retrying a busy service. Repair a bad request before resending it.",
+      "Measure where the money and time go before changing models.",
+      "Use just enough access for each action and enforce limits before anything sensitive happens."
     ]
   },
   {
     "id": 5,
     "title": "Reuse, deployment and regulated systems",
-    "warmup": [
-      "accelerator",
-      "parameterization",
-      "lifecycle",
-      "deployment-platform",
-      "pinned-id",
-      "bedrock",
-      "vertex-ai",
-      "trust-boundary"
-    ],
     "recall": [
       "Package reusable work with assumptions, tests, and audit evidence",
       "Confirm rights and give maintainers a runnable contribution",
@@ -112,6 +166,30 @@
       "Pick a platform around existing identity, residency and workload needs",
       "Version what ships and keep rollback ready",
       "Treat each handoff as its own trust boundary"
+    ],
+    "overview": {
+      "plain": "A steady release starts with what the customer needs, then checks whether the chosen service, data rules, and named version can meet those needs. A reusable package should make those choices clear for the next team.",
+      "exam": "Translate requirements into platform, release, and compliance decisions. Package reusable artifacts, pin and evaluate revisions, and enforce trust boundaries between components."
+    },
+    "focus": {
+      "plain": [
+        "Pick where the work runs using feature support and data rules. Compare time and cost among the choices the customer can actually use.",
+        "Name the exact version, test it against real requirements, and know when to switch back.",
+        "Write down what a reusable package assumes, and check what happens whenever data passes to another service."
+      ],
+      "exam": [
+        "Choose the deployment surface by governance, region, capability support, latency, and total cost.",
+        "Pin compatible versions, gate release with measurable requirements, and verify rollback on live signals.",
+        "Document reusable artifacts and enforce data, identity, and approval boundaries at each handoff."
+      ]
+    },
+    "plainRecall": [
+      "Package the work with the settings it needs, a runnable example, and a way to check it.",
+      "Turn customer needs into rules you can measure.",
+      "Choose a platform that meets hard data and feature requirements.",
+      "Pin the version and check how a change behaves before widening its use.",
+      "Keep a way to return to the last good version.",
+      "Give each step only the data and authority it needs."
     ]
   }
 ]

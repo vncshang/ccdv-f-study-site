@@ -16,12 +16,21 @@ check(domainIds.join(",") === "integration,agents,prompt,models,eval,tools,secur
 check(exam.domains.every((row, index) => row.weight === complete[index] && nonempty(row.title) && /^#[\da-f]{6}$/i.test(row.color)), "Domain weights, labels, or colors are invalid");
 check(exam.facts.scored + exam.facts.unscored === exam.facts.items, "Item mix must add up to the exam total");
 check(exam.domains.map((row) => row.guideNumber).join(",") === "2,1,6,5,4,8,7,3" &&
-  exam.domains.every((row) => nonempty(row.guidePages) && row.objectives.length > 0 && row.objectives.every(nonempty)), "Official domain numbering or objectives are invalid");
+  exam.domains.every((row, index) => nonempty(row.guidePages) && row.objectives.length === [4, 3, 4, 3, 2, 3, 3, 2][index]),
+  "Official domain numbering or objective counts are invalid");
 check(exam.version === "1.1" && exam.effective === "2026-12-07" && exam.policies.retakeWaitDays.join(",") === "14,30,90" &&
   exam.policies.retakeMaxAttempts === 4 && exam.policies.retakeRollingMonths === 12, "Official guide revision or retake policy is inconsistent");
 const termIds = new Set(glossary.map(({ id }) => id));
 const noteIds = new Set(notes.map(({ id }) => id));
 const tagIds = new Set(Object.keys(concepts));
+for (const domain of exam.domains) {
+  check(unique(domain.objectives.map((objective) => objective.title)), `${domain.title} repeats an objective`);
+  for (const { title, noteIds: readings } of domain.objectives) {
+    check(nonempty(title) && Array.isArray(readings) && readings.every((id) => noteIds.has(id)) && unique(readings)
+      && notes.some((note) => readings.includes(note.id) && note.domains.includes(domain.id)),
+    `${domain.title} has a missing or invalid reading for ${title}`);
+  }
+}
 check(questions.filter((row) => row.source === "timo").length === 70, "Expected 70 independent Timo questions");
 check(questions.filter((row) => row.source === "timo" && row.select === 2).length === 14, "Expected 14 Timo select-two questions");
 check(official.length === 3 && official.every((row, i) => row.source === "official" && row.number === i + 1 && row.select === 1 &&
@@ -46,14 +55,18 @@ for (const row of questions) {
   check(row.concepts.length && unique(row.concepts) && row.concepts.every((id) => tagIds.has(id)), `${n} has an invalid concept tag`);
   check(row.noteIds.length && unique(row.noteIds) && row.noteIds.every((id) => noteIds.has(id)), `${n} links to an unknown note`);
   check(["question", "answer"].every((key) => Number.isInteger(row.pages[key]) && row.pages[key] >= 1), `${n} needs valid source-page numbers`);
-  const related = questions.filter((other) => other.id !== n &&
-    (other.concepts.some((tag) => row.concepts.includes(tag)) || other.noteIds.some((id) => row.noteIds.includes(id))));
-  check(related.length >= 3, `${n} needs three related questions for spaced practice`);
 }
 for (const id of tagIds) check(questions.some((q) => q.concepts.includes(id)), `Unused concept ${id}`);
 for (const module of modules) {
-  check(module.warmup.length >= 5 && module.warmup.length <= 8 && unique(module.warmup) && module.warmup.every((id) => termIds.has(id)), `Module ${module.id} needs 5–8 valid warm-up terms`);
-  check(module.recall.length >= 5 && module.recall.length <= 8 && module.recall.every(nonempty), `Module ${module.id} needs 5–8 recall points`);
+  for (const mode of ["exam", "plain"]) {
+    const focus = module.focus?.[mode];
+    check(nonempty(module.overview?.[mode]) && Array.isArray(focus) && focus.length >= 3 && focus.every(nonempty),
+      `Module ${module.id} needs an exam-focused overview in ${mode} mode`);
+  }
+  for (const recall of [module.recall, module.plainRecall]) {
+    check(Array.isArray(recall) && recall.length >= 5 && recall.length <= 8 && recall.every(nonempty),
+      `Module ${module.id} needs 5–8 recall points in each mode`);
+  }
 }
 const obligatorySections = ["What it is", "Why it matters", "How it works", "Tiny example", "Key rules", "Common traps", "What would break without this rule?"];
 const noteSections = new Map();
@@ -91,10 +104,6 @@ for (const required of ["token", "context window", "API", "SDK", "REST", "JSON",
   "LLM-as-judge", "golden set", "regression", "prompt injection", "least privilege", "PreToolUse", "CLAUDE.md", "Skill", "plugin",
   "beta header", "alias vs pinned model ID", "Bedrock", "Vertex AI", "ZDR", "HIPAA/BAA"]) {
   check(forms.has(cleanTerm(required)), `Missing required glossary entry “${required}”`);
-}
-for (const trap of reference.traps) {
-  check(Object.hasOwn(labels, trap.id) && trap.examples.length >= 2 && trap.examples.length <= 3 && unique(trap.examples) &&
-    trap.examples.every((number) => questions.some((q) => q.source === "timo" && q.number === number && q.options.some((o) => o.trap === trap.id))), `Trap ${trap.id} needs linked examples with the same trap`);
 }
 for (const item of reference.cheat) {
   check(noteSections.get(item.note)?.every((mode) => mode.some((section) => section.title === item.section && section.body)),

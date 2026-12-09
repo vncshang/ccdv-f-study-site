@@ -12,7 +12,7 @@ Immediate or layered retries can amplify load. Repeating a write can duplicate a
 
 ## How it works
 
-Use capped exponential backoff with jitter for temporary errors. Honor retry-after if provided, check existing SDK retries, and fail fast on invalid inputs. Return tool failures with is_error.
+Use capped exponential backoff with jitter for temporary errors. Honor retry-after if provided and decide which layer owns retries so the SDK and app do not multiply attempts. Fix invalid requests before resending them. Check stop_reason even on an HTTP success, because a refusal needs a separate path. Return tool failures with is_error.
 
 ## Tiny example
 
@@ -63,7 +63,7 @@ Waiting helps a busy line. A disconnected number needs different information.
 
 ## How it works
 
-Wait longer between limited tries, follow any wait time the service gives you, and reuse a receipt number if the earlier action may already have happened.
+Wait longer between a few tries and follow any wait time the service gives you. Let one part of the app handle the waiting so two parts do not each retry. Check why Claude stopped even when the server says the request went through. If the earlier action may already have happened, send the same receipt number.
 
 ## Tiny example
 

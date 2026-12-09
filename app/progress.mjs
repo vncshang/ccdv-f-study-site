@@ -1,14 +1,12 @@
 import { cleanTerm } from "./content.mjs";
 
 export const storageKey = "claude-study-desk-v1";
-export const day = 86_400_000;
 export const confidenceOptions = ["guessed", "unsure", "sure"];
 export const rating = { lucky: "Lucky, review anyway", dangerous: "Dangerous misconception" };
 
 export const newProgress = () => ({
   version: 1, preferences: { theme: "light", size: "standard", mode: "exam", noteMode: "plain" },
-  read: [], attempts: [], bookmarks: [], reflections: {}, unknown: [],
-  reviews: [], mock: null,
+  read: [], attempts: [], bookmarks: [], unknown: [], mock: null,
 });
 const list = (value) => Array.isArray(value) ? value : [];
 const object = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
@@ -28,9 +26,11 @@ export function normalize(value, data) {
   }
   state.read = [...new Set(list(value.read).filter((id) => data.note.has(id)))];
   state.bookmarks = [...new Set(list(value.bookmarks).filter((id) => data.q.has(id)))];
-  state.reflections = Object.fromEntries(Object.entries(object(value.reflections))
+  // Existing backups can carry earlier reflections and review history through an export.
+  const reflections = Object.fromEntries(Object.entries(object(value.reflections))
     .filter(([id, text]) => data.q.has(id) && typeof text === "string")
     .map(([id, text]) => [id, text.trim().slice(0, 220)]));
+  if (Object.keys(reflections).length) state.reflections = reflections;
   state.attempts = list(value.attempts).flatMap((row) => {
     const q = data.q.get(row?.qid);
     if (!q || !validDate(row.at)) return [];
@@ -60,7 +60,7 @@ export function normalize(value, data) {
       due: row.due, done: validDate(row.done) ? row.done : null,
     });
   }
-  state.reviews = [...reviewRows.values()];
+  if (reviewRows.size) state.reviews = [...reviewRows.values()];
   state.mock = normalizeMock(value.mock, data);
   return state;
 }
@@ -124,15 +124,6 @@ export function confidenceFlag(correct, confidence) {
   return null;
 }
 
-export function attemptsByQuestion(state) {
-  const result = new Map();
-  for (const attempt of state.attempts) {
-    if (!result.has(attempt.qid)) result.set(attempt.qid, []);
-    result.get(attempt.qid).push(attempt);
-  }
-  return result;
-}
-
 export function metrics(data, state) {
   const domains = Object.fromEntries(data.exam.domains.map((domain) => [domain.id, { answered: 0, correct: 0, unique: new Set() }]));
   const concepts = Object.fromEntries(Object.keys(data.concepts).map((id) => [id, { answered: 0, correct: 0 }]));
@@ -147,42 +138,15 @@ export function metrics(data, state) {
       concepts[tag].correct += Number(attempt.correct);
     }
   }
-  const attempts = attemptsByQuestion(state);
-  return { domains, concepts, attempts, totalUnique: attempts.size };
+  const totalUnique = Object.values(domains).reduce((total, domain) => total + domain.unique.size, 0);
+  return { domains, concepts, totalUnique };
 }
 
 export const missed = (state, qid) => state.attempts.some((attempt) => attempt.qid === qid && !attempt.correct);
 export const percentage = (correct, total) => total ? Math.round(correct / total * 100) : null;
-export const dueReviews = (state, now = Date.now()) => state.reviews.filter((row) => !row.done && row.due <= now).sort((a, b) => a.due - b.due);
-export const pendingReviews = (state) => state.reviews.filter((row) => !row.done).sort((a, b) => a.due - b.due);
-export const reviewTime = (time) => new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(time);
-
-function neighbours(data, question) {
-  const ranked = data.questions.filter((candidate) => candidate.id !== question.id).map((candidate) => {
-    const commonNotes = candidate.noteIds.filter((id) => question.noteIds.includes(id)).length;
-    const commonTags = candidate.concepts.filter((tag) => question.concepts.includes(tag)).length;
-    return { candidate, score: commonNotes * 6 + commonTags * 5 + Number(candidate.domain === question.domain) };
-  });
-  return ranked.filter((item) => item.score > 1)
-    .sort((a, b) => b.score - a.score || a.candidate.number - b.candidate.number)
-    .map((item) => item.candidate.id);
-}
-
-export function record(data, state, question, choices, confidence, mode, options = {}) {
-  const at = options.at ?? Date.now();
+export function record(state, question, choices, confidence, mode, at = Date.now()) {
   const checked = { qid: question.id, choices: [...choices], correct: grade(question, choices), confidence, at, mode };
   state.attempts.push(checked);
-  const completed = state.reviews.find((row) => row.id === options.reviewId && !row.done);
-  if (completed) completed.done = at;
-  if (!checked.correct && !state.reviews.some((row) => row.origin === question.id && !row.done)) {
-    const related = neighbours(data, question).slice(0, 3);
-    for (const [index, interval] of [1, 3, 7].entries()) {
-      state.reviews.push({
-        id: `${question.id}:${at}:${interval}`, origin: question.id,
-        question: related[index] ?? question.id, interval, due: at + interval * day, done: null,
-      });
-    }
-  }
   return checked;
 }
 
@@ -204,7 +168,7 @@ export function finishMock(data, state, expired = false, now = Date.now()) {
   run.expired = expired;
   for (const qid of run.ids) {
     const answer = run.answers[qid];
-    if (answer?.choices?.length) record(data, state, data.q.get(qid), answer.choices, answer.confidence, "mock", { at: now });
+    if (answer?.choices?.length) record(state, data.q.get(qid), answer.choices, answer.confidence, "mock", now);
   }
 }
 

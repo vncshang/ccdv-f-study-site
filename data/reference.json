@@ -1,78 +1,4 @@
 {
-  "traps": [
-    {
-      "id": "symptom",
-      "explanation": "Find the cause the case actually shows. A longer cache lifetime cannot make different text match, and hiding text on screen cannot finish a tool request.",
-      "examples": [
-        2,
-        29,
-        70
-      ]
-    },
-    {
-      "id": "guidance",
-      "explanation": "Written instructions can guide Claude. Before a payment, deletion, or disclosure, the program needs a check that can stop the action.",
-      "examples": [
-        3,
-        5,
-        32
-      ]
-    },
-    {
-      "id": "wrong-fit",
-      "explanation": "Match the method to the deadline, type of work, and available inputs. A useful overnight shortcut can be a poor fit for somebody waiting in a live chat.",
-      "examples": [
-        2,
-        47,
-        64
-      ]
-    },
-    {
-      "id": "extra-budget",
-      "explanation": "Identify the limit that failed or the missing piece. More retries, turns, tokens, or model capability can consume resources while the same underlying problem remains.",
-      "examples": [
-        13,
-        53,
-        65
-      ]
-    },
-    {
-      "id": "self-check",
-      "explanation": "Choose evidence that comes from the system or an authoritative source. The same model can confidently repeat a mistake it already made.",
-      "examples": [
-        8,
-        13,
-        62
-      ]
-    },
-    {
-      "id": "verification",
-      "explanation": "Check what the scenario actually requires. A message saying an action was stopped gives less assurance than confirming the action had no effect.",
-      "examples": [
-        3,
-        44,
-        63
-      ]
-    },
-    {
-      "id": "scope",
-      "explanation": "Find who or what the rule must cover. A master key can be locked away and still grant too much access whenever the app uses it.",
-      "examples": [
-        21,
-        39,
-        58
-      ]
-    },
-    {
-      "id": "maintenance",
-      "explanation": "Keep a single trusted source and use tested versions. Copies and moving defaults can make a setup drift without an intentional change.",
-      "examples": [
-        6,
-        22,
-        36
-      ]
-    }
-  ],
   "cheat": [
     {
       "label": "Workflow or agent",
@@ -168,9 +94,9 @@
       "verify": true
     },
     {
-      "title": "Course labels and domain mappings",
+      "title": "How the readings use the blueprint",
       "kind": "Study aid",
-      "detail": "Blueprint-core topics map to skills listed in the official guide. Extra detail marks broader reuse and project-delivery lessons. Concept tags and study links organize the practice items by what you can review.",
+      "detail": "The module introductions point to the decisions the exam guide emphasizes. The full readings also cover how the course applies those ideas to reuse and project delivery.",
       "source": "Official exam guide pp. 4–8, prep course Modules 1–5 and Timo"
     },
     {

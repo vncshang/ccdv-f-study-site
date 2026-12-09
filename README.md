@@ -22,10 +22,11 @@ Use `npm.cmd run validate` to check question counts, source and answer mappings,
 
 ## Study and save progress
 
-- Open **Study notes** and choose one of the five modules to read all its topics in a single scroll. The notes start in **Plain** mode and you can switch the whole module to **Exam** mode while you read.
+- Choose a module in **Study notes**. Read it in a single scroll from the exam focus through the end-of-module recap. Switch between **Plain** and **Exam** while you read.
+- Open **Exam guide and sources** in the footer to find the readings for all 24 official blueprint objectives.
 - Hover or tap a dotted term in notes, questions, or explanations for its meaning.
-- Choose **I don’t know this word** to save any word or phrase to **My unknown terms**. You can tap a word, select a phrase, or type it in the box.
-- Practice accuracy and revisions are saved in the browser. After a miss, three related questions are scheduled for days 1, 3 and 7. A future question in that queue unlocks on its review date.
+- Save a dotted term from its definition, or use **I don’t know this word** in Practice to save a word or phrase.
+- Reading progress and practice accuracy are saved in the browser. Mark a module as read from its recap.
 - The mock timer continues across a reload. The results use raw practice percentages.
 - Use **Settings** to export a backup and import it if you switch browsers, including from the Codex preview to your default browser.
 
@@ -37,7 +38,7 @@ Use `npm.cmd run validate` to check question counts, source and answer mappings,
 
 ## Optional static hosting
 
-Use this only if you intend to share the study content at a hosted address. A private GitHub repository by itself does not limit access to a separate web deployment.
+Use this when you intend to share the study content at a hosted address. The hosting provider controls who can access the deployment.
 
 1. Open [Netlify Drop](https://app.netlify.com/drop) and sign in to the account you want to use.
 2. Copy `index.html` and the `app/`, `assets/`, `data/`, and `notes/` folders into a new folder. Drag that folder to the deploy area.
@@ -60,4 +61,4 @@ claude-foundations-study/
 
 ## Sources
 
-The exam facts, weights, objectives, and retake policy come from Anthropic’s **Claude Certified Developer – Foundations Exam Guide**, v1.1, effective December 7, 2026. Practice includes the three published illustrative samples and the independent Timo set. The 70-item mock uses Timo’s set. Exam mode gives the rationale from the question’s source. The notes paraphrase the five prep course modules, and the Sotnyk PDF is an independent checklist. See **Conflicts & caveats** for source details and version-sensitive differences.
+The exam facts, weights, objectives, and retake policy come from Anthropic’s **Claude Certified Developer – Foundations Exam Guide**, v1.1, effective December 7, 2026. Practice includes the three published illustrative samples and the independent Timo set. The 70-item mock uses Timo’s set. Exam mode gives the rationale from the question’s source. The notes paraphrase the five prep course modules and cover the decisions in the official blueprint. The Sotnyk PDF is an independent checklist. See **Exam guide and sources** for source details and version-sensitive differences.

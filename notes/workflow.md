@@ -12,7 +12,7 @@ Agents add variable behavior, tool and context complexity, and a need for enforc
 
 ## How it works
 
-The course compares a raw Messages API loop, Agent SDK in the builder's environment, and Managed Agents hosted execution. Bound turns and verify completion in code. Place human gates before irreversible actions.
+Choose a custom Messages API loop when the application needs control of every turn and tool call. The Claude Agent SDK supplies the loop and tools while your team operates the runtime. Claude Managed Agents supplies a hosted, isolated runtime. Check the deployment's data, network, and audit requirements before choosing. Give the orchestrator responsibility for dispatch, deadlines, and acceptance checks. Delegate independent work with a narrow context, then validate each result before combining it. Bound turns and verify completion in code. Place human gates before irreversible actions.
 
 ## Tiny example
 
@@ -62,7 +62,7 @@ Let a recipe handle predictable work. Give a helper room to investigate unusual 
 
 ## How it works
 
-Supply only needed tools, put a counter on repeated work, check what was delivered, and require a person's release before a risky action.
+For a custom loop, your app runs each step and checks when to stop. The Claude Agent SDK gives your program a ready-made way to run those steps in an environment you operate. With Claude Managed Agents, Anthropic runs the workspace. Check where the business allows the job and its data to go. If several helpers can work separately, have one coordinator assign each a short brief and check their work before putting it together. Limit repeated work and get a person's release before a risky action.
 
 ## Tiny example
 

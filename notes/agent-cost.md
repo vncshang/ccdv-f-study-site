@@ -16,7 +16,7 @@ Measure tokens, cache reads and writes, calls, elapsed time, and quality by stag
 
 ## Tiny example
 
-Group nearby power alerts into one task when startup reads dominate costs and the response deadline allows it.
+Suppose repeated input is 60% of the current bill. If caching cuts that part of the bill in half after cache-write costs, the total saving is about 30%, with other costs and request counts held fixed. Check actual usage and quality before expanding the change.
 
 ## Key rules
 
@@ -58,7 +58,7 @@ Count which steps cost the most. Give helpers just the pages they need and send 
 
 ## Tiny example
 
-Give one helper the alerts from the same location instead of briefing a new helper for every bell.
+Imagine paying $100 for a job, with $60 spent handing out the same packet. If reusing the packet brings that part down to $30 and the rest stays at $40, the new total is $70. Check the final work before making the change permanent.
 
 ## Key rules
 

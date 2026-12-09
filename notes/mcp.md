@@ -12,7 +12,7 @@ Transport says how the connection is made. Scope says who loads the configuratio
 
 ## How it works
 
-Choose stdio for a process launched locally and HTTP for a network-reachable service. The course treats SSE transport as legacy. Use project or managed scope for shared service configuration, and authenticate at the right service boundary.
+Define what the MCP server exposes, then connect a real client and check that it discovers the right tools, resources, or prompts. Test a normal call, an invalid input, and a caller who lacks access. Choose stdio for a locally launched process and HTTP for a network-reachable service. The course treats the older HTTP+SSE transport as legacy. Use project or managed scope for shared service configuration and enforce authorization in the server against the actual caller.
 
 ## Tiny example
 
@@ -50,6 +50,15 @@ A shared file contained a live key. Separate the credential from the file and re
 | Team network service | HTTP | Project .mcp.json, OAuth or injected secret |
 | Organization deployment | HTTP | Administrator-managed configuration and credentials |
 
+## Choose the capability
+
+| Choose | When it fits |
+| --- | --- |
+| Built-in tool | The platform already supports the capability and its access and execution model fit the task. |
+| Custom tool | The application owns specialized business logic or must enforce authorization at the action. |
+| Skill | Claude needs reusable task instructions loaded on demand. |
+| MCP | A server offers a capability that compatible clients can discover and use. |
+
 <!-- plain -->
 
 ## What it is
@@ -62,7 +71,7 @@ A button that does work and a page someone wants to browse belong in different p
 
 ## How it works
 
-Use a direct connection for a helper on the same computer. Use a network address for a shared service. Decide who should get the connection setup.
+Connect one real app to the shelf and check that it finds the buttons and reading material you meant to share. Try a normal request, an incomplete form, and a visitor who should be turned away. Use a direct connection for a helper on the same computer and a network address for a shared service. Decide who gets the connection setup, then check each person's access when they ask for something.
 
 ## Tiny example
 
@@ -99,3 +108,12 @@ A key was taped to the team's shared instructions. Cancel that key and give work
 | Personal local process | stdio | Local, inject secrets at run time |
 | Team network service | HTTP | Project .mcp.json, OAuth or injected secret |
 | Organization deployment | HTTP | Administrator-managed configuration and credentials |
+
+## Choose the capability
+
+| Choose | When it fits |
+| --- | --- |
+| Built-in tool | The service already offers the action and can carry it out under the right rules. |
+| Custom tool | Your app must do something specific, such as checking who can approve a refund. |
+| Skill | Claude needs a reusable recipe for a job. |
+| MCP | Several compatible apps need to find the same shared tools or reading material. |
