@@ -1,0 +1,117 @@
+[
+  {
+    "id": 1,
+    "title": "Model and API foundations",
+    "warmup": [
+      "token",
+      "context-window",
+      "sampling",
+      "model",
+      "reasoning-mode",
+      "few-shot",
+      "api",
+      "sdk"
+    ],
+    "recall": [
+      "Tokens account for the whole request and the reply",
+      "A full context window needs a shorter input or smaller job",
+      "Identical inputs can produce different wording",
+      "Choose a model and its thinking setting separately",
+      "Show worked examples when a format or edge case needs one",
+      "Use a live call for an immediate answer and an offline batch when the work can wait"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Prompting, agents and tool use",
+    "warmup": [
+      "system-prompt",
+      "xml",
+      "schema",
+      "tool-use",
+      "streaming",
+      "workflow",
+      "memory",
+      "compaction"
+    ],
+    "recall": [
+      "A structural prompt fix is often smaller than adding more instructions",
+      "Pass thinking blocks back untouched in a tool turn where required",
+      "Every client tool request needs the matching result in the next user turn",
+      "Wait for message_stop before saving a streamed turn",
+      "Keep exact facts in durable storage when a summary could lose them",
+      "Use a fixed workflow for known steps and a bounded agent when the path varies",
+      "Put approval before irreversible consequences",
+      "Match live media and offline batches to the deadline"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Claude Code, MCP and integration",
+    "warmup": [
+      "claude-code",
+      "permission-mode",
+      "claude-md",
+      "hook",
+      "skill",
+      "plugin",
+      "mcp",
+      "transport"
+    ],
+    "recall": [
+      "Match approval frequency to the risk and apply deny rules centrally",
+      "Keep universal project facts in CLAUDE.md and narrower guidance with paths",
+      "Select the hook that fires at the moment you need control",
+      "Package on-demand instructions as skills and distribute related files as a plugin",
+      "Choose MCP transport by where the service runs, then choose who loads it",
+      "Cache a stable prefix to reduce repeated processing",
+      "Separate credentials from shared configuration and test the full connection"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Evals, production engineering and security",
+    "warmup": [
+      "eval",
+      "golden-set",
+      "rubric",
+      "llm-as-judge",
+      "regression",
+      "backoff",
+      "latency",
+      "prompt-injection"
+    ],
+    "recall": [
+      "Define pass criteria before release",
+      "Use code for exact checks and calibrate an independent judge for open-ended quality",
+      "Use test levels and tracing to locate a broken handoff",
+      "Retry temporary failures within a cap and fix permanent requests",
+      "Measure cost and latency where each agent spends them",
+      "Separate instructions, credentials, and untrusted content",
+      "Apply controls before a consequential action and keep audit evidence"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Reuse, deployment and regulated systems",
+    "warmup": [
+      "accelerator",
+      "parameterization",
+      "lifecycle",
+      "deployment-platform",
+      "pinned-id",
+      "bedrock",
+      "vertex-ai",
+      "trust-boundary"
+    ],
+    "recall": [
+      "Package reusable work with assumptions, tests, and audit evidence",
+      "Confirm rights and give maintainers a runnable contribution",
+      "Derive technical requirements from real business constraints",
+      "Gate each lifecycle phase with observable evidence",
+      "Pick a platform around existing identity, residency and workload needs",
+      "Version what ships and keep rollback ready",
+      "Treat each handoff as its own trust boundary"
+    ]
+  }
+]

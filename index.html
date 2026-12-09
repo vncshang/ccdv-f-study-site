@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A study workspace for the Claude Certified Developer – Foundations exam.">
+  <meta name="color-scheme" content="light dark">
+  <title>Claude Study Desk</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./app/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Study workspace">
+      <a class="brand" href="#dashboard"><span class="brand-mark" aria-hidden="true">C</span><span><strong>Study Desk</strong><small>CLAUDE FOUNDATIONS</small></span></a>
+      <button class="nav-toggle button secondary" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Study pages"></nav>
+      <div class="sidebar-footer">Progress is saved on this device.</div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><span id="breadcrumb">Study workspace</span><div id="quick-actions"></div></header>
+      <p class="storage-warning" id="storage-warning" role="status" hidden></p>
+      <main id="main" tabindex="-1" aria-busy="true"><p>Opening your study desk…</p></main>
+      <footer class="footer" id="footer"></footer>
+    </div>
+  </div>
+  <div id="definition" class="definition" role="region" aria-label="Term definition" hidden></div>
+  <div id="announcement" class="visually-hidden" aria-live="polite"></div>
+  <noscript><p>Enable JavaScript in your browser to use this study site.</p></noscript>
+  <script type="module" src="./app/main.mjs"></script>
+</body>
+</html>

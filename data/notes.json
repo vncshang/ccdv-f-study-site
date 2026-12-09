@@ -1,0 +1,884 @@
+[
+  {
+    "id": "tokens",
+    "title": "Tokens and the context window",
+    "module": 1,
+    "domains": [
+      "prompt",
+      "models"
+    ],
+    "terms": [
+      "token",
+      "context-window",
+      "max-tokens",
+      "stop-reason"
+    ],
+    "prerequisites": [],
+    "sourceLines": "14–20",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "sampling",
+    "title": "Why the same request can vary",
+    "module": 1,
+    "domains": [
+      "models",
+      "eval"
+    ],
+    "terms": [
+      "sampling",
+      "temperature",
+      "non-determinism",
+      "eval"
+    ],
+    "prerequisites": [
+      "tokens"
+    ],
+    "sourceLines": "14–20",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "model-basics",
+    "title": "Model choice and reasoning mode",
+    "module": 1,
+    "domains": [
+      "models"
+    ],
+    "terms": [
+      "model",
+      "model-tier",
+      "reasoning-mode",
+      "effort"
+    ],
+    "prerequisites": [
+      "tokens"
+    ],
+    "sourceLines": "21–26",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "shots",
+    "title": "Zero-shot, one-shot and few-shot",
+    "module": 1,
+    "domains": [
+      "prompt",
+      "models"
+    ],
+    "terms": [
+      "prompt",
+      "zero-shot",
+      "one-shot",
+      "few-shot",
+      "edge-case"
+    ],
+    "prerequisites": [
+      "tokens"
+    ],
+    "sourceLines": "27–32",
+    "classification": "core",
+    "verify": false
+  },
+  {
+    "id": "api-basics",
+    "title": "SDK, REST and response patterns",
+    "module": 1,
+    "domains": [
+      "integration"
+    ],
+    "terms": [
+      "api",
+      "sdk",
+      "rest",
+      "json",
+      "streaming",
+      "batch",
+      "async"
+    ],
+    "prerequisites": [
+      "tokens"
+    ],
+    "sourceLines": "33–42",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "prompt-design",
+    "title": "Diagnose the prompt before expanding it",
+    "module": 2,
+    "domains": [
+      "prompt"
+    ],
+    "terms": [
+      "system-prompt",
+      "xml",
+      "few-shot",
+      "output-constraint",
+      "regression"
+    ],
+    "prerequisites": [
+      "shots"
+    ],
+    "sourceLines": "13–128",
+    "classification": "core",
+    "verify": false
+  },
+  {
+    "id": "structured-output",
+    "title": "Structured output and true values",
+    "module": 2,
+    "domains": [
+      "integration",
+      "prompt",
+      "eval"
+    ],
+    "terms": [
+      "structured-output",
+      "json-schema",
+      "null",
+      "validation",
+      "deterministic"
+    ],
+    "prerequisites": [
+      "prompt-design",
+      "api-basics"
+    ],
+    "sourceLines": "13–64",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "thinking",
+    "title": "Extended and adaptive thinking",
+    "module": 2,
+    "domains": [
+      "models",
+      "agents"
+    ],
+    "terms": [
+      "extended-thinking",
+      "adaptive-thinking",
+      "effort",
+      "thinking-block",
+      "signature"
+    ],
+    "prerequisites": [
+      "model-basics"
+    ],
+    "sourceLines": "129–162",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "tool-loop",
+    "title": "Client tools and the tool-use loop",
+    "module": 2,
+    "domains": [
+      "tools",
+      "integration",
+      "agents"
+    ],
+    "terms": [
+      "tool-use",
+      "tool-result",
+      "tool-use-id",
+      "input-schema",
+      "client-tool",
+      "server-tool"
+    ],
+    "prerequisites": [
+      "api-basics",
+      "structured-output"
+    ],
+    "sourceLines": "163–258",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "streaming",
+    "title": "Assemble a stream before acting",
+    "module": 2,
+    "domains": [
+      "integration"
+    ],
+    "terms": [
+      "streaming",
+      "sse",
+      "message-stop",
+      "block-stop",
+      "message-delta",
+      "stop-reason"
+    ],
+    "prerequisites": [
+      "tool-loop"
+    ],
+    "sourceLines": "259–309",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "context",
+    "title": "Context management and compaction",
+    "module": 2,
+    "domains": [
+      "prompt",
+      "agents",
+      "models"
+    ],
+    "terms": [
+      "context-window",
+      "compaction",
+      "pruning",
+      "context-isolation",
+      "tool-result-clearing",
+      "subagent"
+    ],
+    "prerequisites": [
+      "tokens",
+      "tool-loop"
+    ],
+    "sourceLines": "313–397",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "retrieval",
+    "title": "Retrieve the right evidence",
+    "module": 2,
+    "domains": [
+      "prompt",
+      "integration",
+      "eval"
+    ],
+    "terms": [
+      "rag",
+      "retrieval-index",
+      "chunk",
+      "metadata",
+      "citation",
+      "agentic-search"
+    ],
+    "prerequisites": [
+      "context"
+    ],
+    "sourceLines": "337–352",
+    "classification": "core",
+    "verify": false
+  },
+  {
+    "id": "workflow",
+    "title": "Workflow, agent and approval gates",
+    "module": 2,
+    "domains": [
+      "agents",
+      "security"
+    ],
+    "terms": [
+      "workflow",
+      "agent",
+      "orchestrator",
+      "subagent",
+      "hitl",
+      "exit-condition",
+      "agent-sdk",
+      "managed-agents"
+    ],
+    "prerequisites": [
+      "tool-loop"
+    ],
+    "sourceLines": "401–533",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "agent-memory",
+    "title": "Memory and safe resumption",
+    "module": 2,
+    "domains": [
+      "agents",
+      "prompt"
+    ],
+    "terms": [
+      "memory",
+      "state",
+      "stateless",
+      "persistent-storage",
+      "session-id",
+      "idempotency"
+    ],
+    "prerequisites": [
+      "context",
+      "workflow"
+    ],
+    "sourceLines": "535–595",
+    "classification": "core",
+    "verify": false
+  },
+  {
+    "id": "media",
+    "title": "Images, PDFs and file references",
+    "module": 2,
+    "domains": [
+      "integration"
+    ],
+    "terms": [
+      "multimodal",
+      "base64",
+      "files-api",
+      "file-id",
+      "url",
+      "document-block",
+      "citation"
+    ],
+    "prerequisites": [
+      "api-basics",
+      "tokens"
+    ],
+    "sourceLines": "597–628",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "batches",
+    "title": "Offline batches and live requests",
+    "module": 2,
+    "domains": [
+      "integration",
+      "models"
+    ],
+    "terms": [
+      "batch",
+      "batch-id",
+      "async",
+      "polling",
+      "rate-limit"
+    ],
+    "prerequisites": [
+      "api-basics"
+    ],
+    "sourceLines": "629–676",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "code-permissions",
+    "title": "Claude Code permissions and the review gate",
+    "module": 3,
+    "domains": [
+      "code",
+      "security"
+    ],
+    "terms": [
+      "claude-code",
+      "permission-mode",
+      "deny-rule",
+      "headless",
+      "ci",
+      "hitl"
+    ],
+    "prerequisites": [
+      "workflow"
+    ],
+    "sourceLines": "17–92",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "project-guidance",
+    "title": "Project instructions and subagent context",
+    "module": 3,
+    "domains": [
+      "code",
+      "prompt",
+      "agents"
+    ],
+    "terms": [
+      "claude-md",
+      "rules-file",
+      "glob",
+      "frontmatter",
+      "markdown",
+      "import",
+      "subagent"
+    ],
+    "prerequisites": [
+      "code-permissions",
+      "context"
+    ],
+    "sourceLines": "93–207",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "hooks",
+    "title": "Hook timing and actual enforcement",
+    "module": 3,
+    "domains": [
+      "code",
+      "security",
+      "agents"
+    ],
+    "terms": [
+      "hook",
+      "pretooluse",
+      "posttooluse",
+      "matcher",
+      "exit-code",
+      "stderr",
+      "notification-hook",
+      "stop-hook"
+    ],
+    "prerequisites": [
+      "code-permissions",
+      "tool-loop"
+    ],
+    "sourceLines": "120–132;165–183",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "skills-plugins",
+    "title": "Skills, commands and plugin releases",
+    "module": 3,
+    "domains": [
+      "code",
+      "tools",
+      "integration"
+    ],
+    "terms": [
+      "skill",
+      "skill-md",
+      "plugin",
+      "marketplace",
+      "command",
+      "argument",
+      "beta-header",
+      "setting-sources"
+    ],
+    "prerequisites": [
+      "project-guidance",
+      "api-basics"
+    ],
+    "sourceLines": "208–301",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "mcp",
+    "title": "MCP interfaces, transport and scope",
+    "module": 3,
+    "domains": [
+      "tools",
+      "integration",
+      "security"
+    ],
+    "terms": [
+      "mcp",
+      "mcp-client",
+      "mcp-server",
+      "mcp-resource",
+      "mcp-prompt",
+      "transport",
+      "stdio",
+      "http",
+      "sse",
+      "scope"
+    ],
+    "prerequisites": [
+      "tool-loop",
+      "api-basics"
+    ],
+    "sourceLines": "302–333;374–442",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "authentication",
+    "title": "Identity, keys and audit evidence",
+    "module": 3,
+    "domains": [
+      "security",
+      "integration",
+      "tools"
+    ],
+    "terms": [
+      "authentication",
+      "authorization",
+      "oauth",
+      "api-key",
+      "environment-variable",
+      "secret-store",
+      "service-account",
+      "rotation",
+      "audit-log",
+      "data-residency"
+    ],
+    "prerequisites": [
+      "mcp",
+      "code-permissions"
+    ],
+    "sourceLines": "445–541",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "prompt-cache",
+    "title": "Prompt caching and exact prefix reuse",
+    "module": 3,
+    "domains": [
+      "models",
+      "integration"
+    ],
+    "terms": [
+      "prompt-caching",
+      "cache-breakpoint",
+      "prefix",
+      "ttl",
+      "cache-hit",
+      "cache-write",
+      "cache-control"
+    ],
+    "prerequisites": [
+      "api-basics",
+      "tokens"
+    ],
+    "sourceLines": "334–342",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "eval-design",
+    "title": "Evals, golden sets and calibrated judges",
+    "module": 4,
+    "domains": [
+      "eval"
+    ],
+    "terms": [
+      "eval",
+      "golden-set",
+      "holdout",
+      "rubric",
+      "llm-as-judge",
+      "calibration",
+      "scoring-anchor"
+    ],
+    "prerequisites": [
+      "sampling",
+      "structured-output"
+    ],
+    "sourceLines": "16–145",
+    "classification": "core",
+    "verify": false
+  },
+  {
+    "id": "testing-tracing",
+    "title": "Test the seams and trace failures",
+    "module": 4,
+    "domains": [
+      "eval",
+      "integration"
+    ],
+    "terms": [
+      "unit-test",
+      "functional-test",
+      "integration-test",
+      "end-to-end",
+      "trace",
+      "regression",
+      "deterministic"
+    ],
+    "prerequisites": [
+      "eval-design",
+      "tool-loop"
+    ],
+    "sourceLines": "146–220",
+    "classification": "core",
+    "verify": false
+  },
+  {
+    "id": "retries",
+    "title": "Retriable errors, terminal errors and safe retries",
+    "module": 4,
+    "domains": [
+      "integration",
+      "eval",
+      "tools"
+    ],
+    "terms": [
+      "retriable-error",
+      "terminal-error",
+      "rate-limit",
+      "error-429",
+      "error-529",
+      "backoff",
+      "jitter",
+      "retry-after",
+      "idempotency",
+      "is-error"
+    ],
+    "prerequisites": [
+      "api-basics",
+      "tool-loop",
+      "agent-memory"
+    ],
+    "sourceLines": "221–296",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "model-routing",
+    "title": "Pick tiers using release thresholds",
+    "module": 4,
+    "domains": [
+      "models",
+      "eval"
+    ],
+    "terms": [
+      "model-tier",
+      "latency",
+      "p95",
+      "recall",
+      "model-routing",
+      "golden-set"
+    ],
+    "prerequisites": [
+      "model-basics",
+      "eval-design"
+    ],
+    "sourceLines": "298–323",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "agent-cost",
+    "title": "Cost, latency and multi-agent trade-offs",
+    "module": 4,
+    "domains": [
+      "models",
+      "agents",
+      "eval"
+    ],
+    "terms": [
+      "orchestrator",
+      "subagent",
+      "fan-out",
+      "token-budget",
+      "observability",
+      "latency",
+      "parallel"
+    ],
+    "prerequisites": [
+      "model-routing",
+      "prompt-cache",
+      "batches",
+      "workflow"
+    ],
+    "sourceLines": "324–484",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "defenses",
+    "title": "Defend the boundary before the action",
+    "module": 4,
+    "domains": [
+      "security",
+      "agents",
+      "tools"
+    ],
+    "terms": [
+      "prompt-injection",
+      "jailbreak",
+      "untrusted-input",
+      "least-privilege",
+      "trust-boundary",
+      "sandbox",
+      "zdr",
+      "hipaa",
+      "baa"
+    ],
+    "prerequisites": [
+      "authentication",
+      "hooks",
+      "workflow"
+    ],
+    "sourceLines": "485–606",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "packaging",
+    "title": "Package a reusable accelerator",
+    "module": 5,
+    "domains": [
+      "integration",
+      "agents"
+    ],
+    "terms": [
+      "accelerator",
+      "parameterization",
+      "eval",
+      "audit-log",
+      "owner"
+    ],
+    "prerequisites": [
+      "workflow",
+      "eval-design"
+    ],
+    "sourceLines": "20–73",
+    "classification": "extra",
+    "verify": false
+  },
+  {
+    "id": "contribution",
+    "title": "Make a contribution easy to verify",
+    "module": 5,
+    "domains": [
+      "integration",
+      "eval"
+    ],
+    "terms": [
+      "contribution-readiness",
+      "pull-request",
+      "maintainer",
+      "license",
+      "attribution",
+      "reproduction"
+    ],
+    "prerequisites": [
+      "packaging",
+      "testing-tracing"
+    ],
+    "sourceLines": "74–122",
+    "classification": "extra",
+    "verify": false
+  },
+  {
+    "id": "requirements",
+    "title": "Translate stakeholder needs into checks",
+    "module": 5,
+    "domains": [
+      "integration",
+      "security",
+      "eval"
+    ],
+    "terms": [
+      "functional-requirement",
+      "infrastructure-requirement",
+      "acceptance-criterion",
+      "compliance",
+      "latency"
+    ],
+    "prerequisites": [
+      "eval-design",
+      "authentication"
+    ],
+    "sourceLines": "123–143",
+    "classification": "extra",
+    "verify": false
+  },
+  {
+    "id": "lifecycle",
+    "title": "Plan the application lifecycle and release gates",
+    "module": 5,
+    "domains": [
+      "integration",
+      "eval"
+    ],
+    "terms": [
+      "lifecycle",
+      "release-gate",
+      "baseline",
+      "canary",
+      "rollback"
+    ],
+    "prerequisites": [
+      "requirements",
+      "eval-design"
+    ],
+    "sourceLines": "144–170",
+    "classification": "extra",
+    "verify": false
+  },
+  {
+    "id": "deployment",
+    "title": "Choose a platform and pin what ships",
+    "module": 5,
+    "domains": [
+      "integration",
+      "models",
+      "security"
+    ],
+    "terms": [
+      "deployment-platform",
+      "bedrock",
+      "vertex-ai",
+      "aws",
+      "iam",
+      "model-alias",
+      "pinned-id",
+      "feature-parity",
+      "rollback"
+    ],
+    "prerequisites": [
+      "requirements",
+      "eval-design"
+    ],
+    "sourceLines": "171–232",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "platform-comparison",
+    "title": "Compare actual cost, latency and residency",
+    "module": 5,
+    "domains": [
+      "models",
+      "integration",
+      "security"
+    ],
+    "terms": [
+      "data-residency",
+      "egress",
+      "latency",
+      "compliance",
+      "zdr",
+      "hipaa",
+      "baa"
+    ],
+    "prerequisites": [
+      "deployment",
+      "agent-cost"
+    ],
+    "sourceLines": "233–273",
+    "classification": "core",
+    "verify": true
+  },
+  {
+    "id": "trust-boundaries",
+    "title": "Map trust across multiple deployments",
+    "module": 5,
+    "domains": [
+      "security",
+      "integration",
+      "tools"
+    ],
+    "terms": [
+      "trust-boundary",
+      "least-privilege",
+      "audit-log",
+      "identity",
+      "managed-settings"
+    ],
+    "prerequisites": [
+      "defenses",
+      "deployment",
+      "authentication"
+    ],
+    "sourceLines": "274–321",
+    "classification": "core",
+    "verify": false
+  }
+]

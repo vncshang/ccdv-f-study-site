@@ -1,0 +1,183 @@
+{
+  "traps": [
+    {
+      "id": "symptom",
+      "explanation": "Find the cause the case actually shows. A longer cache lifetime cannot make different text match, and hiding text on screen cannot finish a tool request.",
+      "examples": [
+        2,
+        29,
+        70
+      ]
+    },
+    {
+      "id": "guidance",
+      "explanation": "Written instructions can guide Claude. Before a payment, deletion, or disclosure, the program needs a check that can stop the action.",
+      "examples": [
+        3,
+        5,
+        32
+      ]
+    },
+    {
+      "id": "wrong-fit",
+      "explanation": "Match the method to the deadline, type of work, and available inputs. A useful overnight shortcut can be a poor fit for somebody waiting in a live chat.",
+      "examples": [
+        2,
+        47,
+        64
+      ]
+    },
+    {
+      "id": "extra-budget",
+      "explanation": "Identify the limit that failed or the missing piece. More retries, turns, tokens, or model capability can consume resources while the same underlying problem remains.",
+      "examples": [
+        13,
+        53,
+        65
+      ]
+    },
+    {
+      "id": "self-check",
+      "explanation": "Choose evidence that comes from the system or an authoritative source. The same model can confidently repeat a mistake it already made.",
+      "examples": [
+        8,
+        13,
+        62
+      ]
+    },
+    {
+      "id": "verification",
+      "explanation": "Check what the scenario actually requires. A message saying an action was stopped gives less assurance than confirming the action had no effect.",
+      "examples": [
+        3,
+        44,
+        63
+      ]
+    },
+    {
+      "id": "scope",
+      "explanation": "Find who or what the rule must cover. A master key can be locked away and still grant too much access whenever the app uses it.",
+      "examples": [
+        21,
+        39,
+        58
+      ]
+    },
+    {
+      "id": "maintenance",
+      "explanation": "Keep a single trusted source and use tested versions. Copies and moving defaults can make a setup drift without an intentional change.",
+      "examples": [
+        6,
+        22,
+        36
+      ]
+    }
+  ],
+  "cheat": [
+    {
+      "label": "Workflow or agent",
+      "note": "workflow",
+      "section": "Decision table"
+    },
+    {
+      "label": "Retriable or terminal error",
+      "note": "retries",
+      "section": "Decision table"
+    },
+    {
+      "label": "Memory scope",
+      "note": "agent-memory",
+      "section": "Decision table"
+    },
+    {
+      "label": "Choosing a grader",
+      "note": "eval-design",
+      "section": "Decision table"
+    },
+    {
+      "label": "MCP transport and scope",
+      "note": "mcp",
+      "section": "Decision table"
+    },
+    {
+      "label": "Choosing a platform",
+      "note": "deployment",
+      "section": "Decision table"
+    },
+    {
+      "label": "Prompt caching",
+      "note": "prompt-cache",
+      "section": "Decision table"
+    },
+    {
+      "label": "CLAUDE.md, rules, skills, hooks and subagents",
+      "note": "project-guidance",
+      "section": "Decision table"
+    },
+    {
+      "label": "Structured outputs and their limits",
+      "note": "structured-output",
+      "section": "Decision table"
+    }
+  ],
+  "caveats": [
+    {
+      "title": "Official guide, retakes and samples",
+      "kind": "Needs verification",
+      "detail": "Anthropic’s official v1.1 guide PDF was not in the supplied material. The dashboard shows the exam numbers from the supplied brief. Add the three sample questions, their official rationales, and the retake rules after obtaining the guide.",
+      "source": "Supplied study brief and the two attached PDF covers"
+    },
+    {
+      "title": "What an independent score measures",
+      "kind": "Source distinction",
+      "detail": "Timo assigns one point per practice item and requires both selections on select-two items. The practice results are raw percentages. The real passing threshold in the brief is a scaled score. Sotnyk’s 90% and 95% prep targets are the checklist author’s suggestions.",
+      "source": "Timo PDF p. 1 and Sotnyk PDF p. 1"
+    },
+    {
+      "title": "Blueprint order and practice coverage",
+      "kind": "Source distinction",
+      "detail": "Timo orders and numbers domains differently from the supplied brief. The site matches domain names and uses the supplied weights for dashboard order. The full mock keeps Timo’s actual 70-item mix.",
+      "source": "Supplied study brief and Timo question headings"
+    },
+    {
+      "title": "Automatic and explicit caching",
+      "kind": "Version-sensitive",
+      "detail": "Module 3 teaches an explicit breakpoint and says there is no global switch. Module 4 and Timo Q2 describe automatic per-request breakpoint placement as another option. For a changing last block, Timo’s scenario puts the explicit breakpoint on the last stable block. Confirm current request settings and thresholds.",
+      "source": "Prep course Modules 3–4 and Timo Q2 and Q31",
+      "verify": true
+    },
+    {
+      "title": "Model names, settings and version identifiers",
+      "kind": "Version-sensitive",
+      "detail": "The course warns that model lineups, thinking defaults, sampling controls, version identifiers and minimum cache size vary. Timo Q9 is tied to a particular API version. Use the clues within that scenario and confirm the exact model and platform before applying a rule.",
+      "source": "Prep course Modules 1, 2 and 5 and Timo Q9",
+      "verify": true
+    },
+    {
+      "title": "Platform support varies by endpoint",
+      "kind": "Version-sensitive",
+      "detail": "Timo Q24 names a Bedrock endpoint with a search feature gap. Module 5 distinguishes legacy Bedrock, the Bedrock Messages route, and Claude Platform on AWS. Test the exact endpoint and feature instead of assuming all AWS routes have the same behavior.",
+      "source": "Prep course Module 5 and Timo Q24",
+      "verify": true
+    },
+    {
+      "title": "Retention, eligibility and beta integrations",
+      "kind": "Version-sensitive",
+      "detail": "The course flags model- and feature-specific Zero Data Retention and HIPAA BAA eligibility. Beta headers, supported Skill and MCP features, service limits, discounts, and regional support can change. Verify your exact deployment and agreement.",
+      "source": "Prep course Modules 2–5",
+      "verify": true
+    },
+    {
+      "title": "Course labels and domain mappings",
+      "kind": "Study aid",
+      "detail": "Blueprint-core indicates an inferred match to a named domain in the supplied brief. Extra detail marks broader reuse and project-delivery lessons. Question concept tags and links are editorial aids added for review.",
+      "source": "Supplied study brief, Prep course Modules 1–5 and Timo"
+    },
+    {
+      "title": "Topic notes and extra references",
+      "kind": "Source distinction",
+      "detail": "Course notes are paraphrased. Exam mode for practice preserves Timo’s rationale, while Plain mode explains the same decision in everyday language. PDF links out to other study materials were kept as references outside the supplied evidence.",
+      "source": "Prep course files and the two attached PDFs"
+    }
+  ]
+}

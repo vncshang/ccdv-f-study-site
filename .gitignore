@@ -1,0 +1,34 @@
+# Local builds and development files
+*.exe
+*.dll
+*.pdb
+*.log
+*.zip
+node_modules/
+.codex/
+.vscode/
+.idea/
+work/
+outputs/
+Thumbs.db
+.DS_Store
+
+# Credentials and local configuration
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+.ssh/
+secrets/
+
+# Personal progress and original study attachments
+claude-study-progress*.json
+*study*backup*.json
+*progress*backup*.json
+backups/
+exports/
+downloads/
+*.pdf

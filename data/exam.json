@@ -1,0 +1,95 @@
+{
+  "title": "Claude Certified Developer – Foundations",
+  "code": "CCDV-F",
+  "version": "1.1",
+  "effective": "2026-12-07",
+  "provenance": "Exam facts supplied in the study brief. Timo’s cover also reports the code, version, effective date, item count and test duration.",
+  "guideStatus": "Needs verification — Anthropic’s official guide PDF was not among the supplied files.",
+  "facts": {
+    "items": 70,
+    "scored": 60,
+    "unscored": 10,
+    "minutes": 120,
+    "passingScore": 720,
+    "scaleMin": 100,
+    "scaleMax": 1000,
+    "feeUSD": 125,
+    "validityMonths": 12,
+    "format": "Scenario-based multiple choice",
+    "unscoredIdentification": "Unidentified"
+  },
+  "missing": [
+    {
+      "title": "Official sample questions and rationales",
+      "detail": "TODO / needs verification — add the three samples after the official guide is supplied."
+    },
+    {
+      "title": "Retake rules",
+      "detail": "TODO / needs verification — consult the official guide for waiting periods, attempts and any other retake terms."
+    }
+  ],
+  "sources": {
+    "brief": "Supplied study brief",
+    "course": "Prep course (Anthropic Skilljar, Modules 1–5)",
+    "timo": "Independent practice material (Timo), not from Anthropic.",
+    "sotnyk": "Independent study checklist (Dmytro Sotnyk)"
+  },
+  "domains": [
+    {
+      "id": "integration",
+      "title": "Applications and Integration",
+      "short": "Integration",
+      "weight": 20,
+      "color": "#285a8b"
+    },
+    {
+      "id": "agents",
+      "title": "Agents and Workflows",
+      "short": "Agents",
+      "weight": 17,
+      "color": "#74439a"
+    },
+    {
+      "id": "prompt",
+      "title": "Prompt and Context Engineering",
+      "short": "Prompt & context",
+      "weight": 15,
+      "color": "#9b4b1d"
+    },
+    {
+      "id": "models",
+      "title": "Model Selection and Optimization",
+      "short": "Model selection",
+      "weight": 12,
+      "color": "#16705d"
+    },
+    {
+      "id": "eval",
+      "title": "Eval, Testing, and Debugging",
+      "short": "Evaluation",
+      "weight": 10,
+      "color": "#806311"
+    },
+    {
+      "id": "tools",
+      "title": "Tools and MCP",
+      "short": "Tools & MCP",
+      "weight": 10,
+      "color": "#2e6574"
+    },
+    {
+      "id": "security",
+      "title": "Security and Safety",
+      "short": "Security",
+      "weight": 8,
+      "color": "#9d405d"
+    },
+    {
+      "id": "code",
+      "title": "Claude Code",
+      "short": "Claude Code",
+      "weight": 8,
+      "color": "#514da1"
+    }
+  ]
+}

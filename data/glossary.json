@@ -1,0 +1,3934 @@
+[
+  {
+    "id": "mcp-json",
+    "term": ".mcp.json",
+    "aliases": [
+      ".claude.json"
+    ],
+    "definition": "Files used for recording available connections to tool-providing services in applicable project or personal settings.",
+    "analogy": "A shared or personal address book for tool counters."
+  },
+  {
+    "id": "error-400",
+    "term": "400 bad request",
+    "aliases": [
+      "400",
+      "HTTP 400",
+      "bad request"
+    ],
+    "definition": "A response saying the submitted information was invalid.",
+    "analogy": "A form returned because a required box was filled incorrectly."
+  },
+  {
+    "id": "error-401",
+    "term": "401 unauthorized",
+    "aliases": [
+      "401",
+      "HTTP 401",
+      "unauthorized"
+    ],
+    "definition": "A response saying the service needs acceptable proof of who is asking.",
+    "analogy": "A door that asks for a valid staff pass."
+  },
+  {
+    "id": "error-403",
+    "term": "403 forbidden",
+    "aliases": [
+      "403",
+      "HTTP 403",
+      "forbidden"
+    ],
+    "definition": "A response saying the requested action is outside the caller's rights.",
+    "analogy": "A staff pass that opens the hallway but not the vault."
+  },
+  {
+    "id": "error-404",
+    "term": "404 not found",
+    "aliases": [
+      "404",
+      "HTTP 404",
+      "not_found_error",
+      "not found"
+    ],
+    "definition": "A response saying the requested file or address could not be found.",
+    "analogy": "A claim ticket for a coat that is no longer on the rack."
+  },
+  {
+    "id": "error-codes",
+    "term": "429 and 529",
+    "aliases": [
+      "429/529"
+    ],
+    "definition": "A 429 says your request allowance was exceeded. A 529 says the provider is temporarily overloaded.",
+    "analogy": "A personal queue ticket limit versus the whole office being busy."
+  },
+  {
+    "id": "error-429",
+    "term": "429 rate-limit error",
+    "aliases": [
+      "429",
+      "HTTP 429",
+      "429 error"
+    ],
+    "definition": "A response saying the service's allowance for requests or use was exceeded. The service may tell you how long to wait.",
+    "analogy": "A queue attendant saying the next group can enter in a minute."
+  },
+  {
+    "id": "error-529",
+    "term": "529 overload error",
+    "aliases": [
+      "529",
+      "HTTP 529",
+      "529 error"
+    ],
+    "definition": "A response saying the provider is temporarily too busy to take work.",
+    "analogy": "An office asking callers to try again when staffing catches up."
+  },
+  {
+    "id": "error-5xx",
+    "term": "5xx service errors",
+    "aliases": [
+      "5xx",
+      "500",
+      "502",
+      "503",
+      "504",
+      "transient 5xx"
+    ],
+    "definition": "A family of responses indicating a problem on the service's side. Some clear after a later attempt.",
+    "analogy": "A branch telling you its counter has a temporary problem."
+  },
+  {
+    "id": "p95",
+    "term": "95th percentile (p95)",
+    "aliases": [
+      "p95",
+      "p95 latency",
+      "95th-percentile",
+      "95th percentile",
+      "95th-percentile time"
+    ],
+    "definition": "A threshold that about 95 out of every 100 measured results meet or fall below.",
+    "analogy": "Ordering 100 wait times from shortest to longest and looking near the 95th one."
+  },
+  {
+    "id": "accelerator",
+    "term": "Accelerator",
+    "aliases": [
+      "accelerators",
+      "agent template",
+      "portable asset",
+      "reusable asset"
+    ],
+    "definition": "A working solution packaged with clear adjustable parts and instructions, so another team can reuse it.",
+    "analogy": "A starter kit for a job somebody has already done."
+  },
+  {
+    "id": "acceptance-criterion",
+    "term": "Acceptance criterion",
+    "aliases": [
+      "acceptance criteria"
+    ],
+    "definition": "An observable condition that tells you whether a requirement was met.",
+    "analogy": "Checking that the receipt includes the total before approving the till."
+  },
+  {
+    "id": "test-target",
+    "term": "Acceptance threshold",
+    "aliases": [
+      "threshold",
+      "thresholds",
+      "release threshold",
+      "agreement target",
+      "accuracy threshold"
+    ],
+    "definition": "A measured level a result must meet to count as successful.",
+    "analogy": "A minimum score for passing a driving test."
+  },
+  {
+    "id": "accuracy",
+    "term": "Accuracy",
+    "aliases": [
+      "accuracy requirement",
+      "accuracy target",
+      "quality bar"
+    ],
+    "definition": "How often the answer or action meets the defined standard for correctness.",
+    "analogy": "Correctly filling 9 out of 10 order slips."
+  },
+  {
+    "id": "adaptive-thinking",
+    "term": "Adaptive thinking",
+    "aliases": [
+      "thinking parameter"
+    ],
+    "definition": "A way for Claude to choose how much reasoning a problem needs within the applicable settings.",
+    "analogy": "A helper pausing longer for a difficult puzzle."
+  },
+  {
+    "id": "agent",
+    "term": "Agent",
+    "aliases": [
+      "agents",
+      "agentic",
+      "agentic work"
+    ],
+    "definition": "A helper that can choose its next step and ask for tools as it works toward a goal.",
+    "analogy": "An investigator who follows the next clue."
+  },
+  {
+    "id": "harness",
+    "term": "Agent harness",
+    "aliases": [
+      "harness",
+      "custom agent harness",
+      "runtime"
+    ],
+    "definition": "The surrounding program that lets Claude act, tracks the work, and decides when it is allowed to continue.",
+    "analogy": "A workshop supervisor with a tool list and a stop clock."
+  },
+  {
+    "id": "agent-loop",
+    "term": "Agent loop",
+    "aliases": [
+      "tool-use loop",
+      "tool loop",
+      "agent loops",
+      "custom agent loop",
+      "iteration loop"
+    ],
+    "definition": "The repeated cycle of choosing an action, doing it, reading its result, and deciding what comes next.",
+    "analogy": "Checking a map, walking one block, and checking again."
+  },
+  {
+    "id": "agentic-search",
+    "term": "Agentic search",
+    "aliases": [],
+    "definition": "Letting Claude search, read the results, and decide what to search for next.",
+    "analogy": "Following a reference from one book to the next."
+  },
+  {
+    "id": "alias-vs-pinned",
+    "term": "Alias vs pinned model ID",
+    "aliases": [
+      "Model alias versus pinned ID"
+    ],
+    "definition": "An alias follows the edition currently under that name. A pinned identifier points to one exact edition.",
+    "analogy": "“Latest edition” compared with asking for a specific printing."
+  },
+  {
+    "id": "allow-rule",
+    "term": "Allow rule",
+    "aliases": [
+      "allow rules",
+      "preapproval",
+      "pre-approval"
+    ],
+    "definition": "A rule that grants permission in advance for an action within stated conditions.",
+    "analogy": "A pass stamped for a permitted room."
+  },
+  {
+    "id": "bedrock",
+    "term": "Amazon Bedrock",
+    "aliases": [
+      "Bedrock",
+      "Claude in Amazon Bedrock",
+      "Claude on Amazon Bedrock",
+      "bedrock-runtime",
+      "InvokeModel",
+      "Converse"
+    ],
+    "definition": "An Amazon service that offers access to writing and image models under Amazon's operating setup. Exact options depend on the route used.",
+    "analogy": "A counter in the Amazon building where you can request work from a selection of helpers."
+  },
+  {
+    "id": "arn",
+    "term": "Amazon Resource Name (ARN)",
+    "aliases": [
+      "ARN",
+      "ARN-versioned",
+      "ARN-versioned model identifiers"
+    ],
+    "definition": "A name used to identify an exact resource in Amazon's services.",
+    "analogy": "A full shelf and item label for a particular part."
+  },
+  {
+    "id": "aws",
+    "term": "Amazon Web Services (AWS)",
+    "aliases": [
+      "AWS",
+      "Amazon Web Services"
+    ],
+    "definition": "Amazon's collection of rented computer services.",
+    "analogy": "A large company renting rooms, shelves, and equipment by the hour."
+  },
+  {
+    "id": "api",
+    "term": "API",
+    "aliases": [
+      "APIs",
+      "application programming interface",
+      "Claude API",
+      "first-party API",
+      "first-party Claude API"
+    ],
+    "definition": "A set of agreed requests one program can send to another and the replies it can expect.",
+    "analogy": "A counter with a menu and a standard order form."
+  },
+  {
+    "id": "api-key",
+    "term": "API key",
+    "aliases": [
+      "API keys",
+      "access key",
+      "service key",
+      "staff credentials"
+    ],
+    "definition": "A secret value a program presents to show that it can use a service.",
+    "analogy": "A keycard for a specific counter."
+  },
+  {
+    "id": "argument",
+    "term": "Argument",
+    "aliases": [
+      "arguments",
+      "$ARGUMENTS",
+      "parameter",
+      "parameters",
+      "input argument",
+      "input arguments"
+    ],
+    "definition": "A value supplied to a reusable action so it knows what case to work on.",
+    "analogy": "Today's listing number written into the same audit form."
+  },
+  {
+    "id": "array",
+    "term": "Array",
+    "aliases": [
+      "arrays",
+      "list of blocks"
+    ],
+    "definition": "An ordered list in which each piece has its own position.",
+    "analogy": "An egg carton with numbered slots."
+  },
+  {
+    "id": "async",
+    "term": "Asynchronous",
+    "aliases": [
+      "async",
+      "async/await",
+      "AsyncAnthropic",
+      "nonblocking",
+      "non-blocking",
+      "asynchronously",
+      "Promise",
+      "Promise-based"
+    ],
+    "definition": "Starting work and allowing the caller to do other work while waiting for its result.",
+    "analogy": "Leaving a phone number for a callback and continuing your errands."
+  },
+  {
+    "id": "attribution",
+    "term": "Attribution",
+    "aliases": [
+      "source attribution"
+    ],
+    "definition": "Naming who made material or recording where a particular result came from.",
+    "analogy": "Writing the author's name and page on an excerpt."
+  },
+  {
+    "id": "audit-log",
+    "term": "Audit log",
+    "aliases": [
+      "audit trail",
+      "audit logs",
+      "audit evidence",
+      "audit store",
+      "audit logging",
+      "access logging"
+    ],
+    "definition": "A durable record of who did an important action, when, and what happened.",
+    "analogy": "A sign-out book recording each use of a shared key."
+  },
+  {
+    "id": "authentication",
+    "term": "Authentication",
+    "aliases": [
+      "authenticate",
+      "auth",
+      "auth method",
+      "sign-in"
+    ],
+    "definition": "Proving that the person or program asking for access is who it claims to be.",
+    "analogy": "Showing a staff pass at the door."
+  },
+  {
+    "id": "authorization",
+    "term": "Authorization",
+    "aliases": [
+      "authorize",
+      "authorized",
+      "authorizes",
+      "access control",
+      "access controls"
+    ],
+    "definition": "Checking whether the identified person or program may do this particular action.",
+    "analogy": "Checking that a staff pass opens this particular room."
+  },
+  {
+    "id": "backend",
+    "term": "Backend",
+    "aliases": [
+      "back end",
+      "server-side",
+      "host code",
+      "host application"
+    ],
+    "definition": "The part of an app that does work on a service's machine, such as checking access or keeping records.",
+    "analogy": "The stockroom behind the shop counter, in contrast to the customer-facing screen."
+  },
+  {
+    "id": "base64",
+    "term": "Base64",
+    "aliases": [
+      "inline base64",
+      "base64-encoded",
+      "base64 data"
+    ],
+    "definition": "A way to represent the bytes of a file as text that can be sent inside a message.",
+    "analogy": "Spelling a code aloud using a fixed alphabet."
+  },
+  {
+    "id": "baseline",
+    "term": "Baseline",
+    "aliases": [
+      "pinned baseline",
+      "baseline version"
+    ],
+    "definition": "A measured starting result or version used to judge later changes.",
+    "analogy": "Weighing a parcel before making the box smaller."
+  },
+  {
+    "id": "batch",
+    "term": "Batch",
+    "aliases": [
+      "batches",
+      "batch processing",
+      "batch jobs",
+      "Message Batches API",
+      "Batches API",
+      "batch rate",
+      "batch discount"
+    ],
+    "definition": "A collection of independent requests the service handles later as a group.",
+    "analogy": "Dropping off a stack of forms and collecting the results after processing."
+  },
+  {
+    "id": "batch-id",
+    "term": "Batch ID",
+    "aliases": [
+      "batch_id",
+      "job ID",
+      "job IDs"
+    ],
+    "definition": "A reference number the app uses to ask about work it submitted earlier.",
+    "analogy": "A claim ticket for a parcel that is still being packed."
+  },
+  {
+    "id": "beta-header",
+    "term": "Beta header",
+    "aliases": [
+      "beta headers",
+      "beta feature",
+      "beta features",
+      "beta setting"
+    ],
+    "definition": "A labeled value attached to a request to ask for an available preview feature. The provider may change the feature or its rules.",
+    "analogy": "A preview pass for a service before its regular opening."
+  },
+  {
+    "id": "bias",
+    "term": "Bias",
+    "aliases": [
+      "systematic effect",
+      "fairness test",
+      "identifying details"
+    ],
+    "definition": "A repeated unfair tilt in a result caused by information unrelated to the real task.",
+    "analogy": "Grades shifting when a name is shown on the same paper."
+  },
+  {
+    "id": "block-index",
+    "term": "Block index",
+    "aliases": [
+      "block indices",
+      "indexed block",
+      "indexed blocks"
+    ],
+    "definition": "The position used to attach each arriving part to the right section of a reply.",
+    "analogy": "A page number on loose parts of a chapter."
+  },
+  {
+    "id": "branch",
+    "term": "Branch",
+    "aliases": [
+      "branches",
+      "branch naming",
+      "main branch"
+    ],
+    "definition": "A line of changes that can be developed separately and combined later.",
+    "analogy": "Working on a separate copy of a draft."
+  },
+  {
+    "id": "budget-tokens",
+    "term": "budget_tokens",
+    "aliases": [],
+    "definition": "An older setting for the amount of room the service gave to reasoning. The course flags current model support as variable.",
+    "analogy": "A ration of scratch-paper pages."
+  },
+  {
+    "id": "baa",
+    "term": "Business Associate Agreement (BAA)",
+    "aliases": [
+      "BAA",
+      "Business Associate Agreement"
+    ],
+    "definition": "A contract setting responsibilities when a service handles covered health information for another organization.",
+    "analogy": "A signed agreement about who may touch medical files and how they protect them."
+  },
+  {
+    "id": "business-rule",
+    "term": "Business rule",
+    "aliases": [
+      "business rules",
+      "business-rule check",
+      "cross-field constraint"
+    ],
+    "definition": "A real-world rule the program checks, such as whether an amount agrees with the known tax rate.",
+    "analogy": "Checking your change against the price on the shelf."
+  },
+  {
+    "id": "cache-breakpoint",
+    "term": "Cache breakpoint",
+    "aliases": [
+      "cache breakpoints",
+      "breakpoint",
+      "breakpoints",
+      "explicit breakpoint"
+    ],
+    "definition": "A marker showing where the reusable opening portion of a request ends.",
+    "analogy": "A tab after the last page every copy has in common."
+  },
+  {
+    "id": "cache-hit",
+    "term": "Cache hit",
+    "aliases": [
+      "cache hits",
+      "cache read",
+      "cache reads",
+      "cache-read",
+      "cache reads and writes"
+    ],
+    "definition": "The service found matching saved work and used it for this request.",
+    "analogy": "Finding the exact prepared cover sheet on the shelf."
+  },
+  {
+    "id": "cache-miss",
+    "term": "Cache miss",
+    "aliases": [
+      "cache misses",
+      "prefix mismatch"
+    ],
+    "definition": "The service could not find matching saved work for the request.",
+    "analogy": "Looking for a prepared sheet and having to make a new one."
+  },
+  {
+    "id": "cache-write",
+    "term": "Cache write",
+    "aliases": [
+      "cache writes",
+      "cache entry",
+      "cache entries"
+    ],
+    "definition": "Creating a new saved copy of processing the service might reuse.",
+    "analogy": "Making a clean copy and putting it on a shelf for later."
+  },
+  {
+    "id": "cache-control",
+    "term": "cache_control",
+    "aliases": [
+      "ephemeral",
+      "cache flag"
+    ],
+    "definition": "A request setting for marking what processing the service may save temporarily.",
+    "analogy": "A sticky note that says “keep a temporary copy through here.”"
+  },
+  {
+    "id": "calibration",
+    "term": "Calibration",
+    "aliases": [
+      "calibrate",
+      "calibrating",
+      "calibrated"
+    ],
+    "definition": "Adjusting or checking a measurement against a trusted reference before using it.",
+    "analogy": "Checking a kitchen scale against a known weight."
+  },
+  {
+    "id": "canary",
+    "term": "Canary release",
+    "aliases": [
+      "canary",
+      "canary plan",
+      "small canary",
+      "gradual rollout"
+    ],
+    "definition": "Letting a small group use a change first and watching the result before sharing it more widely.",
+    "analogy": "Trying one table's new menu before serving it to the whole room."
+  },
+  {
+    "id": "checkpoint",
+    "term": "Checkpoint",
+    "aliases": [
+      "checkpoints",
+      "checkpointing"
+    ],
+    "definition": "A saved record of where a job has reached so it can safely continue later.",
+    "analogy": "A bookmark next to the last finished step."
+  },
+  {
+    "id": "chunk",
+    "term": "Chunk",
+    "aliases": [
+      "chunks",
+      "chunking",
+      "document chunks",
+      "manual chunks"
+    ],
+    "definition": "A smaller passage split from a larger document so it can be found and sent on its own.",
+    "analogy": "One entry cut from a long handbook."
+  },
+  {
+    "id": "ci-image",
+    "term": "CI image",
+    "aliases": [
+      "runner image",
+      "pinned image"
+    ],
+    "definition": "A prepared copy of the software and setup used by a machine that runs automatic checks.",
+    "analogy": "A sealed kit with every part needed for the same test."
+  },
+  {
+    "id": "citation",
+    "term": "Citation",
+    "aliases": [
+      "citations",
+      "attribution link",
+      "source reference",
+      "source references"
+    ],
+    "definition": "A visible pointer to the source used for a statement.",
+    "analogy": "A footnote naming the book and page."
+  },
+  {
+    "id": "classification",
+    "term": "Classification",
+    "aliases": [
+      "classifier",
+      "classify",
+      "classifies",
+      "sentiment-label",
+      "sentiment label",
+      "classifier prompt"
+    ],
+    "definition": "Putting an item into a named group.",
+    "analogy": "Sorting letters into labeled trays."
+  },
+  {
+    "id": "agent-sdk",
+    "term": "Claude Agent SDK",
+    "aliases": [
+      "Agent SDK",
+      "@anthropic-ai/claude-agent-sdk",
+      "claude-agent-sdk"
+    ],
+    "definition": "A code kit for building helpers that can take repeated actions and use results in your own program.",
+    "analogy": "A ready-made workshop frame instead of building the whole shop."
+  },
+  {
+    "id": "claude-code",
+    "term": "Claude Code",
+    "aliases": [
+      "Claude Code CLI"
+    ],
+    "definition": "Anthropic's helper that can read and work on a project using tools available in its working environment.",
+    "analogy": "A project assistant at a workbench who can actually pick up the files."
+  },
+  {
+    "id": "managed-agents",
+    "term": "Claude Managed Agents",
+    "aliases": [
+      "Managed Agents",
+      "managed sandbox",
+      "managed agent runtime"
+    ],
+    "definition": "A hosted service that runs a multi-step Claude helper and provides a controlled place for its actions.",
+    "analogy": "Hiring a staffed workshop instead of setting one up in your office."
+  },
+  {
+    "id": "claude-platform-aws",
+    "term": "Claude Platform on AWS",
+    "aliases": [
+      "Claude Platform on Amazon Web Services"
+    ],
+    "definition": "A way to access Claude through an AWS account with Anthropic's operating terms and processing arrangement. Check the offered boundaries.",
+    "analogy": "Ordering through the building's front desk for work handled by an outside specialist."
+  },
+  {
+    "id": "claude-md",
+    "term": "CLAUDE.md",
+    "aliases": [],
+    "definition": "A text file of standing guidance Claude Code can load for work in a project.",
+    "analogy": "The short noticeboard everyone reads when arriving at work."
+  },
+  {
+    "id": "clearing",
+    "term": "Clearing context",
+    "aliases": [
+      "clear context",
+      "/clear"
+    ],
+    "definition": "Starting a fresh conversation without the old job's material.",
+    "analogy": "Opening a new folder before helping the next customer."
+  },
+  {
+    "id": "client",
+    "term": "Client",
+    "aliases": [
+      "clients",
+      "HTTP client",
+      "calling application"
+    ],
+    "definition": "The program that starts a request to another program.",
+    "analogy": "The customer placing an order."
+  },
+  {
+    "id": "client-timeout",
+    "term": "Client timeout",
+    "aliases": [
+      "client's timeout"
+    ],
+    "definition": "The waiting limit set by the program asking for help. A service in the middle can have a different waiting limit.",
+    "analogy": "You hang up after 30 seconds, even when the operator allows a minute."
+  },
+  {
+    "id": "client-tool",
+    "term": "Client tool",
+    "aliases": [
+      "client tools",
+      "custom tool",
+      "custom tools",
+      "custom tool definition"
+    ],
+    "definition": "An action Claude requests but the calling app must carry out on its side.",
+    "analogy": "A delivery service asking the shop to check its own shelf."
+  },
+  {
+    "id": "code-execution",
+    "term": "Code execution",
+    "aliases": [
+      "code execution tool"
+    ],
+    "definition": "Running a written set of instructions to do calculations or other computer work. A provider may run it in a separate room with its own allowed files.",
+    "analogy": "A worker doing a calculation in a supplied workshop."
+  },
+  {
+    "id": "command",
+    "term": "Command",
+    "aliases": [
+      "commands",
+      "custom command",
+      "custom commands",
+      "slash command",
+      "slash commands"
+    ],
+    "definition": "A named instruction that tells a program to do something when invoked.",
+    "analogy": "A button with a job printed on it."
+  },
+  {
+    "id": "cli-argument",
+    "term": "Command-line flag",
+    "aliases": [
+      "CLI flag",
+      "command flag",
+      "command-line flags"
+    ],
+    "definition": "A written switch supplied when starting a command that changes how the program runs.",
+    "analogy": "Marking an option on a standard order slip."
+  },
+  {
+    "id": "cli",
+    "term": "Command-line interface",
+    "aliases": [
+      "CLI",
+      "terminal",
+      "command line",
+      "terminal session",
+      "command-line"
+    ],
+    "definition": "A way to use a program by typing instructions rather than clicking controls.",
+    "analogy": "Ordering at a counter by saying exactly what you want."
+  },
+  {
+    "id": "commit",
+    "term": "Commit",
+    "aliases": [
+      "commits",
+      "committed",
+      "git commit"
+    ],
+    "definition": "A saved set of changes with a description, which can be identified later.",
+    "analogy": "Filing a dated revision of a document."
+  },
+  {
+    "id": "compaction",
+    "term": "Compaction",
+    "aliases": [
+      "compact",
+      "compacted",
+      "server-side compaction",
+      "/compact"
+    ],
+    "definition": "Shortening a long conversation into a summary with details needed later.",
+    "analogy": "Writing a handover page instead of carrying the whole binder."
+  },
+  {
+    "id": "compliance",
+    "term": "Compliance",
+    "aliases": [
+      "compliance review",
+      "security review",
+      "regulated",
+      "regulated review",
+      "compliance posture"
+    ],
+    "definition": "Meeting rules, contracts, or standards that apply to the work and being able to show how.",
+    "analogy": "Keeping inspection records ready for a restaurant review."
+  },
+  {
+    "id": "concurrency",
+    "term": "Concurrency",
+    "aliases": [
+      "concurrent",
+      "concurrently",
+      "concurrent requests"
+    ],
+    "definition": "Handling more than one job during the same span of time.",
+    "analogy": "A clerk switching between orders while some are being prepared."
+  },
+  {
+    "id": "scope",
+    "term": "Configuration scope",
+    "aliases": [
+      "project scope",
+      "local scope",
+      "user scope",
+      "enterprise scope"
+    ],
+    "definition": "Who or what a setting applies to, from one personal project to a whole organization.",
+    "analogy": "An instruction posted on one door or across every building."
+  },
+  {
+    "id": "consistency",
+    "term": "Consistency window",
+    "aliases": [
+      "stale",
+      "stale value",
+      "stale data",
+      "stale reference",
+      "stale IDs"
+    ],
+    "definition": "A period when a stored copy may represent an older version. Check whether the work can tolerate that.",
+    "analogy": "A printed timetable that can remain in use until a new copy arrives."
+  },
+  {
+    "id": "content-block",
+    "term": "Content block",
+    "aliases": [
+      "content blocks",
+      "content array",
+      "text block",
+      "text blocks",
+      "message block",
+      "message blocks",
+      "assistant turn"
+    ],
+    "definition": "One labeled piece of a message, such as ordinary words, an image, or a request to do an action.",
+    "analogy": "One section in a packet."
+  },
+  {
+    "id": "cdn",
+    "term": "Content delivery network",
+    "aliases": [
+      "CDN"
+    ],
+    "definition": "A set of nearby servers that can provide shared files quickly to different visitors.",
+    "analogy": "A chain of local pickup lockers carrying the same leaflet."
+  },
+  {
+    "id": "block-delta",
+    "term": "content_block_delta",
+    "aliases": [
+      "delta",
+      "deltas",
+      "input_json_delta",
+      "fragment"
+    ],
+    "definition": "An update carrying an addition to the current piece of a reply.",
+    "analogy": "The next bit of a sentence as someone dictates it."
+  },
+  {
+    "id": "block-start",
+    "term": "content_block_start",
+    "aliases": [],
+    "definition": "An update that announces the start and kind of one piece of the reply.",
+    "analogy": "A binding clip setting aside room for one section."
+  },
+  {
+    "id": "block-stop",
+    "term": "content_block_stop",
+    "aliases": [],
+    "definition": "An update saying that one piece of a reply is complete.",
+    "analogy": "A divider marking the end of a chapter."
+  },
+  {
+    "id": "context",
+    "term": "Context",
+    "aliases": [
+      "current context",
+      "in context",
+      "in-context"
+    ],
+    "definition": "The information Claude has in front of it for the current work.",
+    "analogy": "The papers open on your desk."
+  },
+  {
+    "id": "context-engineering",
+    "term": "Context engineering",
+    "aliases": [],
+    "definition": "Choosing which information Claude sees now and which details to keep for later.",
+    "analogy": "Packing only the tools and instructions a trip needs."
+  },
+  {
+    "id": "context-isolation",
+    "term": "Context isolation",
+    "aliases": [
+      "isolated context",
+      "separate context",
+      "separate contexts"
+    ],
+    "definition": "Keeping the papers for one job separate from the papers for another, so details cannot get mixed up.",
+    "analogy": "Giving each customer their own folder."
+  },
+  {
+    "id": "context-window",
+    "term": "Context window",
+    "aliases": [
+      "context windows",
+      "context limit",
+      "context ceiling",
+      "context budget"
+    ],
+    "definition": "The total space for what Claude reads and writes in one request, including directions and earlier messages.",
+    "analogy": "A desk shared by the papers you bring and the papers you write."
+  },
+  {
+    "id": "ci",
+    "term": "Continuous integration (CI)",
+    "aliases": [
+      "CI",
+      "CI/CD",
+      "CI run",
+      "CI job",
+      "CI runner",
+      "CI runs",
+      "CI pipeline"
+    ],
+    "definition": "A shared system that automatically applies checks when people propose changes to a project.",
+    "analogy": "A quality station that checks each new batch of parts on arrival."
+  },
+  {
+    "id": "contribution-readiness",
+    "term": "Contribution readiness",
+    "aliases": [
+      "contribution-ready"
+    ],
+    "definition": "Having the example, small change, checks, and rights a reviewer needs to evaluate a contribution.",
+    "analogy": "A complete application with every required attachment."
+  },
+  {
+    "id": "correlation-id",
+    "term": "Correlation ID",
+    "aliases": [
+      "correlation IDs",
+      "request ID",
+      "request IDs"
+    ],
+    "definition": "A label recorded at several steps to connect them to the same request.",
+    "analogy": "A parcel number written at every sorting stop."
+  },
+  {
+    "id": "credential",
+    "term": "Credential",
+    "aliases": [
+      "credentials",
+      "short-lived credentials",
+      "admin credential",
+      "access token",
+      "session token",
+      "bearer token",
+      "administrator token"
+    ],
+    "definition": "A proof of access, such as a secret pass or a value issued after signing in.",
+    "analogy": "A keycard that opens certain doors until it is canceled."
+  },
+  {
+    "id": "rotation",
+    "term": "Credential rotation",
+    "aliases": [
+      "rotate",
+      "rotates",
+      "rotation",
+      "revocation",
+      "revoke",
+      "revoking"
+    ],
+    "definition": "Canceling a secret value and issuing a replacement when appropriate, such as after suspected exposure.",
+    "analogy": "Changing a lock after a key is copied."
+  },
+  {
+    "id": "egress",
+    "term": "Data egress",
+    "aliases": [
+      "egress",
+      "data transfer"
+    ],
+    "definition": "Information moving out of a service or region, sometimes with a transfer charge.",
+    "analogy": "Paying to ship boxes out of a warehouse."
+  },
+  {
+    "id": "mapping",
+    "term": "Data mapping",
+    "aliases": [
+      "mapping code",
+      "map fields",
+      "host's mapping code"
+    ],
+    "definition": "Moving values from one form's boxes into the matching boxes on another form.",
+    "analogy": "Copying “customer number” from a receipt into the ledger's “account” column."
+  },
+  {
+    "id": "data-minimization",
+    "term": "Data minimization",
+    "aliases": [
+      "sanitized",
+      "sanitize",
+      "sanitization",
+      "redact",
+      "redacted",
+      "redaction"
+    ],
+    "definition": "Sending only what the task needs and removing sensitive details from copies before they are shared.",
+    "analogy": "Covering names and addresses before sharing a sample form."
+  },
+  {
+    "id": "data-residency",
+    "term": "Data residency",
+    "aliases": [
+      "residency",
+      "data location",
+      "regional processing"
+    ],
+    "definition": "The place where information is required or allowed to be handled or kept.",
+    "analogy": "A rule that records stay within one approved office district."
+  },
+  {
+    "id": "data-retention",
+    "term": "Data retention",
+    "aliases": [
+      "retention",
+      "retention requirement",
+      "retention period"
+    ],
+    "definition": "How long the service keeps information after using it.",
+    "analogy": "A rule for when a filed document must be destroyed."
+  },
+  {
+    "id": "delegated-access",
+    "term": "Delegated access",
+    "aliases": [
+      "delegated permissions",
+      "user delegation",
+      "requesting user's permissions",
+      "per-user access",
+      "delegated auth"
+    ],
+    "definition": "An app acts within the limited rights granted by the person it serves.",
+    "analogy": "A named permission slip allowing one pickup for one person."
+  },
+  {
+    "id": "deny-rule",
+    "term": "Deny rule",
+    "aliases": [
+      "deny rules",
+      "permissionDecision"
+    ],
+    "definition": "A rule the program uses to refuse a forbidden action. The course says an applicable deny overrules permission to allow it.",
+    "analogy": "A locked door even when a visitor pass grants general building access."
+  },
+  {
+    "id": "deployment",
+    "term": "Deployment",
+    "aliases": [
+      "deploy",
+      "deploys",
+      "deployed",
+      "release",
+      "rollout",
+      "production deployment"
+    ],
+    "definition": "Putting a version of the service into a place where it can run for its intended users.",
+    "analogy": "Installing a tested till at the shop counter."
+  },
+  {
+    "id": "deployment-platform",
+    "term": "Deployment platform",
+    "aliases": [
+      "deployment platforms",
+      "cloud platform",
+      "platform",
+      "hosting model"
+    ],
+    "definition": "The service or environment where the work runs, including its rules for access and handling information.",
+    "analogy": "Choosing the building and facilities for a business."
+  },
+  {
+    "id": "deprecation",
+    "term": "Deprecation",
+    "aliases": [
+      "deprecated",
+      "retirement",
+      "retirement dates",
+      "deprecation schedule"
+    ],
+    "definition": "A notice that a supported setting or version is being phased out.",
+    "analogy": "A store posting the last day it will accept an old pass."
+  },
+  {
+    "id": "deterministic",
+    "term": "Deterministic",
+    "aliases": [
+      "deterministically",
+      "deterministic check",
+      "deterministic business-rule check",
+      "code-side check"
+    ],
+    "definition": "A rule or check that gives the same result given the same information.",
+    "analogy": "A calculator always returning the same sum."
+  },
+  {
+    "id": "document-block",
+    "term": "Document block",
+    "aliases": [
+      "document blocks",
+      "image block",
+      "image blocks",
+      "image source",
+      "url source"
+    ],
+    "definition": "A labeled part of a message carrying a page file or a picture in a supported form.",
+    "analogy": "An attachment clipped to one section of a letter."
+  },
+  {
+    "id": "edge-case",
+    "term": "Edge case",
+    "aliases": [
+      "edge cases",
+      "boundary case",
+      "borderline case",
+      "borderline cases",
+      "negative case",
+      "negative cases"
+    ],
+    "definition": "An unusual or borderline example that can reveal a problem common examples miss.",
+    "analogy": "Trying an extra-large envelope in a normal mailbox."
+  },
+  {
+    "id": "effort",
+    "term": "Effort setting",
+    "aliases": [
+      "effort level",
+      "higher effort",
+      "lower effort",
+      "effort control"
+    ],
+    "definition": "A control for how deeply Claude is encouraged to work through a problem.",
+    "analogy": "Choosing how thoroughly to investigate a tricky question."
+  },
+  {
+    "id": "embedding",
+    "term": "Embedding",
+    "aliases": [
+      "embeddings",
+      "vector search",
+      "similarity ranking"
+    ],
+    "definition": "A list of numbers used to help a search program compare passages by meaning.",
+    "analogy": "Library cards sorted by topic even when titles use different words."
+  },
+  {
+    "id": "end-to-end",
+    "term": "End-to-end test",
+    "aliases": [
+      "end-to-end",
+      "full user flow"
+    ],
+    "definition": "A test that follows a complete user job from start to the result they see.",
+    "analogy": "Mailing a test parcel and checking that it reaches the recipient."
+  },
+  {
+    "id": "end-turn",
+    "term": "end_turn",
+    "aliases": [],
+    "definition": "The service label for Claude choosing to finish its reply.",
+    "analogy": "A speaker saying “that's all.”"
+  },
+  {
+    "id": "endpoint",
+    "term": "Endpoint",
+    "aliases": [
+      "endpoints",
+      "API endpoint",
+      "endpoint address"
+    ],
+    "definition": "An address for a particular operation provided by a service.",
+    "analogy": "A department's phone extension."
+  },
+  {
+    "id": "environment-variable",
+    "term": "Environment variable",
+    "aliases": [
+      "environment variables",
+      "env var",
+      "env vars",
+      "LISTING_ID"
+    ],
+    "definition": "A named setting supplied to a program when it runs. Shared files can mention the name while a protected place supplies the actual value.",
+    "analogy": "A blank on a work order filled in at the counter."
+  },
+  {
+    "id": "eval",
+    "term": "Eval",
+    "aliases": [
+      "evals",
+      "evaluation suite",
+      "eval suite",
+      "evaluation run",
+      "evaluation cases",
+      "evaluated answer",
+      "evaluations",
+      "evaluation"
+    ],
+    "definition": "A prepared set of tasks with rules for judging whether a feature works well enough.",
+    "analogy": "A practice test with an answer key and grading guide."
+  },
+  {
+    "id": "string-match",
+    "term": "Exact match",
+    "aliases": [
+      "exact text",
+      "exact-text",
+      "string match",
+      "string-matching"
+    ],
+    "definition": "A check for one specific answer with the agreed characters or value.",
+    "analogy": "Matching a coat-check number to the ticket exactly."
+  },
+  {
+    "id": "exit-code",
+    "term": "Exit code",
+    "aliases": [
+      "exit codes",
+      "code 0",
+      "code 1",
+      "code 2"
+    ],
+    "definition": "A number a program sends when it finishes so its caller can decide what to do next.",
+    "analogy": "An instruction slip marked “done,” “failed,” or “stop here.”"
+  },
+  {
+    "id": "exit-condition",
+    "term": "Exit condition",
+    "aliases": [
+      "exit conditions",
+      "stopping criterion",
+      "turn limit",
+      "maxTurns",
+      "max turns",
+      "partial-result status"
+    ],
+    "definition": "A condition the program uses to end repeated work, such as a maximum number of turns.",
+    "analogy": "A game ending after a set number of rounds."
+  },
+  {
+    "id": "backoff",
+    "term": "Exponential backoff",
+    "aliases": [
+      "backoff",
+      "retry delay",
+      "retry delays"
+    ],
+    "definition": "Waiting longer between repeated attempts, up to a limit.",
+    "analogy": "Waiting a little after the first busy signal and longer after the next."
+  },
+  {
+    "id": "extended-thinking",
+    "term": "Extended thinking",
+    "aliases": [],
+    "definition": "A way for Claude to spend extra work on reasoning before replying. Support and settings depend on the model.",
+    "analogy": "Working an answer out on scratch paper before submitting it."
+  },
+  {
+    "id": "extraction",
+    "term": "Extraction",
+    "aliases": [
+      "extract",
+      "extracts",
+      "field extraction",
+      "extracting"
+    ],
+    "definition": "Pulling needed values from a longer document or message.",
+    "analogy": "Copying the date and total from a receipt."
+  },
+  {
+    "id": "fable",
+    "term": "Fable",
+    "aliases": [],
+    "definition": "The Claude offering the supplied course places at the top for especially demanding reasoning and coding work.",
+    "analogy": "Bringing the hardest case to a senior specialist."
+  },
+  {
+    "id": "fallback",
+    "term": "Fallback",
+    "aliases": [
+      "fallback path",
+      "graceful error",
+      "fail over"
+    ],
+    "definition": "A planned alternative when the preferred route cannot complete the task.",
+    "analogy": "Using the spare bus route while the main line is closed."
+  },
+  {
+    "id": "false-negative",
+    "term": "False negative",
+    "aliases": [
+      "false negatives"
+    ],
+    "definition": "Something was missed even though the condition was present.",
+    "analogy": "A faulty doorbell staying quiet when someone rings it."
+  },
+  {
+    "id": "false-positive",
+    "term": "False positive",
+    "aliases": [
+      "false positives"
+    ],
+    "definition": "Something was marked as a match even though the condition was absent.",
+    "analogy": "A smoke alarm going off because of steam."
+  },
+  {
+    "id": "fan-out",
+    "term": "Fan-out",
+    "aliases": [
+      "fan out",
+      "parallel fan-out"
+    ],
+    "definition": "Starting several tasks or helpers from one piece of work.",
+    "analogy": "One dispatcher sending several crews at the same time."
+  },
+  {
+    "id": "feature-parity",
+    "term": "Feature parity",
+    "aliases": [
+      "platform parity",
+      "broad feature parity"
+    ],
+    "definition": "Whether two services support the same abilities for the job you need.",
+    "analogy": "Checking whether two checkout lanes accept the same kinds of payment."
+  },
+  {
+    "id": "few-shot",
+    "term": "Few-shot",
+    "aliases": [
+      "multi-shot",
+      "few shot",
+      "multi shot",
+      "worked example",
+      "worked examples"
+    ],
+    "definition": "Giving Claude several sample inputs and their expected replies to demonstrate a pattern.",
+    "analogy": "Showing a few completed forms with different cases."
+  },
+  {
+    "id": "field",
+    "term": "Field",
+    "aliases": [
+      "fields",
+      "data field",
+      "required field",
+      "required fields",
+      "optional field",
+      "optional fields"
+    ],
+    "definition": "A named space for one piece of information.",
+    "analogy": "One box on an application form."
+  },
+  {
+    "id": "file-id",
+    "term": "File ID",
+    "aliases": [
+      "file_id",
+      "file reference",
+      "file IDs",
+      "file_id values"
+    ],
+    "definition": "A reference number for a file already uploaded to a service.",
+    "analogy": "A claim ticket for a stored coat."
+  },
+  {
+    "id": "files-api",
+    "term": "Files API",
+    "aliases": [],
+    "definition": "A service for uploading and later referring to a file by its assigned number.",
+    "analogy": "A locker desk that gives you a ticket for each stored item."
+  },
+  {
+    "id": "front-end",
+    "term": "Front end",
+    "aliases": [
+      "front-end",
+      "frontend",
+      "client-side",
+      "browser extension"
+    ],
+    "definition": "The part of an app people see and use on their device. An extension adds features inside a browser.",
+    "analogy": "The counter and display the customer can see."
+  },
+  {
+    "id": "frontmatter",
+    "term": "Front matter",
+    "aliases": [
+      "frontmatter",
+      "YAML frontmatter"
+    ],
+    "definition": "Labeled information at the start of a file that tells a program how the file should be used.",
+    "analogy": "The heading on a procedure card naming its job and when to read it."
+  },
+  {
+    "id": "function-signature",
+    "term": "Function signature",
+    "aliases": [
+      "function signatures"
+    ],
+    "definition": "The name and accepted inputs of a reusable piece of program instructions.",
+    "analogy": "A tool label showing which peg or socket it accepts."
+  },
+  {
+    "id": "functional-requirement",
+    "term": "Functional requirement",
+    "aliases": [
+      "functional requirements"
+    ],
+    "definition": "A requirement describing what the service must do for the people using it.",
+    "analogy": "“The till must print a receipt.”"
+  },
+  {
+    "id": "functional-test",
+    "term": "Functional test",
+    "aliases": [
+      "functional tests",
+      "functional checks"
+    ],
+    "definition": "A check that one feature delivers the intended behavior.",
+    "analogy": "Trying the light switch to see whether the lamp turns on."
+  },
+  {
+    "id": "glob",
+    "term": "Glob",
+    "aliases": [
+      "globs",
+      "path glob",
+      "paths glob",
+      "paths pattern",
+      "path patterns"
+    ],
+    "definition": "A short pattern used to match groups of file names or locations.",
+    "analogy": "A label saying “all invoices from this month.”"
+  },
+  {
+    "id": "golden-set",
+    "term": "Golden set",
+    "aliases": [
+      "reference set",
+      "golden dataset",
+      "human-labeled cases",
+      "human-labeled",
+      "human reference"
+    ],
+    "definition": "A trusted collection of cases with checked answers or scores to compare against.",
+    "analogy": "A marking sheet checked by experienced teachers."
+  },
+  {
+    "id": "vertex-ai",
+    "term": "Google Vertex AI",
+    "aliases": [
+      "Vertex AI",
+      "Vertex",
+      "Google Cloud"
+    ],
+    "definition": "Google's service for using and running models through its cloud setup. Check which locations and features are supported for the work.",
+    "analogy": "A separate building with its own access rules and tool counters."
+  },
+  {
+    "id": "source-grounding",
+    "term": "Grounding",
+    "aliases": [
+      "source-grounded",
+      "grounded",
+      "faithfulness"
+    ],
+    "definition": "Building answers from supplied evidence and checking the claims against it.",
+    "analogy": "Answering with the open handbook in front of you."
+  },
+  {
+    "id": "guardrail",
+    "term": "Guardrail",
+    "aliases": [
+      "guardrails",
+      "hook-based guardrail",
+      "guardrail checks"
+    ],
+    "definition": "A rule enforced by the system to keep actions within an allowed boundary.",
+    "analogy": "A physical barrier at the edge of a walkway."
+  },
+  {
+    "id": "haiku",
+    "term": "Haiku",
+    "aliases": [],
+    "definition": "The course's faster, lower-cost Claude choice for jobs it can handle well enough.",
+    "analogy": "A quick checkout lane for small baskets."
+  },
+  {
+    "id": "seam",
+    "term": "Handoff",
+    "aliases": [
+      "handoffs",
+      "cross-component handoff"
+    ],
+    "definition": "Passing work or information from one person or program to the next one.",
+    "analogy": "Two runners passing the baton."
+  },
+  {
+    "id": "hard-code",
+    "term": "Hard-code",
+    "aliases": [
+      "hard-code data",
+      "hard-codes",
+      "hardcoded",
+      "hard-coded"
+    ],
+    "definition": "Fixing a value inside the instructions so changing it means editing the instructions.",
+    "analogy": "Printing today's address directly on every future form."
+  },
+  {
+    "id": "hash",
+    "term": "Hash",
+    "aliases": [
+      "prefix hash",
+      "cache key"
+    ],
+    "definition": "A short fingerprint made from information to help check whether it matches earlier material.",
+    "analogy": "A quick matching mark on a large set of papers."
+  },
+  {
+    "id": "headless",
+    "term": "Headless run",
+    "aliases": [
+      "headless",
+      "non-interactive",
+      "noninteractive",
+      "claude -p"
+    ],
+    "definition": "Running a program where nobody is present during the work to answer prompts.",
+    "analogy": "An overnight job with instructions left in advance."
+  },
+  {
+    "id": "hipaa",
+    "term": "HIPAA",
+    "aliases": [],
+    "definition": "A U.S. law with requirements for protecting certain health information.",
+    "analogy": "Rules for which staff may handle a patient's chart."
+  },
+  {
+    "id": "hipaa-baa",
+    "term": "HIPAA and a BAA",
+    "aliases": [
+      "HIPAA/BAA",
+      "HIPAA BAA"
+    ],
+    "definition": "HIPAA is a U.S. law about protected health information. A business associate agreement sets which organization has which responsibilities when that information is handled.",
+    "analogy": "Health record rules backed by a signed agreement between a clinic and a service."
+  },
+  {
+    "id": "holdout",
+    "term": "Holdout set",
+    "aliases": [
+      "holdout",
+      "held-out cases",
+      "fresh cases"
+    ],
+    "definition": "Cases kept away while designing or adjusting the system, then used to check whether the changes generalize.",
+    "analogy": "Saving some practice questions for a final rehearsal."
+  },
+  {
+    "id": "hook",
+    "term": "Hook",
+    "aliases": [
+      "hooks",
+      "lifecycle hook",
+      "hook event",
+      "hook-based enforcement"
+    ],
+    "definition": "An action or check the system runs automatically when a specified event occurs.",
+    "analogy": "A bell that rings every time a particular door opens."
+  },
+  {
+    "id": "http",
+    "term": "HTTP",
+    "aliases": [
+      "HTTPS",
+      "HTTP connection",
+      "over HTTP",
+      "Streamable HTTP"
+    ],
+    "definition": "Rules software uses to send requests and replies over a network. HTTPS adds protection while the messages travel.",
+    "analogy": "A shared mailing format with sealed envelopes in the protected version."
+  },
+  {
+    "id": "hitl",
+    "term": "Human-in-the-loop",
+    "aliases": [
+      "HITL",
+      "human in the loop",
+      "human gate",
+      "review gate",
+      "approval gate",
+      "human release"
+    ],
+    "definition": "A person checks or authorizes a consequential step before the program goes ahead.",
+    "analogy": "A manager signing a large payment before money leaves."
+  },
+  {
+    "id": "idempotency",
+    "term": "Idempotency",
+    "aliases": [
+      "idempotency key",
+      "idempotency keys",
+      "idempotent",
+      "deduplication",
+      "deduplicate"
+    ],
+    "definition": "Repeating the same intended action has only one effect. A shared receipt number can let the service recognize work it already did.",
+    "analogy": "Using the same claim receipt rather than paying twice."
+  },
+  {
+    "id": "identity",
+    "term": "Identity",
+    "aliases": [
+      "identity model",
+      "service identity",
+      "user identity",
+      "scoped identity"
+    ],
+    "definition": "Who a request represents when its access is checked.",
+    "analogy": "The name on the badge being used at the desk."
+  },
+  {
+    "id": "iam",
+    "term": "Identity and Access Management (IAM)",
+    "aliases": [
+      "IAM",
+      "Identity and Access Management"
+    ],
+    "definition": "A system used to set which people or programs may use which services and actions.",
+    "analogy": "The building office that issues passes and controls which doors each one opens."
+  },
+  {
+    "id": "import",
+    "term": "Import",
+    "aliases": [
+      "imports",
+      "imported",
+      "@docs/style-guide.md"
+    ],
+    "definition": "An instruction that pulls in text from another file when the current file is read.",
+    "analogy": "A packet that includes the latest copy from a named folder."
+  },
+  {
+    "id": "infrastructure-requirement",
+    "term": "Infrastructure requirement",
+    "aliases": [
+      "infrastructure requirements"
+    ],
+    "definition": "A requirement about where or how the service runs, protects information, and fits its operating limits.",
+    "analogy": "“The till and records must stay inside this building.”"
+  },
+  {
+    "id": "input-schema",
+    "term": "Input schema",
+    "aliases": [
+      "input_schema",
+      "tool schema",
+      "tool schemas",
+      "tool definitions",
+      "tool definition"
+    ],
+    "definition": "The allowed names and kinds of information that a tool takes to do its work.",
+    "analogy": "A booking form that asks for a date and party size."
+  },
+  {
+    "id": "input-tokens",
+    "term": "Input tokens",
+    "aliases": [
+      "input token count",
+      "input_tokens"
+    ],
+    "definition": "The counted pieces in the material sent for Claude to read.",
+    "analogy": "The sheets you put in a printer."
+  },
+  {
+    "id": "integration-test",
+    "term": "Integration test",
+    "aliases": [
+      "integration tests",
+      "integration checks",
+      "seam check",
+      "seam checks"
+    ],
+    "definition": "A check that separate pieces correctly pass work or information between them.",
+    "analogy": "Making sure a plug fits the actual socket it will use."
+  },
+  {
+    "id": "is-error",
+    "term": "is_error",
+    "aliases": [
+      "error flag",
+      "error flags"
+    ],
+    "definition": "A label on a tool result that says an attempted action failed.",
+    "analogy": "Marking a lookup slip “failed” so the receiver does not mistake it for an empty result."
+  },
+  {
+    "id": "jailbreak",
+    "term": "Jailbreak",
+    "aliases": [
+      "jailbreaks"
+    ],
+    "definition": "A request that tries to talk a model into disregarding a rule it is supposed to follow.",
+    "analogy": "A caller pressuring a clerk to skip a required check."
+  },
+  {
+    "id": "jitter",
+    "term": "Jitter",
+    "aliases": [],
+    "definition": "A small random change to retry waiting times so many requests do not return at the very same moment.",
+    "analogy": "Staggering appointments instead of sending everyone back at noon."
+  },
+  {
+    "id": "json",
+    "term": "JSON",
+    "aliases": [
+      "JSON array",
+      "JSON object",
+      "JSON body",
+      "structured JSON",
+      "JSON output",
+      "application/json"
+    ],
+    "definition": "A text format using named values and lists which programs can read in an agreed way.",
+    "analogy": "A filled form with labels, values and boxes."
+  },
+  {
+    "id": "json-output-format",
+    "term": "JSON output format",
+    "aliases": [
+      "--output-format",
+      "machine-readable",
+      "structured result"
+    ],
+    "definition": "A way to arrange results so another program can read the individual fields directly.",
+    "analogy": "Giving the next clerk a filled form with numbered boxes."
+  },
+  {
+    "id": "json-schema",
+    "term": "JSON Schema",
+    "aliases": [
+      "JSON schemas",
+      "strict JSON schema"
+    ],
+    "definition": "Written rules for the named values and lists a particular block of standardized text may contain.",
+    "analogy": "The instructions on a form describing each box."
+  },
+  {
+    "id": "key",
+    "term": "Key (named field)",
+    "aliases": [
+      "keys",
+      "field name",
+      "field names"
+    ],
+    "definition": "The label that tells a program which value a box contains.",
+    "analogy": "“Name” printed before the space you write in."
+  },
+  {
+    "id": "clinical-code",
+    "term": "Lab code",
+    "aliases": [
+      "SKU",
+      "ID",
+      "IDs"
+    ],
+    "definition": "A short label that tells a program which item or record is meant when several look similar.",
+    "analogy": "An item number on a shelf tag."
+  },
+  {
+    "id": "latency",
+    "term": "Latency",
+    "aliases": [
+      "elapsed time",
+      "turnaround time",
+      "round trip",
+      "round-trip time"
+    ],
+    "definition": "How long it takes between asking for something and getting the relevant result.",
+    "analogy": "Time from ordering food to receiving it."
+  },
+  {
+    "id": "least-privilege",
+    "term": "Least privilege",
+    "aliases": [
+      "least-privilege",
+      "narrowest access",
+      "read-only credentials",
+      "scoped access",
+      "scoped credentials"
+    ],
+    "definition": "Giving a person or program only the abilities needed for the current job.",
+    "analogy": "A key that opens one supply closet for today's delivery."
+  },
+  {
+    "id": "license",
+    "term": "License",
+    "aliases": [
+      "licenses",
+      "licensing"
+    ],
+    "definition": "The terms that say how other people may use, change, or share material.",
+    "analogy": "A signed permission slip to copy a worksheet under stated rules."
+  },
+  {
+    "id": "lifecycle",
+    "term": "Lifecycle",
+    "aliases": [
+      "systems lifecycle",
+      "application lifecycle",
+      "lifecycle event"
+    ],
+    "definition": "The stages a project or session passes through, from beginning through operation or close.",
+    "analogy": "Opening, running, and closing a shop."
+  },
+  {
+    "id": "lint",
+    "term": "Lint",
+    "aliases": [
+      "lint report",
+      "lint errors",
+      "code formatter",
+      "formatter"
+    ],
+    "definition": "An automated check for simple program-writing issues such as style or suspicious patterns.",
+    "analogy": "A spellchecker for a project file."
+  },
+  {
+    "id": "llm-as-judge",
+    "term": "LLM-as-judge",
+    "aliases": [
+      "LLM judge",
+      "model judge",
+      "model-graded judge",
+      "judge model",
+      "calibrated judge",
+      "independent judge",
+      "independent grader"
+    ],
+    "definition": "Using a separate AI helper to score an answer against a marking guide. Check its ratings against trusted human scores before depending on it.",
+    "analogy": "A practice referee whose calls are compared with experienced referees."
+  },
+  {
+    "id": "loop",
+    "term": "Loop",
+    "aliases": [
+      "loops",
+      "iteration",
+      "iterations"
+    ],
+    "definition": "Repeating a series of steps until a stopping condition or count is reached.",
+    "analogy": "Checking tickets one at a time until the line is empty."
+  },
+  {
+    "id": "maintainer",
+    "term": "Maintainer",
+    "aliases": [
+      "maintainers"
+    ],
+    "definition": "A person responsible for looking after a shared project and deciding what changes it can accept.",
+    "analogy": "The librarian who maintains the reference collection."
+  },
+  {
+    "id": "managed-settings",
+    "term": "Managed settings",
+    "aliases": [
+      "managed-settings.json",
+      "enterprise settings",
+      "managed configuration",
+      "enterprise managed configuration"
+    ],
+    "definition": "Settings controlled centrally by administrators for an organization.",
+    "analogy": "Building-wide rules set by facilities staff."
+  },
+  {
+    "id": "manifest",
+    "term": "Manifest",
+    "aliases": [
+      "plugin manifest",
+      "engines range"
+    ],
+    "definition": "A file describing what a package contains and which versions it is designed to work with.",
+    "analogy": "The label on a box of parts listing compatible machines."
+  },
+  {
+    "id": "map-iteration",
+    "term": "Map iteration order",
+    "aliases": [
+      "map iteration",
+      "Go map"
+    ],
+    "definition": "The order a program happens to visit the entries in a table of labels and values. It may differ between visits.",
+    "analogy": "Pulling numbered slips from a bag instead of sorting them first."
+  },
+  {
+    "id": "markdown",
+    "term": "Markdown",
+    "aliases": [
+      ".md"
+    ],
+    "definition": "A way to mark headings, lists, and emphasized text with simple characters in a file.",
+    "analogy": "A typed note using asterisks and headings to show its structure."
+  },
+  {
+    "id": "marketplace",
+    "term": "Marketplace",
+    "aliases": [
+      "marketplace entry",
+      "marketplace repository"
+    ],
+    "definition": "A published catalog where teams can find, install, or update shared packages.",
+    "analogy": "A shop shelf listing available kits and their editions."
+  },
+  {
+    "id": "matcher",
+    "term": "Matcher",
+    "aliases": [
+      "matchers",
+      "hook matcher",
+      "permission_prompt matcher"
+    ],
+    "definition": "A setting that selects which events or actions should trigger a check.",
+    "analogy": "A doorbell set to ring only for the delivery entrance."
+  },
+  {
+    "id": "max-tokens",
+    "term": "max_tokens",
+    "aliases": [
+      "maximum tokens"
+    ],
+    "definition": "max_tokens is the setting for how much Claude can write in one reply, measured in small counted pieces of writing.",
+    "analogy": "A page allowance for the answer."
+  },
+  {
+    "id": "mcp-client",
+    "term": "MCP client",
+    "aliases": [
+      "MCP clients"
+    ],
+    "definition": "The software that connects to a supplier of actions or materials and asks what it offers.",
+    "analogy": "Someone walking up to a shared tool counter."
+  },
+  {
+    "id": "mcp-connector",
+    "term": "MCP connector",
+    "aliases": [
+      "mcp_servers",
+      "mcp_toolset",
+      "remote MCP connector"
+    ],
+    "definition": "A way for the Messages service to connect to a reachable supplier of tools and use its current offerings.",
+    "analogy": "A clerk who contacts a shared counter for you."
+  },
+  {
+    "id": "mcp-prompt",
+    "term": "MCP prompt",
+    "aliases": [
+      "prompt template",
+      "prompt templates",
+      "MCP prompts",
+      "reusable template",
+      "user-selected message template"
+    ],
+    "definition": "Prepared directions exposed by a service so someone can reuse them by name.",
+    "analogy": "A blank standard letter available at an office."
+  },
+  {
+    "id": "mcp-resource",
+    "term": "MCP resource",
+    "aliases": [
+      "MCP resources",
+      "resource",
+      "resources",
+      "resource template",
+      "resources tab"
+    ],
+    "definition": "Readable material a client can look up, such as a handbook section. A template can describe a family of related addresses.",
+    "analogy": "A library shelf with named sections."
+  },
+  {
+    "id": "mcp-server",
+    "term": "MCP server",
+    "aliases": [
+      "MCP servers"
+    ],
+    "definition": "Software that offers actions, readable content, or reusable directions through an agreed connection.",
+    "analogy": "A counter lending tools and handing out reference sheets."
+  },
+  {
+    "id": "transport",
+    "term": "MCP transport",
+    "aliases": [
+      "transport",
+      "transports",
+      "transport (stdio/HTTP)",
+      "transport and scope"
+    ],
+    "definition": "How two programs send information to each other, either on one machine or over a network.",
+    "analogy": "Choosing a hallway handoff or a courier for a remote office."
+  },
+  {
+    "id": "median",
+    "term": "Median",
+    "aliases": [
+      "median band"
+    ],
+    "definition": "The middle result after putting the measurements in order.",
+    "analogy": "The person halfway along a line ordered by height."
+  },
+  {
+    "id": "memory",
+    "term": "Memory scope",
+    "aliases": [
+      "memory",
+      "agent memory",
+      "memory tool",
+      "in-context memory",
+      "summarized memory"
+    ],
+    "definition": "A choice about what information Claude can use later and how long it survives.",
+    "analogy": "Notes you keep on the desk, in a drawer, or discard after a job."
+  },
+  {
+    "id": "message-delta",
+    "term": "message_delta",
+    "aliases": [
+      "cumulative usage",
+      "cumulative counts",
+      "cumulative token count"
+    ],
+    "definition": "An update for the whole reply, including the running total and potentially why Claude stopped.",
+    "analogy": "A scoreboard update where the newest figure already includes earlier points."
+  },
+  {
+    "id": "message-start",
+    "term": "message_start",
+    "aliases": [],
+    "definition": "The first update in a streamed reply. It announces the message and its initial counts.",
+    "analogy": "The opening sheet of a report."
+  },
+  {
+    "id": "message-stop",
+    "term": "message_stop",
+    "aliases": [],
+    "definition": "The update that confirms the whole reply finished.",
+    "analogy": "The last receipt marking the order complete."
+  },
+  {
+    "id": "metadata",
+    "term": "Metadata",
+    "aliases": [
+      "document metadata",
+      "paths metadata"
+    ],
+    "definition": "Labels describing a piece of information, such as its author, source, or which hotel it belongs to.",
+    "analogy": "A sticker on a file folder naming the building and floor."
+  },
+  {
+    "id": "foundry",
+    "term": "Microsoft Foundry",
+    "aliases": [
+      "Foundry",
+      "Azure",
+      "Microsoft Azure"
+    ],
+    "definition": "Microsoft's service that can provide Claude through different hosting arrangements. Check who handles the work for the chosen offering.",
+    "analogy": "A service desk that may fill the order itself or send it to a specialist."
+  },
+  {
+    "id": "cache-minimum",
+    "term": "Minimum cacheable length",
+    "aliases": [
+      "minimum prefix length",
+      "minimum cache size",
+      "minimum length threshold"
+    ],
+    "definition": "The smallest opening portion the service will save for reuse. The minimum can vary with the exact model.",
+    "analogy": "A shop that binds a booklet only after it reaches a certain number of pages."
+  },
+  {
+    "id": "mock-endpoint",
+    "term": "Mock endpoint",
+    "aliases": [
+      "mock service",
+      "mock",
+      "stub",
+      "recorded responses"
+    ],
+    "definition": "A practice stand-in designed to respond like part of a real service.",
+    "analogy": "A cardboard checkout counter used to rehearse a sale."
+  },
+  {
+    "id": "model",
+    "term": "Model",
+    "aliases": [
+      "models",
+      "large language model",
+      "large language models",
+      "LLM",
+      "LLMs"
+    ],
+    "definition": "Software that makes a reply based on patterns learned from many examples of language.",
+    "analogy": "A very well-practiced writing helper."
+  },
+  {
+    "id": "model-alias",
+    "term": "Model alias",
+    "aliases": [
+      "alias",
+      "aliases",
+      "convenience alias",
+      "moving alias"
+    ],
+    "definition": "A convenient name that can point to a newer model version as the provider changes it.",
+    "analogy": "A shelf label saying “current edition.”"
+  },
+  {
+    "id": "mcp",
+    "term": "Model Context Protocol (MCP)",
+    "aliases": [
+      "MCP",
+      "Model Context Protocol"
+    ],
+    "definition": "An agreed way for apps to discover and connect to actions, readable material, and prepared directions supplied by other software.",
+    "analogy": "A standard socket that lets many appliances plug into the same wall."
+  },
+  {
+    "id": "model-routing",
+    "term": "Model routing",
+    "aliases": [
+      "routing",
+      "route by",
+      "router agent"
+    ],
+    "definition": "Sending different categories of work to the most suitable available writing helper.",
+    "analogy": "A front desk sending routine questions to a clerk and hard cases to a specialist."
+  },
+  {
+    "id": "model-tier",
+    "term": "Model tier",
+    "aliases": [
+      "model tiers",
+      "tier",
+      "tiers",
+      "capability tier",
+      "smaller tier",
+      "largest tier",
+      "faster tier",
+      "more capable tier"
+    ],
+    "definition": "A family grouping by how quickly, cheaply, or capably a writing helper works.",
+    "analogy": "Different levels of staff for routine and complex jobs."
+  },
+  {
+    "id": "context-exceeded",
+    "term": "model_context_window_exceeded",
+    "aliases": [],
+    "definition": "The space for the request and reply filled up while Claude was writing. The service returns what fit before it stopped in the course scenario.",
+    "analogy": "A notebook running out of pages mid-sentence."
+  },
+  {
+    "id": "multimodal",
+    "term": "Multimodal input",
+    "aliases": [
+      "multimodal",
+      "vision input",
+      "multimodal ingestion"
+    ],
+    "definition": "A request that can include more than ordinary writing, such as an image or a PDF.",
+    "analogy": "A folder with notes and pictures together."
+  },
+  {
+    "id": "namespace",
+    "term": "Namespace",
+    "aliases": [
+      "namespacing"
+    ],
+    "definition": "A grouping name used to tell otherwise similar names apart.",
+    "analogy": "“Accounts/2026” written on a folder so it differs from “Sales/2026.”"
+  },
+  {
+    "id": "non-determinism",
+    "term": "Non-determinism",
+    "aliases": [
+      "non-deterministic",
+      "nondeterminism",
+      "stochastic",
+      "probabilistic"
+    ],
+    "definition": "The same input can give a different result on another try.",
+    "analogy": "Rolling the same die twice."
+  },
+  {
+    "id": "notification-hook",
+    "term": "Notification hook",
+    "aliases": [
+      "notification",
+      "permission_prompt"
+    ],
+    "definition": "An automatic check triggered when a matching notice occurs, such as waiting for approval.",
+    "analogy": "A bell that calls the supervisor to sign an order."
+  },
+  {
+    "id": "null",
+    "term": "Null",
+    "aliases": [
+      "nullability",
+      "nullable"
+    ],
+    "definition": "A deliberate empty value, so a named box can exist without an actual answer.",
+    "analogy": "A box labeled “no value supplied.”"
+  },
+  {
+    "id": "number-type",
+    "term": "Number type",
+    "aliases": [
+      "numeric field",
+      "numerical constraint",
+      "numeric constraints"
+    ],
+    "definition": "A value stored as a quantity the program can calculate with. A rule may later check its permitted range.",
+    "analogy": "A measured weight rather than a picture of a weight."
+  },
+  {
+    "id": "oauth",
+    "term": "OAuth",
+    "aliases": [
+      "OAuth flow",
+      "OAuth registration"
+    ],
+    "definition": "A way for a person to approve limited access for another app without giving it their password.",
+    "analogy": "Giving a courier a temporary pickup permission instead of your house key."
+  },
+  {
+    "id": "observability",
+    "term": "Observability",
+    "aliases": [
+      "instrumentation",
+      "instrument",
+      "instrumenting",
+      "monitoring",
+      "telemetry"
+    ],
+    "definition": "Building in measurements and records so people can tell what the service is doing.",
+    "analogy": "A dashboard with fuel, temperature, and warning lights."
+  },
+  {
+    "id": "one-shot",
+    "term": "One-shot",
+    "aliases": [
+      "one shot"
+    ],
+    "definition": "Giving Claude one worked sample along with the job.",
+    "analogy": "Showing one completed form before handing over a blank."
+  },
+  {
+    "id": "on-failure",
+    "term": "onFailure",
+    "aliases": [],
+    "definition": "A setting that determines what happens when an automatic check fails to run normally.",
+    "analogy": "A plan for whether a door stays open or closed if the key reader breaks."
+  },
+  {
+    "id": "opus",
+    "term": "Opus",
+    "aliases": [],
+    "definition": "A Claude offering the course places above Sonnet for more demanding work.",
+    "analogy": "A specialist called in for a difficult repair."
+  },
+  {
+    "id": "orchestrator",
+    "term": "Orchestrator",
+    "aliases": [
+      "orchestrators",
+      "orchestrator agent",
+      "coordinator"
+    ],
+    "definition": "The part that assigns pieces of work and combines the results.",
+    "analogy": "A supervisor assigning shifts and collecting final checklists."
+  },
+  {
+    "id": "orchestrator-worker",
+    "term": "Orchestrator-worker pattern",
+    "aliases": [
+      "orchestrator-worker",
+      "multi-agent",
+      "multi-agent orchestration",
+      "multi-agent system"
+    ],
+    "definition": "One coordinator divides a job among separate helpers and combines what they return.",
+    "analogy": "One editor assigning sections to several writers."
+  },
+  {
+    "id": "output-constraint",
+    "term": "Output constraint",
+    "aliases": [
+      "output constraints",
+      "output shape",
+      "response shape",
+      "format constraint"
+    ],
+    "definition": "A rule about what the answer may contain or how it must be arranged.",
+    "analogy": "A form that accepts one of four choices."
+  },
+  {
+    "id": "value-limit",
+    "term": "Output limit",
+    "aliases": [
+      "output allowance",
+      "reply length"
+    ],
+    "definition": "The most a service is allowed to write in its current answer.",
+    "analogy": "A form with one page reserved for the response."
+  },
+  {
+    "id": "output-tokens",
+    "term": "Output tokens",
+    "aliases": [
+      "output token count",
+      "output_tokens",
+      "generated tokens"
+    ],
+    "definition": "The counted pieces Claude produced while making its reply.",
+    "analogy": "The sheets the printer hands back."
+  },
+  {
+    "id": "owner",
+    "term": "Owner",
+    "aliases": [
+      "operational owner"
+    ],
+    "definition": "The person or team responsible for a decision, a result, or keeping a service working.",
+    "analogy": "The person whose name is on the maintenance checklist."
+  },
+  {
+    "id": "pagination",
+    "term": "Pagination",
+    "aliases": [
+      "paged",
+      "paging",
+      "page of rows",
+      "capped page",
+      "paginated"
+    ],
+    "definition": "Providing a long list in small pages that can be requested separately.",
+    "analogy": "Reading one shelf row of a catalog at a time."
+  },
+  {
+    "id": "parallel",
+    "term": "Parallel work",
+    "aliases": [
+      "parallel",
+      "parallel calls",
+      "in parallel",
+      "parallel execution",
+      "parallel tool calls"
+    ],
+    "definition": "Doing independent pieces of work at the same time.",
+    "analogy": "Several clerks helping separate customers at once."
+  },
+  {
+    "id": "parameterization",
+    "term": "Parameterization",
+    "aliases": [
+      "parameterize",
+      "parameterized"
+    ],
+    "definition": "Putting changing details in named settings or blanks instead of fixing them in the instructions.",
+    "analogy": "Leaving the name and address blank on a reusable form."
+  },
+  {
+    "id": "parsing",
+    "term": "Parsing",
+    "aliases": [
+      "parse",
+      "parsed",
+      "parses",
+      "unparseable",
+      "parser",
+      "parseable"
+    ],
+    "definition": "Reading text into labeled parts the program can work with.",
+    "analogy": "Reading a date and amount from separate boxes on a receipt."
+  },
+  {
+    "id": "payload",
+    "term": "Payload",
+    "aliases": [
+      "payloads",
+      "database payload"
+    ],
+    "definition": "The actual information carried inside a request or reply.",
+    "analogy": "The items inside a parcel, apart from its address label."
+  },
+  {
+    "id": "pdf",
+    "term": "PDF",
+    "aliases": [
+      "PDFs",
+      "application/pdf"
+    ],
+    "definition": "A file that preserves the pages and layout of a document so it can be viewed or printed consistently.",
+    "analogy": "A photocopy that looks the same on another machine."
+  },
+  {
+    "id": "permission-mode",
+    "term": "Permission mode",
+    "aliases": [
+      "permission modes",
+      "default mode",
+      "bypass mode",
+      "bypassPermissions",
+      "dontAsk",
+      "acceptEdits"
+    ],
+    "definition": "A setting controlling when Claude Code asks a person before it uses tools.",
+    "analogy": "A supervisor deciding which doors require a signature."
+  },
+  {
+    "id": "persistent-storage",
+    "term": "Persistent storage",
+    "aliases": [
+      "external storage",
+      "shared store",
+      "durable state",
+      "durable storage",
+      "persistent memory"
+    ],
+    "definition": "A place where saved facts and progress can survive closing or restarting the current program.",
+    "analogy": "A ledger left in the office for tomorrow."
+  },
+  {
+    "id": "pinned-id",
+    "term": "Pinned model ID",
+    "aliases": [
+      "full model ID",
+      "full model IDs",
+      "pin",
+      "pinned",
+      "pinning",
+      "model identifier",
+      "model ID",
+      "model snapshot",
+      "pinned snapshot",
+      "pinned model version"
+    ],
+    "definition": "An exact identifier selecting the tested edition rather than following a name that can move.",
+    "analogy": "Ordering the edition with the printed publication number."
+  },
+  {
+    "id": "plugin",
+    "term": "Plugin",
+    "aliases": [
+      "plugins",
+      "plugin.json",
+      "plugin release"
+    ],
+    "definition": "An installable bundle that can share related instruction files, checks, or tools together.",
+    "analogy": "A boxed kit containing a complete set of related attachments."
+  },
+  {
+    "id": "polling",
+    "term": "Polling",
+    "aliases": [
+      "poll",
+      "polls",
+      "poll for completion",
+      "poll for status"
+    ],
+    "definition": "Asking periodically whether earlier work is ready.",
+    "analogy": "Checking an order's status again a little later."
+  },
+  {
+    "id": "posttooluse",
+    "term": "PostToolUse",
+    "aliases": [
+      "PostToolUse hook",
+      "post-tool-use"
+    ],
+    "definition": "The event after a tool acts. A check at this point can log or process the result in supported setups.",
+    "analogy": "Writing a receipt after the parcel has already been handed over."
+  },
+  {
+    "id": "prefix",
+    "term": "Prefix",
+    "aliases": [
+      "prefixes",
+      "unchanged prefix",
+      "stable prefix",
+      "shared prefix",
+      "request prefix",
+      "conversation prefix",
+      "startup prefix"
+    ],
+    "definition": "The opening portion of a request, before later text that may change.",
+    "analogy": "The pages common to every copy of an application pack."
+  },
+  {
+    "id": "pretooluse",
+    "term": "PreToolUse",
+    "aliases": [
+      "PreToolUse hook",
+      "pre-tool-use"
+    ],
+    "definition": "The event before a tool takes an action, when an automatic check can prevent it.",
+    "analogy": "A guard checking the door before opening it."
+  },
+  {
+    "id": "production",
+    "term": "Production environment",
+    "aliases": [
+      "production",
+      "live environment",
+      "production traffic",
+      "live traffic"
+    ],
+    "definition": "The real setting where actual users or systems rely on the service.",
+    "analogy": "The restaurant kitchen serving paying customers."
+  },
+  {
+    "id": "prompt",
+    "term": "Prompt",
+    "aliases": [
+      "prompts",
+      "prompting",
+      "user turn",
+      "user prompt"
+    ],
+    "definition": "The message asking Claude to do something, sometimes with information or examples to use.",
+    "analogy": "An assignment sheet."
+  },
+  {
+    "id": "prompt-caching",
+    "term": "Prompt caching",
+    "aliases": [
+      "caching",
+      "prompt cache",
+      "cache",
+      "cached input",
+      "cached tokens",
+      "automatic caching"
+    ],
+    "definition": "Saving processing work for the unchanged opening portion of a request so it can be reused when the same opening is sent again.",
+    "analogy": "Keeping a reusable copy of a standard cover sheet ready."
+  },
+  {
+    "id": "prompt-injection",
+    "term": "Prompt injection",
+    "aliases": [
+      "prompt injections",
+      "injected instructions",
+      "injected instruction",
+      "injected text",
+      "malicious invite text"
+    ],
+    "definition": "Words inside content try to make Claude follow an outside instruction. The app must check authority where the actual action happens.",
+    "analogy": "A parcel label telling a worker to unlock a restricted room."
+  },
+  {
+    "id": "proxy",
+    "term": "Proxy",
+    "aliases": [
+      "backend proxy",
+      "proxy server"
+    ],
+    "definition": "A middle service that receives a request and forwards it to another place. It can check sign-in before passing it on.",
+    "analogy": "A receptionist who checks who is calling and transfers them."
+  },
+  {
+    "id": "pruning",
+    "term": "Pruning",
+    "aliases": [
+      "prune",
+      "pruned"
+    ],
+    "definition": "Removing part of the conversation that is no longer useful to the task.",
+    "analogy": "Taking a dead-end sketch off the desk."
+  },
+  {
+    "id": "pull-request",
+    "term": "Pull request",
+    "aliases": [
+      "pull requests",
+      "PR"
+    ],
+    "definition": "A request to review changes and bring them into a shared project.",
+    "analogy": "Sending edited pages for approval before replacing the official copy."
+  },
+  {
+    "id": "rate-limit",
+    "term": "Rate limit",
+    "aliases": [
+      "rate limits",
+      "rate-limit",
+      "quota",
+      "quotas",
+      "rate limiting",
+      "per-minute limit"
+    ],
+    "definition": "A rule about how much work a service accepts in a given time.",
+    "analogy": "Only so many visitors can enter each minute."
+  },
+  {
+    "id": "reasoning-mode",
+    "term": "Reasoning mode",
+    "aliases": [
+      "reasoning modes",
+      "thinking mode"
+    ],
+    "definition": "A setting that controls how Claude works through a problem before giving its answer.",
+    "analogy": "Giving a student scratch paper and time to use it."
+  },
+  {
+    "id": "recall",
+    "term": "Recall (finding cases)",
+    "aliases": [
+      "recall",
+      "measured recall"
+    ],
+    "definition": "The share of all the cases you were supposed to find that your system actually found.",
+    "analogy": "Finding 9 of the 10 items that were hidden."
+  },
+  {
+    "id": "red-team",
+    "term": "Red team",
+    "aliases": [
+      "red-team",
+      "red-team test",
+      "red team test"
+    ],
+    "definition": "A group that tries realistic misuse in an authorized test to see whether protections hold.",
+    "analogy": "A fire drill arranged to find blocked exit routes."
+  },
+  {
+    "id": "redirect-uri",
+    "term": "Redirect URI",
+    "aliases": [
+      "redirect URIs",
+      "callback",
+      "callback address",
+      "production URI"
+    ],
+    "definition": "The registered address a sign-in service returns the user to after the sign-in step.",
+    "analogy": "A return address approved for delivering the sign-in result."
+  },
+  {
+    "id": "refactor",
+    "term": "Refactor",
+    "aliases": [
+      "refactoring",
+      "modernization",
+      "code modernization"
+    ],
+    "definition": "Reworking how a program is organized while preserving the behavior people rely on, where the task calls for that.",
+    "analogy": "Tidying a kitchen layout while serving the same dishes."
+  },
+  {
+    "id": "refusal",
+    "term": "Refusal",
+    "aliases": [
+      "refusals"
+    ],
+    "definition": "A reply where Claude declines to complete the request.",
+    "analogy": "A clerk declining to process an order outside the rules."
+  },
+  {
+    "id": "regional-endpoint",
+    "term": "Regional endpoint",
+    "aliases": [
+      "regional endpoints",
+      "regional routing",
+      "global endpoint"
+    ],
+    "definition": "A service address associated with a location. Check its actual processing rules when location matters.",
+    "analogy": "Calling a named branch rather than the general switchboard."
+  },
+  {
+    "id": "regression",
+    "term": "Regression",
+    "aliases": [
+      "regressions",
+      "regression set",
+      "regression suite",
+      "regression tests",
+      "regression checks"
+    ],
+    "definition": "Something that used to work breaking after a change.",
+    "analogy": "A repaired zipper causing another seam to open."
+  },
+  {
+    "id": "regex",
+    "term": "Regular expression",
+    "aliases": [
+      "regex",
+      "regular expression pattern"
+    ],
+    "definition": "A written pattern a program uses to spot matching text.",
+    "analogy": "A stencil that fits only certain shapes."
+  },
+  {
+    "id": "release-gate",
+    "term": "Release gate",
+    "aliases": [
+      "release gates",
+      "promotion gate",
+      "gate release"
+    ],
+    "definition": "A check that must pass before a change can reach users or move to another stage.",
+    "analogy": "A final inspection required before the ticket says “ship.”"
+  },
+  {
+    "id": "reliability",
+    "term": "Reliability",
+    "aliases": [
+      "reliability floor",
+      "reliable",
+      "availability"
+    ],
+    "definition": "How dependably a service works when people need it, including under failures.",
+    "analogy": "A store that keeps its doors open at the promised hours."
+  },
+  {
+    "id": "repository",
+    "term": "Repository",
+    "aliases": [
+      "repo",
+      "repository root",
+      "repo root",
+      "git repository",
+      "repository file"
+    ],
+    "definition": "A project folder where versions of files and changes are recorded.",
+    "analogy": "A cabinet with the original forms and a history of edits."
+  },
+  {
+    "id": "reproduction",
+    "term": "Reproducible example",
+    "aliases": [
+      "minimal example",
+      "runnable example",
+      "reproducibility",
+      "reproducible"
+    ],
+    "definition": "A small set of steps and materials another person can use to see the same behavior.",
+    "analogy": "A recipe with amounts and ingredients someone else can follow."
+  },
+  {
+    "id": "request",
+    "term": "Request",
+    "aliases": [
+      "requests",
+      "API call",
+      "API calls",
+      "per-request"
+    ],
+    "definition": "A message a program sends to ask a service to do one piece of work.",
+    "analogy": "An order slip."
+  },
+  {
+    "id": "request-header",
+    "term": "Request header",
+    "aliases": [
+      "request headers",
+      "HTTP header",
+      "HTTP headers",
+      "response header",
+      "response headers"
+    ],
+    "definition": "An extra labeled detail sent alongside a request or reply.",
+    "analogy": "A handling sticker on the outside of a parcel."
+  },
+  {
+    "id": "mcp-uri",
+    "term": "Resource address",
+    "aliases": [
+      "URI",
+      "URI parameters"
+    ],
+    "definition": "A name or address a program uses to find requested material. Some addresses include blanks for which case is wanted.",
+    "analogy": "An address in a directory with a slot for the department number."
+  },
+  {
+    "id": "response",
+    "term": "Response",
+    "aliases": [
+      "responses",
+      "API response"
+    ],
+    "definition": "The result a service sends back for a request.",
+    "analogy": "The receipt and goods you get after ordering."
+  },
+  {
+    "id": "rest",
+    "term": "REST",
+    "aliases": [
+      "raw REST",
+      "REST API",
+      "HTTP REST"
+    ],
+    "definition": "A style for asking a service over the web to read or change information at known addresses.",
+    "analogy": "A directory where each counter has an address and known jobs."
+  },
+  {
+    "id": "retriable-error",
+    "term": "Retriable error",
+    "aliases": [
+      "retriable",
+      "retriable errors",
+      "retryable",
+      "transient error",
+      "transient failure",
+      "transient failures"
+    ],
+    "definition": "A problem likely to clear later, so a carefully limited retry can work.",
+    "analogy": "Calling after a busy signal a little later."
+  },
+  {
+    "id": "error-choice",
+    "term": "Retriable vs terminal error",
+    "aliases": [
+      "retriable versus terminal error"
+    ],
+    "definition": "A temporary failure may clear on its own and can justify another safe attempt. A lasting failure needs a changed request, access, or resource first.",
+    "analogy": "Calling a busy number later versus correcting a wrong number."
+  },
+  {
+    "id": "retrieval",
+    "term": "Retrieval",
+    "aliases": [
+      "retrieve",
+      "retrieves",
+      "retrieved",
+      "retrieved passages"
+    ],
+    "definition": "Finding and bringing back stored material relevant to the request.",
+    "analogy": "A librarian finding the book containing the needed page."
+  },
+  {
+    "id": "retrieval-index",
+    "term": "Retrieval index",
+    "aliases": [
+      "index",
+      "indexed passages",
+      "indexed passage",
+      "search index",
+      "vector index"
+    ],
+    "definition": "A prepared way for a program to find information without reading every document from scratch.",
+    "analogy": "A library catalog pointing to shelves."
+  },
+  {
+    "id": "rag",
+    "term": "Retrieval-augmented generation",
+    "aliases": [
+      "RAG",
+      "retrieval augmented generation"
+    ],
+    "definition": "Finding matching sources first and giving their contents to Claude along with the question.",
+    "analogy": "Opening the relevant policy pages before answering."
+  },
+  {
+    "id": "max-attempts",
+    "term": "Retry cap",
+    "aliases": [
+      "capped attempts",
+      "fixed number of tries"
+    ],
+    "definition": "A maximum number of times the program may try the same step again.",
+    "analogy": "Making up to three calls and then leaving a clear note."
+  },
+  {
+    "id": "retry-after",
+    "term": "Retry-After",
+    "aliases": [
+      "retry_after"
+    ],
+    "definition": "A service's instruction about how long to wait before asking again.",
+    "analogy": "A note on the counter saying when it reopens."
+  },
+  {
+    "id": "rollback",
+    "term": "Rollback",
+    "aliases": [
+      "roll back",
+      "roll-back",
+      "restore previous version"
+    ],
+    "definition": "Returning to a known working version after a problem with a change.",
+    "analogy": "Putting the previous working lock back on the door."
+  },
+  {
+    "id": "rubric",
+    "term": "Rubric",
+    "aliases": [
+      "rubrics",
+      "fixed rubric",
+      "grading rubric"
+    ],
+    "definition": "A guide that says what to look for and what earns each score.",
+    "analogy": "A scorecard for a school project."
+  },
+  {
+    "id": "rules-file",
+    "term": "Rules file",
+    "aliases": [
+      "rules files",
+      "rules instruction file",
+      "rules instruction files",
+      ".claude/rules",
+      ".claude/rules/"
+    ],
+    "definition": "A written instruction that can be set to load only when work matches its stated file patterns.",
+    "analogy": "A safety notice posted at the entrance to one room."
+  },
+  {
+    "id": "sampling",
+    "term": "Sampling",
+    "aliases": [
+      "sampled",
+      "samples a token",
+      "probability distribution"
+    ],
+    "definition": "Choosing one next piece of writing from several possible pieces according to their chances.",
+    "analogy": "Drawing from a bowl where some slips are more common."
+  },
+  {
+    "id": "sandbox",
+    "term": "Sandbox",
+    "aliases": [
+      "sandboxed",
+      "sandboxing",
+      "OS-level sandboxing",
+      "container",
+      "code execution container"
+    ],
+    "definition": "A controlled place where a program can work with limited access to the rest of the system.",
+    "analogy": "A workshop room with only the tools and materials approved for the job."
+  },
+  {
+    "id": "scaled-score",
+    "term": "Scaled score",
+    "aliases": [
+      "scaled exam score",
+      "score scale",
+      "passing threshold"
+    ],
+    "definition": "A reported score placed on a defined scale. A practice percentage cannot be used to calculate it from these materials.",
+    "analogy": "A contest ranking with its own scoring rules rather than a count of rehearsal points."
+  },
+  {
+    "id": "schema",
+    "term": "Schema",
+    "aliases": [
+      "schemas",
+      "schema validation",
+      "response schema"
+    ],
+    "definition": "A rulebook for the permitted parts and value types of a piece of information.",
+    "analogy": "A blank form showing which boxes and answers are allowed."
+  },
+  {
+    "id": "scoring-anchor",
+    "term": "Scoring anchor",
+    "aliases": [
+      "scoring anchors",
+      "concrete anchors",
+      "scoring criterion",
+      "scoring criteria"
+    ],
+    "definition": "A specific example or rule showing what a particular score means.",
+    "analogy": "A picture that shows exactly what “five stars” looks like."
+  },
+  {
+    "id": "sdk",
+    "term": "SDK",
+    "aliases": [
+      "SDKs",
+      "software development kit",
+      "Anthropic SDK",
+      "client library",
+      "client libraries",
+      "SDK helper",
+      "SDK helpers"
+    ],
+    "definition": "A kit of prepared code that handles common parts of using a service.",
+    "analogy": "A form kit with the usual paperwork filled in."
+  },
+  {
+    "id": "secret-store",
+    "term": "Secret store",
+    "aliases": [
+      "secret storage",
+      "secret manager",
+      "secret stores"
+    ],
+    "definition": "A protected place that supplies passwords or secret values only to programs allowed to use them.",
+    "analogy": "A locked cabinet for keys."
+  },
+  {
+    "id": "self-check",
+    "term": "Self-checking",
+    "aliases": [
+      "self-check",
+      "self-reported confidence",
+      "self-rated confidence",
+      "model judging its own answer"
+    ],
+    "definition": "Letting the helper that made the result decide whether that same result is correct.",
+    "analogy": "Asking the student to mark their own uncertain answer."
+  },
+  {
+    "id": "serialization",
+    "term": "Serialization",
+    "aliases": [
+      "serialize",
+      "serialized",
+      "serializing",
+      "stable key order",
+      "byte-identical",
+      "bytes",
+      "byte"
+    ],
+    "definition": "Turning information into text or small units a program can send or store. Consistent order matters when saved versions must match exactly.",
+    "analogy": "Packing the same items into the same labeled slots every time."
+  },
+  {
+    "id": "server",
+    "term": "Server",
+    "aliases": [
+      "servers",
+      "hosted server",
+      "remote service"
+    ],
+    "definition": "A program or computer that accepts requests and provides information or performs work.",
+    "analogy": "The staffed counter that takes the order."
+  },
+  {
+    "id": "server-tool",
+    "term": "Server tool",
+    "aliases": [
+      "server tools",
+      "server-side tool",
+      "provider-run tool"
+    ],
+    "definition": "An action the provider's service carries out as part of the request.",
+    "analogy": "A printing counter that cuts the paper itself."
+  },
+  {
+    "id": "sse",
+    "term": "Server-sent events",
+    "aliases": [
+      "SSE",
+      "server-sent event"
+    ],
+    "definition": "A way for a web service to send a series of updates to an app during one connection.",
+    "analogy": "Listening to a live score report through one open line."
+  },
+  {
+    "id": "service-account",
+    "term": "Service account",
+    "aliases": [
+      "service accounts",
+      "administrator scope"
+    ],
+    "definition": "A sign-in identity used by a program to do its assigned work.",
+    "analogy": "A named keycard for the delivery cart rather than a particular driver."
+  },
+  {
+    "id": "session",
+    "term": "Session",
+    "aliases": [
+      "sessions",
+      "conversation history",
+      "history",
+      "replayed turns",
+      "replay history"
+    ],
+    "definition": "A series of messages and actions treated as one ongoing piece of work.",
+    "analogy": "The pages in one open case folder."
+  },
+  {
+    "id": "session-id",
+    "term": "Session ID",
+    "aliases": [
+      "session identifier",
+      "recorded session ID",
+      "resume option"
+    ],
+    "definition": "The label for one exact conversation that can be reopened when the service supports it.",
+    "analogy": "A case folder number used to fetch the right folder."
+  },
+  {
+    "id": "session-end",
+    "term": "SessionEnd",
+    "aliases": [
+      "SessionEnd hook"
+    ],
+    "definition": "An event when the session closes, when a program can put away or finalize the work.",
+    "analogy": "Locking up the workshop and filing the day's receipts."
+  },
+  {
+    "id": "session-start",
+    "term": "SessionStart",
+    "aliases": [],
+    "definition": "An event when a session begins or is reopened, which can be used to prepare the work.",
+    "analogy": "Unlocking and checking the workshop at opening time."
+  },
+  {
+    "id": "settings-file",
+    "term": "Settings file",
+    "aliases": [
+      "settings files",
+      "settings.json",
+      "settings.local.json",
+      "~/.claude/settings.json",
+      ".claude/settings.json"
+    ],
+    "definition": "A file with named preferences and rules a program reads before it works.",
+    "analogy": "A sheet listing the workshop's approved equipment and hours."
+  },
+  {
+    "id": "setting-sources",
+    "term": "settingSources",
+    "aliases": [
+      "settings sources"
+    ],
+    "definition": "A setting in the agent-building kit that chooses which file-based instructions it reads.",
+    "analogy": "Picking which noticeboards an employee should consult."
+  },
+  {
+    "id": "shadow",
+    "term": "Shadow run",
+    "aliases": [
+      "in shadow",
+      "shadow copy",
+      "shadow mode"
+    ],
+    "definition": "Running a candidate in the background with copied inputs while its replies stay away from users.",
+    "analogy": "A trainee working through a copied order without serving the customer."
+  },
+  {
+    "id": "shell",
+    "term": "Shell",
+    "aliases": [
+      "Bash",
+      "shell command",
+      "shell commands",
+      "shell tool",
+      "terminal command"
+    ],
+    "definition": "A program that reads typed instructions and starts other programs. Bash is one such program.",
+    "analogy": "A dispatcher who takes written work orders."
+  },
+  {
+    "id": "side-effect",
+    "term": "Side effect",
+    "aliases": [
+      "side effects",
+      "irreversible action",
+      "irreversible actions"
+    ],
+    "definition": "A change an action makes outside the conversation, such as deleting a file or sending mail.",
+    "analogy": "Opening a valve and letting water flow."
+  },
+  {
+    "id": "signature",
+    "term": "Signature",
+    "aliases": [
+      "signatures",
+      "signed block",
+      "signed thinking"
+    ],
+    "definition": "A check attached to returned data so the service can tell if it changed.",
+    "analogy": "A seal that shows an envelope has been opened."
+  },
+  {
+    "id": "skill",
+    "term": "Skill",
+    "aliases": [
+      "skills",
+      "Agent Skills",
+      "project Skill",
+      "skill description"
+    ],
+    "definition": "A named instruction file a helper can load when it matches the current job or is requested.",
+    "analogy": "A recipe card kept on the shelf until that dish is ordered."
+  },
+  {
+    "id": "skill-md",
+    "term": "SKILL.md",
+    "aliases": [
+      ".claude/skills"
+    ],
+    "definition": "The file that records a repeatable job's name, when to use it, and its steps.",
+    "analogy": "A recipe card with its title, occasion, and instructions on one card."
+  },
+  {
+    "id": "soc-2",
+    "term": "SOC 2",
+    "aliases": [
+      "SOC2"
+    ],
+    "definition": "A type of independent report on how a service organization handles controls such as security.",
+    "analogy": "An inspector's report on a building's locks and procedures."
+  },
+  {
+    "id": "sonnet",
+    "term": "Sonnet",
+    "aliases": [],
+    "definition": "The course's balanced Claude offering for many everyday workloads. Check the current lineup before use.",
+    "analogy": "The general-purpose tool in a toolbox."
+  },
+  {
+    "id": "request-source",
+    "term": "Source type",
+    "aliases": [
+      "source structure",
+      "source field"
+    ],
+    "definition": "A label telling a service whether an attachment is supplied through its contents, an address, or an earlier upload number.",
+    "analogy": "A slip saying “attached,” “collect at this address,” or “use the existing file.”"
+  },
+  {
+    "id": "staging",
+    "term": "Staging environment",
+    "aliases": [
+      "staging"
+    ],
+    "definition": "A trial setting used to catch problems before changes reach real users.",
+    "analogy": "The kitchen used for a rehearsal meal."
+  },
+  {
+    "id": "stderr",
+    "term": "Standard error (stderr)",
+    "aliases": [
+      "stderr"
+    ],
+    "definition": "A separate place a program writes messages about problems.",
+    "analogy": "A box reserved for problem reports."
+  },
+  {
+    "id": "stdout",
+    "term": "Standard output (stdout)",
+    "aliases": [
+      "stdout"
+    ],
+    "definition": "The usual place a program writes its result or ordinary messages.",
+    "analogy": "A tray for completed paperwork."
+  },
+  {
+    "id": "state",
+    "term": "State",
+    "aliases": [
+      "task state",
+      "session state",
+      "worker state",
+      "application state"
+    ],
+    "definition": "What a job currently knows about its progress and what is waiting to happen.",
+    "analogy": "A checklist with its completed boxes and open steps."
+  },
+  {
+    "id": "stateful",
+    "term": "Stateful",
+    "aliases": [
+      "stateful session"
+    ],
+    "definition": "Remembering relevant information from an earlier step of the same job.",
+    "analogy": "A till remembering the first item while you ring up the second."
+  },
+  {
+    "id": "stateless",
+    "term": "Stateless",
+    "aliases": [
+      "no persistent memory",
+      "stateless session"
+    ],
+    "definition": "Starting a job without carrying information over from earlier jobs unless the app sends it again.",
+    "analogy": "A new blank order slip each time."
+  },
+  {
+    "id": "stdio",
+    "term": "stdio",
+    "aliases": [
+      "standard input and output",
+      "subprocess"
+    ],
+    "definition": "A way for a program to talk directly to another program it starts on the same computer, by sending it input and reading its output.",
+    "analogy": "Passing notes through the adjoining office's letter slot."
+  },
+  {
+    "id": "sticky-routing",
+    "term": "Sticky routing",
+    "aliases": [],
+    "definition": "Sending later requests from one job back to the worker who began it.",
+    "analogy": "Always transferring a customer to the same clerk."
+  },
+  {
+    "id": "stop-hook",
+    "term": "Stop hook",
+    "aliases": [
+      "Stop event"
+    ],
+    "definition": "An automatic action triggered when the main helper finishes its reply.",
+    "analogy": "A bell marking the end of a turn."
+  },
+  {
+    "id": "stop-reason",
+    "term": "Stop reason",
+    "aliases": [
+      "stop reasons",
+      "stop_reason"
+    ],
+    "definition": "The service's label for why Claude stopped writing or asked for an action.",
+    "analogy": "A receipt marked “finished,” “limit reached,” or “another step needed.”"
+  },
+  {
+    "id": "streaming",
+    "term": "Streaming",
+    "aliases": [
+      "stream",
+      "streams",
+      "streamed",
+      "streaming response",
+      "non-streaming"
+    ],
+    "definition": "Sending parts of a reply while the rest is being written.",
+    "analogy": "Watching a printer deliver pages one by one."
+  },
+  {
+    "id": "strict-mode",
+    "term": "Strict mode",
+    "aliases": [
+      "strict schema",
+      "constrained generation"
+    ],
+    "definition": "A setting that makes Claude follow the accepted shape for its completed reply or tool inputs.",
+    "analogy": "A slot that accepts only a form cut to the right shape."
+  },
+  {
+    "id": "strict-tool-use",
+    "term": "Strict tool use",
+    "aliases": [
+      "strict tools",
+      "strict tool schemas"
+    ],
+    "definition": "Making Claude's request for an action follow the required input boxes and kinds of values. The app still checks the real-world meaning.",
+    "analogy": "A booking form that accepts a number even when the number entered names the wrong desk."
+  },
+  {
+    "id": "string",
+    "term": "String",
+    "aliases": [
+      "strings",
+      "string ID",
+      "string type",
+      "text string"
+    ],
+    "definition": "A value made of characters. Digits can be stored as characters too.",
+    "analogy": "An address written on a label, even when it contains numbers."
+  },
+  {
+    "id": "structured-input",
+    "term": "Structured input",
+    "aliases": [
+      "typed inputs",
+      "typed fields",
+      "typed input",
+      "typed salary"
+    ],
+    "definition": "Information sent as clearly named parts with an agreed kind of value in each part.",
+    "analogy": "A form that asks for a name, a number, and a date in separate boxes."
+  },
+  {
+    "id": "structured-output",
+    "term": "Structured outputs",
+    "aliases": [
+      "structured output",
+      "constrained output",
+      "output schema"
+    ],
+    "definition": "A way to make a completed Claude reply follow a form with specific kinds of information.",
+    "analogy": "Asking a helper to fill in boxes in a fixed form."
+  },
+  {
+    "id": "subagent",
+    "term": "Subagent",
+    "aliases": [
+      "subagents",
+      "sub-agent",
+      "worker agent",
+      "worker agents"
+    ],
+    "definition": "A helper assigned one part of a larger task, with its own set of information.",
+    "analogy": "A colleague given a separate work order."
+  },
+  {
+    "id": "display-summary",
+    "term": "Summarized thinking display",
+    "aliases": [
+      "summarized display",
+      "display setting"
+    ],
+    "definition": "An option to show a short readable version of the work Claude did before its answer.",
+    "analogy": "A short outline beside the finished calculation."
+  },
+  {
+    "id": "synchronous",
+    "term": "Synchronous request",
+    "aliases": [
+      "synchronous",
+      "synchronously",
+      "sync",
+      "non-streamed"
+    ],
+    "definition": "Sending a request and waiting for the whole reply before using it.",
+    "analogy": "Staying at the counter until your package is ready."
+  },
+  {
+    "id": "system-prompt",
+    "term": "System prompt",
+    "aliases": [
+      "system prompts",
+      "system instructions",
+      "system message",
+      "standing instructions"
+    ],
+    "definition": "Directions the app gives Claude about its role, behavior, and boundaries.",
+    "analogy": "House rules posted behind a front counter."
+  },
+  {
+    "id": "task-decomposition",
+    "term": "Task decomposition",
+    "aliases": [
+      "subtasks",
+      "subtask",
+      "planning-and-execution"
+    ],
+    "definition": "Breaking a bigger goal into smaller jobs that can be assigned or ordered.",
+    "analogy": "Turning a house move into packing, loading, and delivery."
+  },
+  {
+    "id": "temperature",
+    "term": "Temperature",
+    "aliases": [
+      "temperature 0",
+      "sampling parameters",
+      "sampling controls",
+      "top_p",
+      "top_k"
+    ],
+    "definition": "A setting that changes how wide a range of writing choices some models consider. Lower settings can make choices steadier.",
+    "analogy": "A cook choosing from familiar recipes or a wider menu."
+  },
+  {
+    "id": "terminal-error",
+    "term": "Terminal error",
+    "aliases": [
+      "terminal failure",
+      "terminal failures",
+      "terminal errors",
+      "fail fast",
+      "fail-fast"
+    ],
+    "definition": "A failure that needs a change to the request or its access before another attempt can succeed.",
+    "analogy": "Correcting the phone number before calling again."
+  },
+  {
+    "id": "fixture",
+    "term": "Test fixture",
+    "aliases": [
+      "fixtures",
+      "fixture"
+    ],
+    "definition": "Prepared inputs or setup used to test the same case reliably.",
+    "analogy": "A sample form kept for a practice run."
+  },
+  {
+    "id": "text-editor",
+    "term": "Text editor tool",
+    "aliases": [
+      "Anthropic-schema text editor tool",
+      "str_replace"
+    ],
+    "definition": "A defined set of actions for reading, creating and changing text files. One action can replace a precise old phrase with a new one.",
+    "analogy": "Crossing out one line on a form and writing the corrected line beside it."
+  },
+  {
+    "id": "text-to-speech",
+    "term": "Text-to-speech",
+    "aliases": [
+      "TTS"
+    ],
+    "definition": "Turning written words into spoken audio that a person can listen to.",
+    "analogy": "A reading announcer for a written message."
+  },
+  {
+    "id": "thinking-block",
+    "term": "Thinking block",
+    "aliases": [
+      "thinking blocks",
+      "redacted thinking block",
+      "redacted thinking blocks",
+      "thinking content",
+      "block type thinking"
+    ],
+    "definition": "A piece of work returned separately from Claude's final answer. When the service requires it back, send it exactly as received.",
+    "analogy": "A sealed envelope passed back with a form."
+  },
+  {
+    "id": "first-response",
+    "term": "Time to first output",
+    "aliases": [
+      "time to first audio",
+      "time to first token",
+      "TTFT",
+      "first words",
+      "first response"
+    ],
+    "definition": "The wait until the first part of a reply reaches the user.",
+    "analogy": "Time from ordering food to being served the first course."
+  },
+  {
+    "id": "ttl",
+    "term": "Time to live (TTL)",
+    "aliases": [
+      "TTL",
+      "ttl",
+      "cache duration",
+      "cache lifetime",
+      "cache expiry",
+      "cache expiration"
+    ],
+    "definition": "How long a saved item can be used before it expires unless the applicable settings refresh it.",
+    "analogy": "A pass stamped with an expiry time."
+  },
+  {
+    "id": "timeout",
+    "term": "Timeout",
+    "aliases": [
+      "timeouts",
+      "times out",
+      "timed out",
+      "timeout policies",
+      "request timeout"
+    ],
+    "definition": "A limit on how long a caller or service will wait before giving up.",
+    "analogy": "Hanging up after the phone has rung too long."
+  },
+  {
+    "id": "token",
+    "term": "Token",
+    "aliases": [
+      "tokens"
+    ],
+    "definition": "A piece of writing that the service counts while reading and replying. A word can take one piece or several.",
+    "analogy": "A page made from letter tiles. The machine counts the tiles."
+  },
+  {
+    "id": "token-budget",
+    "term": "Token budget",
+    "aliases": [
+      "token budgets",
+      "token allowance",
+      "usage budget"
+    ],
+    "definition": "A limit on how many counted pieces of writing a request or job may use.",
+    "analogy": "A spending envelope for one errand."
+  },
+  {
+    "id": "token-counting",
+    "term": "Token counting endpoint",
+    "aliases": [
+      "count_tokens",
+      "token-counting request",
+      "token counter",
+      "token counting"
+    ],
+    "definition": "An address where a program can estimate the number of counted pieces in what it plans to send.",
+    "analogy": "A parcel scale at the post office."
+  },
+  {
+    "id": "tokenization",
+    "term": "Tokenization",
+    "aliases": [
+      "tokenize",
+      "tokenizes"
+    ],
+    "definition": "Dividing text into smaller counted pieces so the model can read and process it.",
+    "analogy": "Separating a train into individual cars."
+  },
+  {
+    "id": "tokenizer",
+    "term": "Tokenizer",
+    "aliases": [
+      "tokenizers"
+    ],
+    "definition": "The part of a program that divides writing into the pieces the model counts and reads.",
+    "analogy": "A cutter separating a roll of labels into individual labels."
+  },
+  {
+    "id": "tool",
+    "term": "Tool",
+    "aliases": [
+      "tools",
+      "registered tools",
+      "tools section",
+      "tool list",
+      "tool registry"
+    ],
+    "definition": "An action Claude can request to get information or do work outside its own reply.",
+    "analogy": "A labeled button that calls the stockroom."
+  },
+  {
+    "id": "tool-allowlist",
+    "term": "Tool allowlist",
+    "aliases": [
+      "--tools",
+      "--allowedTools",
+      "allowed tools",
+      "allow list",
+      "allowlist",
+      "pre-approved tools"
+    ],
+    "definition": "A named list used to restrict available actions or preapprove specific calls, depending on the setting.",
+    "analogy": "A tool tray holding the approved items, with some slips stamped in advance."
+  },
+  {
+    "id": "tool-choice",
+    "term": "Tool choice",
+    "aliases": [
+      "tool_choice"
+    ],
+    "definition": "A rule for whether Claude may request an action or must request a particular one.",
+    "analogy": "Setting a clerk's form to use one selected delivery counter."
+  },
+  {
+    "id": "tool-description",
+    "term": "Tool description",
+    "aliases": [
+      "tool descriptions"
+    ],
+    "definition": "A short description telling Claude when to request the action and what it returns.",
+    "analogy": "A label beside each differently shaped toolbox drawer."
+  },
+  {
+    "id": "tool-permission",
+    "term": "Tool permission",
+    "aliases": [
+      "tool permissions",
+      "permission approval"
+    ],
+    "definition": "The app's decision about whether a requested action may actually run.",
+    "analogy": "A supervisor approving a specific work order."
+  },
+  {
+    "id": "tool-result-clearing",
+    "term": "Tool result clearing",
+    "aliases": [
+      "tool-result clearing",
+      "placeholder",
+      "placeholders"
+    ],
+    "definition": "Replacing older action results with short markers after their useful detail is no longer needed.",
+    "analogy": "Replacing a pile of checked invoices with one line saying they were filed."
+  },
+  {
+    "id": "tool-search",
+    "term": "Tool search",
+    "aliases": [
+      "tool discovery",
+      "deferred tool definitions",
+      "deferred tools",
+      "tool loading"
+    ],
+    "definition": "Looking up relevant action descriptions when needed instead of sharing every description at the start.",
+    "analogy": "Opening a drawer only when you know which tool you need."
+  },
+  {
+    "id": "tool-use",
+    "term": "Tool use",
+    "aliases": [
+      "tool_use",
+      "tool-use",
+      "tool_use block",
+      "tool calls",
+      "tool call",
+      "tool invocation"
+    ],
+    "definition": "Claude asks for a named action with specific inputs, such as a lookup. The app or service runs the action and lets Claude see the result.",
+    "analogy": "A cashier handing the stockroom a numbered lookup slip."
+  },
+  {
+    "id": "tool-result",
+    "term": "tool_result",
+    "aliases": [
+      "tool result",
+      "tool results",
+      "tool-result",
+      "tool_result block",
+      "tool output",
+      "tool outputs"
+    ],
+    "definition": "A labeled message carrying the answer or error from the action Claude requested.",
+    "analogy": "A receipt sent back to the person who placed the order."
+  },
+  {
+    "id": "tool-use-id",
+    "term": "tool_use_id",
+    "aliases": [
+      "tool call ID",
+      "tool-use ID",
+      "tool use ID"
+    ],
+    "definition": "The matching number that ties the result to the action request that produced it.",
+    "analogy": "The same ticket number printed on an order and its receipt."
+  },
+  {
+    "id": "trace",
+    "term": "Trace",
+    "aliases": [
+      "traces",
+      "tracing",
+      "transcript",
+      "session transcript",
+      "session transcripts"
+    ],
+    "definition": "A record of the steps and values for one run, used to see where a problem occurred.",
+    "analogy": "Following the set of receipts from each stop in a delivery."
+  },
+  {
+    "id": "truncation",
+    "term": "Truncation",
+    "aliases": [
+      "truncate",
+      "truncated",
+      "truncates",
+      "cut off"
+    ],
+    "definition": "An answer or list ended early because it hit a limit.",
+    "analogy": "Photocopying a page with its bottom cut off."
+  },
+  {
+    "id": "trust-boundary",
+    "term": "Trust boundary",
+    "aliases": [
+      "trust boundaries",
+      "data boundary",
+      "data boundaries"
+    ],
+    "definition": "A handoff where the receiving system needs to check where information came from or who is allowed to act.",
+    "analogy": "A door where the next worker checks the delivery and the sender's pass."
+  },
+  {
+    "id": "unit-test",
+    "term": "Unit test",
+    "aliases": [
+      "unit tests",
+      "unit checks"
+    ],
+    "definition": "A small check focused on one piece of a program in isolation.",
+    "analogy": "Checking a light bulb on its own."
+  },
+  {
+    "id": "untrusted-input",
+    "term": "Untrusted input",
+    "aliases": [
+      "untrusted content",
+      "external content",
+      "fetched content",
+      "untrusted data"
+    ],
+    "definition": "Information from a source that has no right to direct the program's actions.",
+    "analogy": "An unsigned note left on a public desk."
+  },
+  {
+    "id": "updated-tool-output",
+    "term": "updatedToolOutput",
+    "aliases": [],
+    "definition": "A returned value used in supported setups to replace the result a tool would send on to Claude.",
+    "analogy": "Swapping an original receipt for a copy with private details covered."
+  },
+  {
+    "id": "url",
+    "term": "URL",
+    "aliases": [
+      "URLs",
+      "web address",
+      "query parameter",
+      "query parameters"
+    ],
+    "definition": "An address for something a program can request. Extra named values can be attached after the address.",
+    "analogy": "A street address with a delivery detail added."
+  },
+  {
+    "id": "user-prompt-submit",
+    "term": "UserPromptSubmit",
+    "aliases": [],
+    "definition": "An event after someone submits a message and before Claude handles it.",
+    "analogy": "A clerk checking the form before handing it to the worker."
+  },
+  {
+    "id": "validation",
+    "term": "Validation",
+    "aliases": [
+      "validate",
+      "validates",
+      "validation error",
+      "invalid_request_error",
+      "parse error",
+      "parse errors"
+    ],
+    "definition": "Checking that an input or result follows the requirements before using it.",
+    "analogy": "A clerk checking that a required part of a form is filled."
+  },
+  {
+    "id": "version-tag",
+    "term": "Version tag",
+    "aliases": [
+      "release tag",
+      "Git tag",
+      "tagged release"
+    ],
+    "definition": "A label that points to an exact released version of the files.",
+    "analogy": "A sticker with the edition number on a book."
+  },
+  {
+    "id": "workflow",
+    "term": "Workflow",
+    "aliases": [
+      "workflows",
+      "fixed sequence",
+      "deterministic workflow",
+      "fixed workflow"
+    ],
+    "definition": "A set of steps chosen in advance, sometimes with known branches.",
+    "analogy": "A recipe with a clear instruction for what to do if the dough is dry."
+  },
+  {
+    "id": "workspace",
+    "term": "Workspace",
+    "aliases": [
+      "working directory",
+      "project directory",
+      "repository directory"
+    ],
+    "definition": "The project area where a program is currently working.",
+    "analogy": "The table and folders assigned to one worker."
+  },
+  {
+    "id": "xml",
+    "term": "XML tags",
+    "aliases": [
+      "XML",
+      "tagged input",
+      "input tags",
+      "own tags",
+      "closing tag",
+      "opening tag"
+    ],
+    "definition": "Named marks that show where a piece of information begins and ends.",
+    "analogy": "Putting a note inside an envelope labeled “customer comment.”"
+  },
+  {
+    "id": "yaml",
+    "term": "YAML",
+    "aliases": [],
+    "definition": "A way to write named settings and lists in plain text, often using indented lines.",
+    "analogy": "A checklist where smaller items sit under each heading."
+  },
+  {
+    "id": "zdr",
+    "term": "Zero Data Retention (ZDR)",
+    "aliases": [
+      "ZDR",
+      "Zero Data Retention"
+    ],
+    "definition": "An agreement about covered request data being discarded under stated terms. Exact coverage depends on the service and setup.",
+    "analogy": "A desk using an order slip to do the job and disposing of it afterward."
+  },
+  {
+    "id": "zero-shot",
+    "term": "Zero-shot",
+    "aliases": [
+      "zero shot"
+    ],
+    "definition": "Giving Claude a job to do using written directions alone.",
+    "analogy": "Asking someone to pack a parcel using just the checklist."
+  }
+]
